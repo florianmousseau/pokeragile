@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.0.82] - 2026-11-27
+
+- fix(show-card): keep the buttons clear of the full-screen hint under a big card (#499)
+
+## [0.0.81] - 2026-11-27
+
+- fix(show-card): put the close button right under the pocket deck (#494)
+- feat(home): move the pocket deck link to the footer (#489)
+
+## [0.0.80] - 2026-11-27
+
+- docs(fr): add user story, velocity, definition of done and sprint planning articles
+- perf: resolve routes on the server so pages stop growing the first visit
+
+## [0.0.79] - 2026-11-27
+
+- docs: retake the README screenshot from pokeragile.com, drop leftover CleanPoker names (#488)
+- fix(show-card): keep the close button above the cards in full screen (#487)
+
+## [0.0.78] - 2026-11-27
+
+- docs(fr): add article on complexity points versus person-days (#484)
+
 ## [0.0.77] - 2026-11-27
 
 - docs: rewrite agent rules in English, technical rules only (#481)

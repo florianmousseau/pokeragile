@@ -104,7 +104,7 @@
   }
   .stage {
     width: 100%; height: 100%; box-sizing: border-box; background: var(--color-bg);
-    display: flex; flex-direction: column; gap: 12px; padding: 12px;
+    display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 15dvh;
   }
   .big {
     flex: 1; min-height: 0; width: 100%; padding: 0; overflow: hidden;
@@ -121,7 +121,7 @@
   }
   .label { font-weight: 800; line-height: 1; overflow-wrap: anywhere; text-align: center; }
   .deck {
-    flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0;
+    flex: 0 1 auto; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(5rem, 28%), 1fr)); gap: 10px; align-content: start;
   }
   .pick {
