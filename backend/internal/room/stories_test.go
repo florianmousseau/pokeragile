@@ -180,3 +180,24 @@ func TestAddStoryTitles_SaysWhyASeatMayNot(t *testing.T) {
 		t.Fatalf("the host of a locked room could not add: %+v, %v", got, err)
 	}
 }
+
+func TestAutoReveal_RevealsWhenTheLastMissingVoterGoes(t *testing.T) {
+	for name, gone := range map[string]func(r *Room){
+		"leaves":   func(r *Room) { r.Leave("p2") },
+		"kicked":   func(r *Room) { r.Kick("p1", "p2") },
+		"observer": func(r *Room) { r.ToggleObserver("p2", "p2") },
+	} {
+		t.Run(name, func(t *testing.T) {
+			r := newTestRoom(nil)
+			defer r.Stop()
+			r.Join("p1", "Alice", false)
+			r.Join("p2", "Bob", false)
+			r.SetAutoReveal("p1", true)
+			r.CastVote("p1", "3", AnyRound)
+			gone(r)
+			if snap(r).State != StateRevealed {
+				t.Fatal("the round still waits for a vote nobody owes")
+			}
+		})
+	}
+}
