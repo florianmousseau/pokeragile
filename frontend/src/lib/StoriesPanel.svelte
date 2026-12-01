@@ -5,6 +5,7 @@
   import { credit } from '#lib/credit.svelte.ts';
   import { copierTexte } from '#lib/presse-papiers.ts';
   import { isGap, linesOf, measurePayload } from '#lib/mesure-story.ts';
+  import { brouillon } from '#lib/brouillon-stories.svelte.ts';
 
   /** backend room.MaxStories */
   const MAX_STORIES = 100;
@@ -23,7 +24,6 @@
     onMeasure: (payload: string) => void;
   } = $props();
 
-  let text = $state('');
   let copied = $state(false);
   const header = $derived([T.stories.colStory, T.stories.colEstimate] as [string, string]);
 
@@ -45,12 +45,12 @@
 
   function add(e: SubmitEvent) {
     e.preventDefault();
-    if (!text.trim()) return;
+    if (!brouillon.texte.trim()) return;
     // What the list cannot take stays in the field instead of vanishing.
-    const lines = text.split('\n').filter((line) => line.trim());
+    const lines = brouillon.texte.split('\n').filter((line) => line.trim());
     const room = Math.max(0, MAX_STORIES - stories.length);
     if (room > 0) onAdd(lines.slice(0, room).join('\n'));
-    text = lines.slice(room).join('\n');
+    brouillon.texte = lines.slice(room).join('\n');
   }
 
   function clear() {
@@ -157,8 +157,8 @@
   {#if canRun}
     <form class="add-form" onsubmit={add}>
       <label for="stories-input">{X.stories.addLabel}</label>
-      <textarea id="stories-input" rows="3" bind:value={text} placeholder={X.stories.addPlaceholder}></textarea>
-      <button type="submit" class="btn btn-secondary btn-sm" disabled={!text.trim()}>{X.stories.addBtn}</button>
+      <textarea id="stories-input" rows="3" bind:value={brouillon.texte} placeholder={X.stories.addPlaceholder}></textarea>
+      <button type="submit" class="btn btn-secondary btn-sm" disabled={!brouillon.texte.trim()}>{X.stories.addBtn}</button>
     </form>
   {/if}
 </section>
