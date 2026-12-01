@@ -43,15 +43,27 @@ var (
 	errGone    = errors.New("no open room at this address: check it, or ask a person to open it in a browser first")
 )
 
-// RoomID reads a room address or a bare id.
+// roomHosts are the hosts a pasted room address may come from: a link from
+// any other site would seat the assistant in an unrelated room of the same id.
+var roomHosts = map[string]bool{
+	"pokeragile.com": true, "www.pokeragile.com": true,
+	"cleanpoker.dev": true, "www.cleanpoker.dev": true,
+	"localhost": true, "127.0.0.1": true,
+}
+
+// RoomID reads a room address of this site or a bare id.
 func RoomID(s string) (string, error) {
 	s = strings.TrimSpace(s)
 	if i := strings.Index(s, "://"); i >= 0 {
 		s = s[i+3:]
+		host := s
 		if j := strings.IndexByte(s, '/'); j >= 0 {
-			s = s[j+1:]
+			host, s = s[:j], s[j+1:]
 		} else {
 			s = ""
+		}
+		if h, _, found := strings.Cut(host, ":"); !roomHosts[strings.ToLower(h)] || (found && h == "") {
+			return "", errRoom
 		}
 	}
 	s = strings.Trim(strings.SplitN(strings.SplitN(s, "?", 2)[0], "#", 2)[0], "/")

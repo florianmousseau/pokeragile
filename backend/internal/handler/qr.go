@@ -55,7 +55,9 @@ func qrHandler(allowed map[string]bool) http.HandlerFunc {
 			http.Error(w, "url must be a room address of this site", http.StatusBadRequest)
 			return
 		}
-		w.Header().Set("Cache-Control", "public, max-age=86400")
+		// The answer encodes an invitation link: kept by the browser alone, never
+		// by a shared cache that would hold the room address for a day.
+		w.Header().Set("Cache-Control", "private, max-age=86400")
 		writeJSON(w, map[string][]string{"rows": rows})
 	}
 }
