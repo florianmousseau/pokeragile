@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cheminQr } from './qr.ts';
+import { cheminQr, estUneGrille } from './qr.ts';
 
 describe('cheminQr', () => {
   it('draws one square per dark module', () => {
@@ -7,5 +7,16 @@ describe('cheminQr', () => {
   });
   it('draws nothing for a light grid', () => {
     expect(cheminQr(['00'])).toBe('');
+  });
+});
+
+describe('estUneGrille', () => {
+  it('accepts a square of 0 and 1 rows and nothing else', () => {
+    expect(estUneGrille(['10', '01'])).toBe(true);
+    expect(estUneGrille(undefined)).toBe(false);
+    expect(estUneGrille([])).toBe(false);
+    expect(estUneGrille(['10', '0'])).toBe(false);
+    expect(estUneGrille([1, 0])).toBe(false);
+    expect(estUneGrille(['1x', '01'])).toBe(false);
   });
 });

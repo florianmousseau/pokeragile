@@ -6,6 +6,9 @@
   import { copierTexte } from '#lib/presse-papiers.ts';
   import { isGap, linesOf, measurePayload } from '#lib/mesure-story.ts';
 
+  /** backend room.MaxStories */
+  const MAX_STORIES = 100;
+
   let { stories, references = [], current, T, X, canRun, onAdd, onClear, onSelect, onMeasure }: {
     stories: Story[];
     references?: Reference[];
@@ -43,8 +46,11 @@
   function add(e: SubmitEvent) {
     e.preventDefault();
     if (!text.trim()) return;
-    onAdd(text);
-    text = '';
+    // What the list cannot take stays in the field instead of vanishing.
+    const lines = text.split('\n').filter((line) => line.trim());
+    const room = Math.max(0, MAX_STORIES - stories.length);
+    if (room > 0) onAdd(lines.slice(0, room).join('\n'));
+    text = lines.slice(room).join('\n');
   }
 
   function clear() {
