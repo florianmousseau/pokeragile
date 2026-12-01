@@ -180,3 +180,21 @@ func TestAddStoryTitles_SaysWhyASeatMayNot(t *testing.T) {
 		t.Fatalf("the host of a locked room could not add: %+v, %v", got, err)
 	}
 }
+
+func TestAddStories_ARevealedRoundIsNotTheNewStorysResult(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	r.CastVote("p1", "5", AnyRound)
+	r.Show("p1")
+	round := snap(r).Round
+	r.AddStories("p1", "Login page")
+	s := snap(r)
+	if s.Current != 0 || s.State != StateVoting || s.Results != nil || s.Round != round+1 {
+		t.Fatalf("the story went on the table with the old result: %+v", s)
+	}
+	r.Estimate("p1", "5")
+	if snap(r).Stories[0].Estimate != "" {
+		t.Fatal("the result of a round before the story became its estimate")
+	}
+}

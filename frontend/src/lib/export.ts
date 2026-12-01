@@ -71,13 +71,17 @@ export function resultMarkdown(room: RoomState, T: Translation, lang: Lang): str
 }
 
 /** Split pasted text into chunks of whole lines under maxBytes of UTF-8. */
-export function chunkLines(text: string, maxBytes: number): string[] {
-  const enc = new TextEncoder();
+const byteLength = (s: string): number => new TextEncoder().encode(s).length;
+
+/** The size a line takes once sent: the socket limit applies to the serialized JSON, escapes included. */
+export const jsonLength = (s: string): number => byteLength(JSON.stringify(s));
+
+export function chunkLines(text: string, maxBytes: number, size: (s: string) => number = byteLength): string[] {
   const chunks: string[] = [];
   let current = '';
   for (const line of text.split('\n')) {
     const next = current ? `${current}\n${line}` : line;
-    if (enc.encode(next).length > maxBytes && current) {
+    if (size(next) > maxBytes && current) {
       chunks.push(current);
       current = line;
     } else {

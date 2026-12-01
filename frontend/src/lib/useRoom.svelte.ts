@@ -3,7 +3,10 @@ import { PUBLIC_WS_URL } from '$app/env/public';
 import { onDestroy } from 'svelte';
 import type { Translation } from '#lib/i18n.ts';
 import { transitionOf } from '#lib/room-transition.ts';
-import { chunkLines } from '#lib/export.ts';
+import { chunkLines, jsonLength } from '#lib/export.ts';
+
+/** backend room.MaxStoryLength */
+const MAX_STORY_LENGTH = 200;
 import { deviceStorage, forgetSeat, historyKey, loadSeat, saveSeat, tabStorage } from '#lib/seat.ts';
 
 export type Player = { id: string; name: string; vote: string; observer: boolean; ai?: boolean; reason?: string };
@@ -212,7 +215,11 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   function setLocked(locked: boolean) { send('lock', locked ? 'on' : 'off'); }
   function startTimer(seconds: number) { send('timer', String(seconds)); }
   // A frame holds 4 KB: a long paste leaves in several, each of whole lines.
-  function addStories(text: string) { for (const part of chunkLines(text, 2500)) send('addStories', part); }
+  // A title past MAX_STORY_LENGTH is cut by the server anyway: cut here, no single line outgrows a frame.
+  function addStories(text: string) {
+    const lines = text.split('\n').map((line) => [...line].slice(0, MAX_STORY_LENGTH).join(''));
+    for (const part of chunkLines(lines.join('\n'), 2500, jsonLength)) send('addStories', part);
+  }
   function clearStories() { send('clearStories'); }
   function selectStory(index: number): boolean {
     const parti = send('selectStory', String(index));

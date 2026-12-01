@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chunkLines, resultMarkdown, storiesCsv, storiesMarkdown, withCredit } from './export.ts';
+import { chunkLines, jsonLength, resultMarkdown, storiesCsv, storiesMarkdown, withCredit } from './export.ts';
 import { DE, EN, ES, FR, PT } from './i18n/all';
 import type { RoomState } from './useRoom.svelte';
 
@@ -32,6 +32,11 @@ describe('chunkLines', () => {
   });
   it('counts multi-byte characters as bytes', () => {
     expect(chunkLines('éé\néé', 5)).toEqual(['éé', 'éé']);
+  });
+  it('measures the serialized frame when asked, escapes included', () => {
+    const quoted = '"\\"\\"\\"';
+    expect(chunkLines(`${quoted}\n${quoted}`, 20)).toHaveLength(1);
+    expect(chunkLines(`${quoted}\n${quoted}`, 20, jsonLength)).toHaveLength(2);
   });
   it('drops an empty paste', () => {
     expect(chunkLines('\n  \n', 100)).toEqual([]);
