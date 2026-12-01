@@ -80,6 +80,7 @@ type voteIn struct {
 	Seat   string `json:"seat" jsonschema:"the token join_room returned"`
 	Card   string `json:"card" jsonschema:"one card of the room deck, or empty to withdraw the vote"`
 	Reason string `json:"reason,omitempty" jsonschema:"why this card, in one or two sentences; shown to the team at the reveal"`
+	Round  int    `json:"round,omitempty" jsonschema:"the round get_room or join_room returned; the vote is refused once the team has moved to another round"`
 }
 
 type seatIn struct {
@@ -259,7 +260,9 @@ func (s service) vote(_ context.Context, _ *mcp.CallToolRequest, in voteIn) (*mc
 	}
 	// Returned as an error, the refusal reaches the assistant as a tool
 	// error: it used to read a success and tell its user it had voted.
-	if err := rm.CastVoteWithReason(id, in.Card, in.Reason, room.AnyRound); err != nil {
+	// A round read before the team moved on refuses the card instead of landing on another story;
+	// absent, it is room.AnyRound, which keeps the assistants written before it working.
+	if err := rm.CastVoteWithReason(id, in.Card, in.Reason, in.Round); err != nil {
 		return nil, stateOut{}, err
 	}
 	return nil, stateOf(rm), nil

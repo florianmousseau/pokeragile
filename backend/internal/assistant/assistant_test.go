@@ -564,3 +564,25 @@ func TestInstructions_TellTheAssistantToCiteTheSimilarStories(t *testing.T) {
 		t.Fatal("the instructions no longer tell the assistant to cite the similar stories in its reason")
 	}
 }
+
+func TestVote_ARoundTheTeamLeftIsRefused(t *testing.T) {
+	s := store.New()
+	rm, _ := s.GetOrCreate("team42", nil)
+	rm.Join("p1", "Alice", false)
+	rm.AddStories("p1", "CSV export\nLogin")
+	cs := connect(t, s)
+	var joined joinOut
+	call(t, cs, "join_room", map[string]any{"room": "team42", "name": "Claude"}, &joined)
+	seen := joined.State.Round
+	rm.SelectStory("p1", 1)
+
+	res := call(t, cs, "vote", map[string]any{"room": "team42", "seat": joined.Seat, "card": "8", "round": seen}, nil)
+	if !res.IsError {
+		t.Fatal("a card read on the previous story landed on the next one")
+	}
+	for _, p := range rm.Snapshot().Players {
+		if p.AI && p.Vote != "" {
+			t.Fatal("the refused card was recorded")
+		}
+	}
+}
