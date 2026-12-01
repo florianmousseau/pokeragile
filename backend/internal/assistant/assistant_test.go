@@ -18,6 +18,8 @@ func TestRoomID(t *testing.T) {
 		"https://cleanpoker.dev/1a2b3c4d":        "1a2b3c4d",
 		"https://cleanpoker.dev/1a2b3c4d/?x=1#y": "1a2b3c4d",
 		" 1a2b3c4d ":                             "1a2b3c4d",
+		"https://pokeragile.com/1a2b3c4d":        "1a2b3c4d",
+		"http://localhost:5173/1a2b3c4d":         "1a2b3c4d",
 	}
 	for in, want := range ok {
 		got, err := RoomID(in)
@@ -25,7 +27,7 @@ func TestRoomID(t *testing.T) {
 			t.Errorf("%q: got %q, %v; want %q", in, got, err, want)
 		}
 	}
-	for _, in := range []string{"", "https://cleanpoker.dev", "cleanpoker.dev/abc", "a/b", "../x", strings.Repeat("a", 65)} {
+	for _, in := range []string{"", "https://cleanpoker.dev", "cleanpoker.dev/abc", "a/b", "../x", strings.Repeat("a", 65), "https://example.com/1a2b3c4d"} {
 		if _, err := RoomID(in); err == nil {
 			t.Errorf("%q: expected an error", in)
 		}
@@ -562,5 +564,13 @@ func TestGetRoom_NamesTheDeliveredStoriesThatLookLikeTheOneOnTheTable(t *testing
 func TestInstructions_TellTheAssistantToCiteTheSimilarStories(t *testing.T) {
 	if !strings.Contains(instructions, `"similar"`) || !strings.Contains(instructions, "cite them in the\nreason of your vote") {
 		t.Fatal("the instructions no longer tell the assistant to cite the similar stories in its reason")
+	}
+}
+
+func TestMarkdownCell_KeepsATitleInert(t *testing.T) {
+	got := cell.Replace(`[clic](http://x) \| <img> a|b`)
+	want := `\[clic\](http://x) \\\| &lt;img> a\|b`
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
 	}
 }

@@ -458,6 +458,16 @@ func (r *Room) removePlayer(playerID string) {
 		r.logActivity(p.Name, "left")
 		delete(r.players, playerID)
 		r.passHostOn(playerID)
+		r.revealIfComplete()
+	}
+}
+
+// revealIfComplete reveals with auto-reveal on once every participant left
+// has voted: the last one who had not could leave, be kicked or turn
+// observer, and the round then waited for a vote nobody owed. Callers hold r.mu.
+func (r *Room) revealIfComplete() {
+	if r.autoReveal && r.state == StateVoting && r.everyoneVoted() {
+		r.reveal("PokerAgile")
 	}
 }
 
@@ -657,6 +667,7 @@ func (r *Room) Kick(initiatorID, targetID string) {
 		delete(r.players, targetID)
 		r.cancelDeparture(targetID)
 		r.passHostOn(targetID)
+		r.revealIfComplete()
 		kicked = true
 	})
 	if kicked {
@@ -685,6 +696,7 @@ func (r *Room) ToggleObserver(initiatorID, targetID string) {
 		if target.Observer {
 			target.Vote = ""
 			r.logActivity(r.nameOf(initiatorID), "to_observer", target.Name)
+			r.revealIfComplete()
 		} else {
 			r.logActivity(r.nameOf(initiatorID), "to_participant", target.Name)
 		}
