@@ -80,8 +80,10 @@ describe('the room page on a narrow screen', () => {
     expect(page).toContain('<a href={homeHref} class="btn btn-primary" data-testid="kicked-home">');
   });
 
-  it('prefills the name from the last join and keeps it on join, without joining', () => {
+  it('prefills the name from the last join and keeps it only once the room let the seat in', () => {
     expect(page).toContain('nameInput = loadName(deviceStorage());');
-    expect(page).toContain('saveName(deviceStorage(), name);');
+    expect(page).toContain('if (room.joined && pendingName)');
+    expect(page).toContain('saveName(deviceStorage(), pendingName);');
+    expect(page).not.toContain('saveName(deviceStorage(), name);');
   });
 });

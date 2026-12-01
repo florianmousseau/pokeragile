@@ -64,10 +64,20 @@
     expulserApresAccord(T.participants.kickConfirm(player.name), (q) => window.confirm(q), () => room.kick(player.id));
   }
 
+  // The name is kept once the room let the seat in: a refused try must not
+  // replace the name of the last join that worked.
+  let pendingName = '';
+  $effect(() => {
+    if (room.joined && pendingName) {
+      saveName(deviceStorage(), pendingName);
+      pendingName = '';
+    }
+  });
+
   function handleJoin() {
     const name = nameInput.trim();
     if (!name) return;
-    saveName(deviceStorage(), name);
+    pendingName = name;
     room.join(name, isObserver);
   }
 
