@@ -6,3 +6,12 @@ export function cheminQr(rows: string[]): string {
   });
   return d;
 }
+
+/** The server's answer is a square of "0" and "1" rows, or it is not drawn. */
+export function estUneGrille(rows: unknown): rows is string[] {
+  return (
+    Array.isArray(rows) &&
+    rows.length > 0 &&
+    rows.every((row) => typeof row === 'string' && row.length === rows.length && /^[01]+$/.test(row))
+  );
+}
