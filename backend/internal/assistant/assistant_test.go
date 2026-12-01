@@ -564,3 +564,11 @@ func TestInstructions_TellTheAssistantToCiteTheSimilarStories(t *testing.T) {
 		t.Fatal("the instructions no longer tell the assistant to cite the similar stories in its reason")
 	}
 }
+
+func TestMarkdownCell_KeepsATitleInert(t *testing.T) {
+	got := cell.Replace(`[clic](http://x) \| <img> a|b`)
+	want := `\[clic\](http://x) \\\| &lt;img> a\|b`
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}

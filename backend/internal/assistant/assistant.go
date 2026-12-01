@@ -241,7 +241,9 @@ func (s service) estimates(_ context.Context, _ *mcp.CallToolRequest, in roomIn)
 	return nil, out, nil
 }
 
-var cell = strings.NewReplacer("|", `\|`, "\n", " ", "\r", " ")
+// cell keeps a title inert in a Markdown table: the backslash first, so an
+// escape cannot be undone, then what would end the cell or open a link.
+var cell = strings.NewReplacer(`\`, `\\`, "|", `\|`, "[", `\[`, "]", `\]`, "<", "&lt;", "\n", " ", "\r", " ")
 
 func markdown(stories []estimate) string {
 	var b strings.Builder
