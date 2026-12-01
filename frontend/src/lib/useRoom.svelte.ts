@@ -200,7 +200,13 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   }
 
   function show() { send('show'); }
-  function clear() { myVote = ''; send('clear'); }
+  // The card is unselected only once the command has left: during a reconnection
+  // it stays selected, as the vote does on the server (Codex audit, 2026-11-17).
+  function clear(): boolean {
+    const parti = send('clear');
+    if (parti) myVote = '';
+    return parti;
+  }
   function kick(targetId: string) { send('kick', targetId); }
   function toggleObserver(targetId: string) { send('toggleObserver', targetId); }
   function setLocked(locked: boolean) { send('lock', locked ? 'on' : 'off'); }
@@ -208,7 +214,11 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   // A frame holds 4 KB: a long paste leaves in several, each of whole lines.
   function addStories(text: string) { for (const part of chunkLines(text, 2500)) send('addStories', part); }
   function clearStories() { send('clearStories'); }
-  function selectStory(index: number) { myVote = ''; send('selectStory', String(index)); }
+  function selectStory(index: number): boolean {
+    const parti = send('selectStory', String(index));
+    if (parti) myVote = '';
+    return parti;
+  }
   function estimate(card: string) { send('estimate', card); }
   function setAutoReveal(on: boolean) { send('autoReveal', on ? 'on' : 'off'); }
 
