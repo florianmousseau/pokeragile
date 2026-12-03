@@ -900,7 +900,7 @@ func TestWS_ARoomOpenedByAnImportIsCountedOnce(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		var usage struct {
 			RoomsImported int64 `json:"roomsImported"`
 		}
