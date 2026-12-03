@@ -281,6 +281,24 @@ jobs:
         # Ce dispatch est le SEUL chemin vers la prod, et il n'est pas optionnel.
         run: gh workflow run deploy.yml --ref main
 
+      - name: Tag the release
+        # `vX.Y.Z` goes on `main` at every release; before this step none did
+        # (v0.0.83 was tagged by hand). After the deployment, so a failed tag
+        # never holds production back; on the merge commit read from the PR.
+        if: ${{ !cancelled() && steps.merge.outcome == 'success' }}
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          tag="v${BRANCH#release/v}"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            echo "$tag already exists."
+            exit 0
+          fi
+          sha=$(gh pr view "$BRANCH" --json mergeCommit --jq .mergeCommit.oid)
+          git fetch origin main --quiet
+          git tag "$tag" "$sha"
+          git push origin "refs/tags/$tag"
+
       - name: Back-merge main into develop
         # After the deployment, and run even if it failed: the release is in `main`,
         # `develop` has to carry it whatever happened to production.
