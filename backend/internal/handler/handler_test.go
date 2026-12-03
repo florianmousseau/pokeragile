@@ -886,3 +886,46 @@ func TestWS_ImportStoriesKeepsTheTicketOfEachLine(t *testing.T) {
 		t.Errorf("a link that is not https was kept: %+v", second)
 	}
 }
+
+func TestWS_ARoomOpenedByAnImportIsCountedOnce(t *testing.T) {
+	srv := newTestServer(t)
+	id := createRoom(t, srv)
+	conn := wsConnect(t, srv, id, "Alice")
+	recv(t, conn) // welcome
+	recv(t, conn) // Alice arrives
+
+	imported := func() int64 {
+		t.Helper()
+		resp, err := http.Get(srv.URL + "/stats")
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		var usage struct {
+			RoomsImported int64 `json:"roomsImported"`
+		}
+		if err := json.NewDecoder(resp.Body).Decode(&usage); err != nil {
+			t.Fatal(err)
+		}
+		return usage.RoomsImported
+	}
+
+	send(t, conn, "addStories", "Typed by hand")
+	recv(t, conn)
+	send(t, conn, "importStories", `not a ticket`)
+	send(t, conn, "addStories", "Typed again")
+	recv(t, conn)
+	if n := imported(); n != 0 {
+		t.Fatalf("a room nobody imported into was counted: %d", n)
+	}
+
+	send(t, conn, "importStories", `{"key":"PAY-12","title":"Refund by card"}`)
+	recv(t, conn)
+	send(t, conn, "importStories", `{"key":"PAY-13","title":"Refund by transfer"}`)
+	recv(t, conn)
+	send(t, conn, "addStories", "Last")
+	recv(t, conn)
+	if n := imported(); n != 1 {
+		t.Fatalf("expected the room counted once, got %d", n)
+	}
+}

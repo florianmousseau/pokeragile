@@ -1,0 +1,135 @@
+import { boardOf, pointsFields, readBoard, writePoints } from './src/jira.js';
+import { historyKey, keptEstimates, newRoomId, roomAddress, roomOf } from './src/room.js';
+import { activeTab, forget, openTab, recall, remember, requestIn, storedIn } from './src/tab.js';
+import { counted, wordsOf } from './src/words.js';
+
+/** The estimates read in a room, waiting for the click on the tracker. */
+const PENDING = 'pending';
+
+const words = wordsOf(navigator.language);
+const main = document.getElementById('main');
+
+function add(tag, text, parent = main) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function button(text, run, quiet = false) {
+  const element = add('button', text);
+  element.type = 'button';
+  if (quiet) element.className = 'quiet';
+  element.addEventListener('click', () => {
+    element.disabled = true;
+    void run(element);
+  });
+  return element;
+}
+
+function line(parent, left, right, out = false) {
+  const item = add('li', '', parent);
+  if (out) item.className = 'out';
+  add('span', left, item);
+  add('span', right, item);
+  return item;
+}
+
+/** In a room: keep what it estimated for the click on the tracker. */
+async function showRoom(tab, roomId) {
+  const stored = await storedIn(tab.id, historyKey(roomId));
+  const kept = keptEstimates(stored, null);
+  if (kept.length === 0) {
+    add('p', words.noKept);
+    return;
+  }
+  const board = (await recall(`board:${roomId}`)) ?? null;
+  await remember({ [PENDING]: { stored, board } });
+  add('p', counted(words.kept, kept.length));
+  const listing = add('ul', '');
+  for (const { key, estimate } of kept) line(listing, key, estimate);
+  if (board) button(words.backToBoard, () => openTab(board));
+}
+
+/** On a board, with estimates waiting: list them, and write on confirmation only. */
+async function showWrite(request, board, pending) {
+  const kept = keptEstimates(pending.stored, board.origin);
+  if (kept.length === 0) return;
+  const estimates = kept.filter((story) => story.points !== null);
+  add('p', words.toWrite);
+  const listing = add('ul', '');
+  const lines = new Map();
+  for (const { key, estimate, points } of kept) {
+    const item = line(listing, key, points === null ? `${estimate} (${words.leftOut})` : estimate, points === null);
+    lines.set(key, item.lastChild);
+  }
+  const choice = `field:${board.origin}:${board.id}`;
+  const fields = await pointsFields(request, board);
+  if (fields.length === 0) {
+    add('p', words.noField);
+    return;
+  }
+  let field = fields[0];
+  if (fields.length > 1) {
+    const chosen = await recall(choice);
+    field = fields.find(({ id }) => id === chosen) ?? field;
+    const label = add('label', `${words.field} `);
+    const select = add('select', '', label);
+    for (const { id, name } of fields) {
+      const option = add('option', name, select);
+      option.value = id;
+      option.selected = id === field.id;
+    }
+    select.addEventListener('change', () => {
+      field = fields.find(({ id }) => id === select.value) ?? field;
+      void remember({ [choice]: field.id });
+    });
+  } else {
+    add('p', `${words.field} ${field.name}`);
+  }
+  if (estimates.length > 0) {
+    button(counted(words.confirm, estimates.length), async () => {
+      const written = await writePoints(request, field, estimates.map(({ key, points }) => ({ key, points })));
+      for (const { key, status } of written) {
+        lines.get(key).textContent = status === 204 ? words.written : counted(words.notWritten, status);
+      }
+      if (written.every(({ status }) => status === 204)) await forget(PENDING);
+    });
+  }
+  button(words.forget, async () => {
+    await forget(PENDING);
+    globalThis.close();
+  }, true);
+}
+
+/** On a board: open a room with its tickets. */
+async function showOpen(request, board, address) {
+  const status = add('p', words.reading);
+  const tickets = await readBoard(request, board);
+  if (tickets === null || tickets.length === 0) {
+    status.textContent = tickets === null ? words.refused : words.noTicket;
+    return;
+  }
+  status.remove();
+  button(counted(words.open, tickets.length), async () => {
+    const roomId = newRoomId();
+    await remember({ [`board:${roomId}`]: address });
+    await openTab(roomAddress(roomId, tickets));
+    globalThis.close();
+  });
+}
+
+async function show() {
+  const tab = await activeTab();
+  const address = tab?.url ?? '';
+  const roomId = roomOf(address);
+  if (roomId) return showRoom(tab, roomId);
+  const board = boardOf(address);
+  if (!board) return void add('p', words.elsewhere);
+  const request = requestIn(tab.id);
+  const pending = await recall(PENDING);
+  if (pending) await showWrite(request, board, pending);
+  await showOpen(request, board, address);
+}
+
+void show();

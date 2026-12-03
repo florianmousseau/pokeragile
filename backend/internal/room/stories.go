@@ -58,7 +58,7 @@ func (r *Room) AddStoryTitles(initiatorID string, titles []string) (StoriesAdded
 	for i, title := range titles {
 		tickets[i] = Story{Title: title}
 	}
-	return r.ImportStories(initiatorID, tickets)
+	return r.appendStories(initiatorID, tickets, false)
 }
 
 // ImportStories appends stories that may name the ticket they come from. Only
@@ -66,6 +66,10 @@ func (r *Room) AddStoryTitles(initiatorID string, titles []string) (StoriesAdded
 // acceptable is dropped alone, and a ticket whose key the list already holds
 // is left out, so the same sprint imported twice adds nothing.
 func (r *Room) ImportStories(initiatorID string, tickets []Story) (StoriesAdded, error) {
+	return r.appendStories(initiatorID, tickets, true)
+}
+
+func (r *Room) appendStories(initiatorID string, tickets []Story, imported bool) (StoriesAdded, error) {
 	var out StoriesAdded
 	err := errRoomIsClosed
 	r.mutate(func() {
@@ -78,6 +82,7 @@ func (r *Room) ImportStories(initiatorID string, tickets []Story) (StoriesAdded,
 		if out.Added == 0 {
 			return
 		}
+		r.importPending = r.importPending || imported
 		// The first story added goes on the table: the ones before it, when a
 		// history was replayed, are already estimated.
 		if r.currentStory < 0 {
@@ -90,6 +95,18 @@ func (r *Room) ImportStories(initiatorID string, tickets []Story) (StoriesAdded,
 		r.logActivity(r.nameOf(initiatorID), "stories_added")
 	})
 	return out, err
+}
+
+// FirstImport reports, once in the life of a room, that it took tickets from
+// an import: what the usage counters call a room opened by a tracker.
+func (r *Room) FirstImport() bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	first := r.importPending && !r.importCounted
+	if first {
+		r.importCounted = true
+	}
+	return first
 }
 
 // mayAdd is allowed with its reason. Callers hold r.mu.
