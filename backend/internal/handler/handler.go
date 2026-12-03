@@ -145,7 +145,7 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 				_ = conn.Close() // full since the check above: nothing to hold
 				return
 			}
-			handleWS(conn, rm, recordJoin, arrival{name: playerName, observer: observer, ai: origin == "" && ai, token: token})
+			handleWS(conn, rm, counters{join: recordJoin, imported: s.RecordImport}, arrival{name: playerName, observer: observer, ai: origin == "" && ai, token: token})
 		}}.ServeHTTP(w, r)
 	})
 
@@ -258,7 +258,13 @@ type welcome struct {
 	Vote  string `json:"vote"`
 }
 
-func handleWS(conn *websocket.Conn, rm *room.Room, recordJoin func(), a arrival) {
+// counters are what a connection reports to the usage figures.
+type counters struct {
+	join     func()
+	imported func()
+}
+
+func handleWS(conn *websocket.Conn, rm *room.Room, count counters, a arrival) {
 	seat, resumed := rm.Rejoin(a.token)
 	token := a.token
 	if !resumed {
@@ -288,7 +294,7 @@ func handleWS(conn *websocket.Conn, rm *room.Room, recordJoin func(), a arrival)
 		// Counted before the arrival is broadcast, so a client holding the
 		// state that shows it in the room can read /stats and find itself
 		// counted. A seat taken back is not a new arrival.
-		recordJoin()
+		count.join()
 		rm.JoinSeat(room.Player{ID: seat.ID, Name: a.name, Observer: a.observer, AI: a.ai}, token)
 	}
 
@@ -336,6 +342,9 @@ func handleWS(conn *websocket.Conn, rm *room.Room, recordJoin func(), a arrival)
 			continue
 		}
 		run(rm, seat.ID, action.Payload, action.Round)
+		if action.Type == "importStories" && rm.FirstImport() {
+			count.imported()
+		}
 	}
 }
 

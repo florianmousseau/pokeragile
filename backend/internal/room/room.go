@@ -121,12 +121,15 @@ type Room struct {
 	activity     []ActivityEntry
 	lastActivity time.Time
 	everJoined   bool
-	host         string
-	locked       bool
-	timerEnd     time.Time
-	nextSeq      int
-	stories      []Story
-	currentStory int
+	// importPending and importCounted: see FirstImport.
+	importPending bool
+	importCounted bool
+	host          string
+	locked        bool
+	timerEnd      time.Time
+	nextSeq       int
+	stories       []Story
+	currentStory  int
 	// cleared is set once someone emptied the list: a history replayed after
 	// that would bring back what the team chose to drop.
 	cleared    bool

@@ -1,0 +1,132 @@
+/**
+ * What the extension asks Jira Cloud, and nothing else: the tickets of the
+ * board on screen, the field that holds the points, and one write per ticket.
+ * Every call goes through `request`, which the popup runs inside the Jira tab
+ * with the session already open there.
+ *
+ * @typedef {{ status: number, body: unknown }} Answer
+ * @typedef {(path: string, init?: { method: string, body: string }) => Promise<Answer>} Request
+ * @typedef {{ origin: string, id: string, backlog: boolean }} Board
+ * @typedef {{ key: string, url: string, title: string }} Ticket
+ * @typedef {{ id: string, name: string }} Field
+ * @typedef {{ key: string, points: number }} Estimate
+ * @typedef {{ key: string, status: number }} Written
+ */
+
+/** As many stories as a room holds. */
+const MAX_TICKETS = 100;
+
+/** Stories still to estimate: no sub-task, nothing done. */
+const TO_ESTIMATE = 'issuetype not in subTaskIssueTypes() AND statusCategory != Done';
+
+/**
+ * The board an address shows, or null when it is not one.
+ * @param {string} address
+ * @returns {Board | null}
+ */
+export function boardOf(address) {
+  let url;
+  try {
+    url = new URL(address);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:') return null;
+  const path = /\/boards\/(\d+)(\/backlog)?(?:\/|$)/.exec(url.pathname);
+  if (path) return { origin: url.origin, id: path[1], backlog: path[2] !== undefined };
+  const legacy = url.pathname.endsWith('/RapidBoard.jspa') ? url.searchParams.get('rapidView') : null;
+  if (legacy && /^\d+$/.test(legacy)) return { origin: url.origin, id: legacy, backlog: url.searchParams.get('view')?.startsWith('planning') === true };
+  return null;
+}
+
+/** @param {unknown} value @returns {Record<string, unknown>} */
+const record = (value) => (typeof value === 'object' && value !== null ? /** @type {Record<string, unknown>} */ (value) : {});
+
+/** @param {unknown} value @returns {unknown[]} */
+const list = (value) => (Array.isArray(value) ? value : []);
+
+/**
+ * @param {Request} request
+ * @param {string} path
+ * @returns {Promise<Ticket[] | null>} null when Jira refused the read
+ */
+async function issues(request, path, origin = '') {
+  const query = `?fields=summary&maxResults=${MAX_TICKETS}&jql=${encodeURIComponent(TO_ESTIMATE)}`;
+  const { status, body } = await request(path + query);
+  if (status !== 200) return null;
+  /** @type {Ticket[]} */
+  const tickets = [];
+  for (const issue of list(record(body).issues)) {
+    const { key, fields } = record(issue);
+    const title = record(fields).summary;
+    if (typeof key === 'string' && typeof title === 'string' && title.trim()) {
+      tickets.push({ key, url: `${origin}/browse/${key}`, title });
+    }
+  }
+  return tickets.slice(0, MAX_TICKETS);
+}
+
+/**
+ * The tickets the board shows: its backlog, or its active sprint. A board
+ * without sprints (Kanban) gives its own tickets.
+ * @param {Request} request
+ * @param {Board} board
+ * @returns {Promise<Ticket[] | null>} null when Jira refused the read
+ */
+export async function readBoard(request, board) {
+  const base = `/rest/agile/1.0/board/${board.id}`;
+  if (board.backlog) return issues(request, `${base}/backlog`, board.origin);
+  const sprints = await request(`${base}/sprint?state=active`);
+  const active = record(list(record(sprints.body).values)[0]).id;
+  if (sprints.status === 200 && typeof active === 'number') {
+    return issues(request, `/rest/agile/1.0/sprint/${active}/issue`, board.origin);
+  }
+  return issues(request, `${base}/issue`, board.origin);
+}
+
+/** @param {unknown} value @returns {Field | null} */
+function numberField(value) {
+  const { id, name, custom, schema } = record(value);
+  if (custom !== true || record(schema).type !== 'number') return null;
+  return typeof id === 'string' && typeof name === 'string' ? { id, name } : null;
+}
+
+/**
+ * The fields that may hold the points. The board says which one it estimates
+ * with; when it does not, the number fields named after story points; when
+ * that is not exactly one, every number field, for the user to choose once.
+ * @param {Request} request
+ * @param {Board} board
+ * @returns {Promise<Field[]>}
+ */
+export async function pointsFields(request, board) {
+  const configuration = await request(`/rest/agile/1.0/board/${board.id}/configuration`);
+  const estimation = record(record(configuration.body).estimation);
+  const { fieldId, displayName } = record(estimation.field);
+  if (configuration.status === 200 && estimation.type === 'field' && typeof fieldId === 'string') {
+    return [{ id: fieldId, name: typeof displayName === 'string' ? displayName : fieldId }];
+  }
+  const all = await request('/rest/api/3/field');
+  const numbers = list(all.body).map(numberField).filter((field) => field !== null);
+  const named = numbers.filter((field) => /story.?points?/i.test(field.name));
+  return named.length === 1 ? named : numbers;
+}
+
+/**
+ * Write the points of each ticket, one request per ticket, and nothing else:
+ * the body names the points field alone. Jira answers 204 to a write it took.
+ * @param {Request} request
+ * @param {Field} field
+ * @param {Estimate[]} estimates
+ * @returns {Promise<Written[]>}
+ */
+export async function writePoints(request, field, estimates) {
+  /** @type {Written[]} */
+  const written = [];
+  for (const { key, points } of estimates) {
+    const body = JSON.stringify({ fields: { [field.id]: points } });
+    const { status } = await request(`/rest/api/3/issue/${encodeURIComponent(key)}`, { method: 'PUT', body });
+    written.push({ key, status });
+  }
+  return written;
+}

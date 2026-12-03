@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.0.85] - 2026-12-03
+
+- feat(extension): a browser extension opens a room with the tickets of a Jira board and writes the points back after confirmation; its archive ships with each release
+- feat(stats): `/stats` counts the rooms opened by an import
+
 ## [0.0.84] - 2026-12-03
 
 - feat(stories): a story keeps the key and the link of its ticket (#519)
