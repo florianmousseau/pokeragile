@@ -596,3 +596,20 @@ func TestMarkdownCell_KeepsATitleInert(t *testing.T) {
 		t.Fatalf("got %q, want %q", got, want)
 	}
 }
+
+func TestHeadOf_StopsAtNRunes(t *testing.T) {
+	if got := headOf("éàü", 2); got != "éà" {
+		t.Fatalf("expected the first two runes, got %q", got)
+	}
+	if got := headOf("ab", 5); got != "ab" {
+		t.Fatalf("a short title is kept whole, got %q", got)
+	}
+}
+
+func TestInstructions_WriteBackOnlyKeptAndUnambiguousEstimates(t *testing.T) {
+	for _, want := range []string{"only a story whose estimate is not empty", "none whose title\ntwo stories share"} {
+		if !strings.Contains(instructions, want) {
+			t.Errorf("the instructions no longer say %q", want)
+		}
+	}
+}
