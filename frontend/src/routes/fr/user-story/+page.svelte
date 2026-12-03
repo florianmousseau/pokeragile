@@ -132,7 +132,7 @@
     <h2>La user story est estimée au poker planning</h2>
     <p>La story arrive ensuite en séance de <a href="/fr/planning-poker">poker planning</a> (ou planning poker). Claire lit la phrase et les trois critères.</p>
     <p>L'équipe <a href="/fr">crée une salle</a> sur PokerAgile, l'outil gratuit de poker planning de ce site, et chacun vote en secret. Pour «&nbsp;suivre ma commande&nbsp;», les cartes affichent 3, 5, 5 et 8. Karim a posé le 8&nbsp;: il pense au troisième critère, qui oblige à écouter les changements de date du transporteur.</p>
-    <p>Léa rappelle que le transporteur envoie déjà ces notifications. Au second tour, les quatre cartes affichent 5. La story entre dans le prochain sprint, et ses 5 points compteront dans la <a href="/fr/velocite">vélocité</a> une fois les trois critères validés.</p>
+    <p>Léa rappelle que le transporteur envoie déjà ces notifications. Au second tour, les quatre cartes affichent 5. La story entre dans le prochain sprint, et ses 5 points compteront dans la <a href="/fr/velocite">vélocité</a> une fois les trois critères validés et la <a href="/fr/definition-of-done">Definition of Done</a> respectée.</p>
 
     <h2>Questions fréquentes</h2>
 

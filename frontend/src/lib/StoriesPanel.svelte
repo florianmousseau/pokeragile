@@ -5,6 +5,10 @@
   import { credit } from '#lib/credit.svelte.ts';
   import { copierTexte } from '#lib/presse-papiers.ts';
   import { isGap, linesOf, measurePayload } from '#lib/mesure-story.ts';
+  import { brouillon } from '#lib/brouillon-stories.svelte.ts';
+
+  /** backend room.MaxStories */
+  const MAX_STORIES = 100;
 
   let { stories, references = [], current, T, X, canRun, onAdd, onClear, onSelect, onMeasure }: {
     stories: Story[];
@@ -13,14 +17,13 @@
     T: Translation;
     X: Extras;
     canRun: boolean;
-    onAdd: (text: string) => void;
+    onAdd: (text: string) => boolean;
     onClear: () => void;
     onSelect: (index: number) => void;
     // The "measure" command, ready to send: built here so the room page carries none of it.
-    onMeasure: (payload: string) => void;
+    onMeasure: (payload: string) => boolean;
   } = $props();
 
-  let text = $state('');
   let copied = $state(false);
   const header = $derived([T.stories.colStory, T.stories.colEstimate] as [string, string]);
 
@@ -36,15 +39,19 @@
     const field = (name: string) => Number(new FormData(form).get(name));
     const actual = { files: field('files'), added: field('added'), removed: field('removed') };
     if (actual.added + actual.removed <= 0) return;
-    onMeasure(measurePayload(field('story'), actual));
-    form.reset();
+    const index = field('story');
+    // What only an assistant reports (tests, minutes) stays; a measure that did not leave stays typed.
+    if (onMeasure(measurePayload(index, actual, stories[index]?.actual))) form.reset();
   }
 
   function add(e: SubmitEvent) {
     e.preventDefault();
-    if (!text.trim()) return;
-    onAdd(text);
-    text = '';
+    if (!brouillon.texte.trim()) return;
+    // What the list cannot take stays in the field instead of vanishing.
+    const lines = brouillon.texte.split('\n').filter((line) => line.trim());
+    const room = Math.max(0, MAX_STORIES - stories.length);
+    if (room > 0 && !onAdd(lines.slice(0, room).join('\n'))) return;
+    brouillon.texte = lines.slice(room).join('\n');
   }
 
   function clear() {
@@ -151,8 +158,8 @@
   {#if canRun}
     <form class="add-form" onsubmit={add}>
       <label for="stories-input">{X.stories.addLabel}</label>
-      <textarea id="stories-input" rows="3" bind:value={text} placeholder={X.stories.addPlaceholder}></textarea>
-      <button type="submit" class="btn btn-secondary btn-sm" disabled={!text.trim()}>{X.stories.addBtn}</button>
+      <textarea id="stories-input" rows="3" bind:value={brouillon.texte} placeholder={X.stories.addPlaceholder}></textarea>
+      <button type="submit" class="btn btn-secondary btn-sm" disabled={!brouillon.texte.trim()}>{X.stories.addBtn}</button>
     </form>
   {/if}
 </section>

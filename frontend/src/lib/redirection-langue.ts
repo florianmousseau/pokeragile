@@ -13,14 +13,20 @@ function langueChoisie(cookie: string): Lang | null {
 	return chosen !== undefined && LANGS.has(chosen) ? (chosen as Lang) : null;
 }
 
+/** A weight is 0 to 1 with three decimals at most (RFC 9110); anything else counts as a refusal. */
+function poidsLu(param: string): number {
+	const valeur = /^\s*q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?)\s*$/.exec(param)?.[1];
+	return valeur === undefined ? 0 : Number(valeur);
+}
+
 /** The language of the header the site speaks with the highest weight, if any. */
 export function langueAcceptee(header: string): Lang | null {
 	const tags = header
 		.split(',')
 		.map((part, rang) => {
 			const [tag, ...params] = part.trim().toLowerCase().split(';');
-			const q = params.map((p) => /^\s*q=([\d.]+)\s*$/.exec(p)?.[1]).find(Boolean);
-			return { base: tag.split('-')[0], poids: q === undefined ? 1 : Number(q), rang };
+			const q = params.find((p) => /^\s*q\s*=/.test(p));
+			return { base: tag.split('-')[0], poids: q === undefined ? 1 : poidsLu(q), rang };
 		})
 		.filter((t) => t.poids > 0 && LANGS.has(t.base))
 		.sort((a, b) => b.poids - a.poids || a.rang - b.rang);

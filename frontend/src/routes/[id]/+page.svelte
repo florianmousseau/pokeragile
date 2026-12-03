@@ -21,8 +21,10 @@
   import { resultMarkdown, withCredit } from '#lib/export.ts';
   import { credit } from '#lib/credit.svelte.ts';
   import { deviceStorage, loadName, saveName } from '#lib/seat.ts';
+  import { brouillonPour } from '#lib/brouillon-stories.svelte.ts';
 
   const roomId = $derived(page.params.id ?? '');
+  $effect.pre(() => brouillonPour(roomId));
   const equipe = $derived(equipeDe(page.url.searchParams));
   let { data }: { data: { T: Translation } } = $props();
   const words = roomWords(() => data.T);
@@ -64,10 +66,20 @@
     expulserApresAccord(T.participants.kickConfirm(player.name), (q) => window.confirm(q), () => room.kick(player.id));
   }
 
+  // The name is kept once the room let the seat in: a refused try must not
+  // replace the name of the last join that worked.
+  let pendingName = '';
+  $effect(() => {
+    if (room.joined && pendingName) {
+      saveName(deviceStorage(), pendingName);
+      pendingName = '';
+    }
+  });
+
   function handleJoin() {
     const name = nameInput.trim();
     if (!name) return;
-    saveName(deviceStorage(), name);
+    pendingName = name;
     room.join(name, isObserver);
   }
 

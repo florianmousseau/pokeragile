@@ -88,16 +88,16 @@ Textes prêts à coller, à ajuster s'il préfère sa propre voix.
 comme alternative à Planning Poker Online, PlanITpoker et Kollabe. Champ
 description, 300 caractères environ :
 
-> Free and open source planning poker for agile teams. Create a session, share
-> the URL, estimate together. Voting timer, median and a host who can lock the
-> room, all free. No account, no ads, no advertising cookie, no paid tier. Sessions live in memory and are deleted after 24 hours. WCAG 2.1 AA
-> accessible, under 50 KB of JavaScript, MIT licence.
+> Free, open source planning poker for agile teams. Share the URL and estimate
+> together: timer, median, a host who can lock the room. No account, no ads, no
+> paid tier. Sessions are deleted after 24 hours. WCAG 2.1 AA, MIT licence.
 
 **European Alternatives** (`european-alternatives.eu`) - formulaire de
 proposition. L'argument décisif y est l'hébergement, à mettre en avant :
 
-> PokerAgile is a free planning poker tool for agile teams, hosted in
-> Gravelines, France. No account, no advertising cookie, no ad network and no third-party
+> PokerAgile is a free planning poker tool for agile teams. Its real-time
+> server runs in Gravelines, France, and its pages are served by Cloudflare
+> Pages. No account, no advertising cookie, no ad network and no third-party
 > script at all. Session content never leaves the European Union: it is held in
 > memory on the French server and deleted 24 hours after the last activity.
 > Interface in French, English, Spanish, German and Portuguese. Open source,

@@ -32,6 +32,11 @@ describe('langueAcceptee', () => {
     expect(langueAcceptee('fr;q=0, de')).toBe('de');
     expect(langueAcceptee('*')).toBeNull();
   });
+
+  it('reads a weight out of range or unreadable as a refusal', () => {
+    expect(langueAcceptee('fr;q=2, en;q=1')).toBe('en');
+    expect(langueAcceptee('fr;q=bogus, de;q=0.8')).toBe('de');
+  });
 });
 
 describe('the root', () => {
@@ -41,6 +46,11 @@ describe('the root', () => {
     expect(hooks).toContain('accueilDuVisiteur(');
     expect(hooks).toMatch(/status: 302/);
     expect(VARY_RACINE).toBe('Accept-Language, Cookie');
+  });
+
+  it('redirects a page read only, and carries the security headers on the redirect', () => {
+    expect(hooks).toContain('event.request.method === "GET" || event.request.method === "HEAD"');
+    expect(hooks).toMatch(/status: 302,\s*headers: \{\s*\.\.\.SECURITY_HEADERS,/);
   });
 
   it('no longer shows a language banner', () => {
