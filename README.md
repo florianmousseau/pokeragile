@@ -20,7 +20,7 @@ Votes travel over a WebSocket and stay hidden until someone reveals them. The re
 
 Observers follow a room without voting. Anyone in the room can switch a participant to observer, or remove them after a confirmation. The first person in a room is its host. The host can lock the room so that only they reveal, start a new round or remove people, and the lock is off by default.
 
-A voting timer of 30 s, 1, 2 or 5 minutes shows the same countdown to everyone. The story list takes stories pasted one per line. The team estimates them in turn, keeps the chosen card for each and exports the list as CSV or a Markdown table. An AI assistant can also join a room over MCP and vote like anyone, marked as an AI (see below).
+A voting timer of 30 s, 1, 2 or 5 minutes shows the same countdown to everyone. The story list takes stories pasted one per line. The team estimates them in turn, keeps the chosen card for each and exports the list as CSV or a Markdown table. A story can carry the key and the link of the ticket it comes from: a room address followed by `#import=` and the base64url of a JSON list of `{"key", "url", "title"}` adds those tickets on arrival, the fragment never reaches a server, and the exports give the key and the link back. An AI assistant can also join a room over MCP and vote like anyone, marked as an AI (see below).
 
 A dropped connection retries with exponential backoff, and a reload within 30 seconds takes the same seat back, vote included. Rooms live in the server's memory, with no database, and are deleted after 24 hours without activity.
 
@@ -42,7 +42,7 @@ Then ask the assistant to join the room the team shares and estimate the story, 
 | `get_room` | Reads the deck, the round, the story list and the one on the table, who voted, and the results once a person reveals them. |
 | `add_stories` | Appends story titles to the room's list, 100 stories of 200 characters at most. Refused when the host locked the room, as for any participant. |
 | `vote` | Votes one card of the deck with a short reason, both hidden until the reveal. |
-| `get_estimates` | Reads the story list with the estimate the team kept for each, as data and as a Markdown table. |
+| `get_estimates` | Reads the story list with the estimate the team kept for each, as data and as a Markdown table. A story that came from a ticket carries its `key` and its `url`. |
 | `report_actual` | Reports what a story the team estimated cost once delivered: files touched, lines added and removed, tests added, working time. Numbers only. The room then shows which card the delivered story looks like. |
 | `leave_room` | Gives the seat up. |
 

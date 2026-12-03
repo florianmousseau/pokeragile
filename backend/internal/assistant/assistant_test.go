@@ -361,6 +361,28 @@ func TestGetEstimates_ListsKeptEstimatesAndAMarkdownTable(t *testing.T) {
 	}
 }
 
+func TestGetEstimates_ReturnsTheKeyAndTheLinkOfATicket(t *testing.T) {
+	rm, cs, _ := seatIn42(t)
+	_, _ = rm.ImportStories("p1", []room.Story{
+		{Key: "PAY-12", URL: "https://acme.atlassian.net/browse/PAY-12", Title: "Refund by card"},
+		{Title: "No ticket"},
+	})
+	rm.CastVote("p1", "5", room.AnyRound)
+	rm.Show("p1")
+	rm.Estimate("p1", "5", room.AnyRound)
+
+	var out estimatesOut
+	call(t, cs, "get_estimates", map[string]any{"room": "team42"}, &out)
+	want := estimate{Key: "PAY-12", URL: "https://acme.atlassian.net/browse/PAY-12", Title: "Refund by card", Estimate: "5", OnTable: true}
+	if len(out.Stories) != 2 || out.Stories[0] != want {
+		t.Fatalf("unexpected stories: %+v", out.Stories)
+	}
+	table := "| # | Key | Story | Estimate |\n| --- | --- | --- | --- |\n| 1 | PAY-12 | Refund by card | 5 |\n| 2 |  | No ticket |  |\n"
+	if out.Markdown != table {
+		t.Fatalf("unexpected table:\n%s", out.Markdown)
+	}
+}
+
 func TestGetEstimates_AnEmptyListAndAnUnopenedRoom(t *testing.T) {
 	_, cs, _ := seatIn42(t)
 	var out estimatesOut

@@ -8,7 +8,7 @@ import { historyKey } from '#lib/seat.ts';
  * it a day after the last activity and at every restart, and a story is
  * delivered days after the vote. The first browser back replays what it kept.
  */
-export type Kept = Pick<Story, 'title' | 'estimate' | 'actual'>;
+export type Kept = Pick<Story, 'key' | 'url' | 'title' | 'estimate' | 'actual'>;
 
 type HistoryStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -51,8 +51,8 @@ function saveHistory(storage: HistoryStorage, roomId: string, kept: Kept[]): voi
  */
 export function mergeHistory(kept: Kept[], stories: Story[]): Kept[] {
   const byTitle = new Map(kept.map((story) => [story.title, story]));
-  for (const { title, estimate, actual } of stories) {
-    if (estimate) byTitle.set(title, actual ? { title, estimate, actual } : { title, estimate });
+  for (const { key, url, title, estimate, actual } of stories) {
+    if (estimate) byTitle.set(title, { ...(key && { key }), ...(url && { url }), title, estimate, ...(actual && { actual }) });
     else byTitle.delete(title);
   }
   return [...byTitle.values()].slice(-MAX_KEPT);
