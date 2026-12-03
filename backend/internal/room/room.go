@@ -618,6 +618,16 @@ func (r *Room) reveal(by string) {
 
 // everyoneVoted reports whether at least one participant sits and all of them
 // hold a vote. Callers hold r.mu.
+// anyVote reports whether a seat holds a card. Callers hold r.mu.
+func (r *Room) anyVote() bool {
+	for _, p := range r.players {
+		if p.Vote != "" {
+			return true
+		}
+	}
+	return false
+}
+
 func (r *Room) everyoneVoted() bool {
 	seated := 0
 	for _, p := range r.players {

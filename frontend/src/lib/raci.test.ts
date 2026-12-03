@@ -203,6 +203,11 @@ describe('the exports', () => {
     const m = matrixOf('', ['a|b'], [['x', '-'], ['y', 'AR']]);
     expect(matrixMarkdown(m, 'Task')).toBe('| Task | a\\|b |\n| --- | :-: |\n| x |   |\n| y | A/R |\n');
   });
+
+  it('keeps a name from rendering as an image, a link or a tag', () => {
+    const m = matrixOf('', ['![x](https://a.example/p.png)'], [['<img src=y>', 'R']]);
+    expect(matrixMarkdown(m, 'Task')).toBe('| Task | !\\[x\\](https://a.example/p.png) |\n| --- | :-: |\n| &lt;img src=y> | R |\n');
+  });
 });
 
 /*

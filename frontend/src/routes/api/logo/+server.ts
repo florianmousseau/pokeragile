@@ -16,7 +16,9 @@ async function premiereImage(urls: string[], signal: AbortSignal): Promise<{ oct
     const cible = adresseSure(brute);
     const r = cible ? await charger(cible, signal, 'image/*').catch(() => null) : null;
     if (!r?.res.ok) continue;
-    const octets = await lireDebut(r.res, OCTETS_MAX + 1);
+    // A body cut mid-read is one icon lost, not the whole search.
+    const octets = await lireDebut(r.res, OCTETS_MAX + 1).catch(() => null);
+    if (!octets) continue;
     const type = typeImage(octets);
     if (type && octets.length <= OCTETS_MAX) return { octets, type };
   }
@@ -28,7 +30,8 @@ export const GET: RequestHandler = async ({ url }) => {
   if (!cible) return new Response(null, { status: 400 });
   try {
     const signal = AbortSignal.timeout(8000);
-    const page = await pageDAccueil(cible, signal);
+    // A home page that does not answer still leaves the usual paths and the public service.
+    const page = await pageDAccueil(cible, signal).catch(() => null);
     const declares = page ? (await manifeste(page.html, page.url, signal).catch(() => null))?.icones ?? [] : [];
     // The site's own icons first; the public service only when it serves none.
     const urls = [...iconesDe(page?.html ?? '', page?.url ?? cible).slice(0, 3), ...declares.slice(0, 2), iconeDeSecours(cible.hostname)];

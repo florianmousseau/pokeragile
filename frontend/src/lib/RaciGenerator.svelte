@@ -60,10 +60,12 @@
   });
 
   $effect(() => {
-    const wanted = link ?? '';
-    const untouched = wanted === start && location.hash === '';
-    if (untouched || wanted === location.hash) return;
-    history.replaceState(history.state, '', wanted || location.pathname + location.search);
+    // A matrix past the cap keeps the last link that fit, rather than none.
+    if (link === null) return;
+    // An anchor such as #faq is the visitor's, until the matrix is touched.
+    const untouched = link === start && !location.hash.startsWith('#m=');
+    if (untouched || link === location.hash) return;
+    history.replaceState(history.state, '', link);
   });
 
   const oneLine = (value: string) => value.replaceAll('\r', ' ').replaceAll('\n', ' ').slice(0, MAX_NAME);

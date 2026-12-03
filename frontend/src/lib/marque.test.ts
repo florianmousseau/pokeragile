@@ -37,6 +37,17 @@ describe('marqueDe', () => {
   it('ignores a white or black theme colour, and names the domain when nothing else does', () => {
     expect(marqueDe('<meta name="theme-color" content="#fff">', 'www.globex.com')).toEqual({ nom: 'Globex', couleur: null, site: 'www.globex.com' });
   });
+  it('takes the tile colour when the theme colour is neutral or unreadable', () => {
+    const tuile = `<meta name="msapplication-TileColor" content="#0055a4">`;
+    expect(marqueDe(`<meta name="theme-color" content="#ffffff">${tuile}`, 'zenith.io').couleur).toBe('#0055a4');
+    expect(marqueDe(`<meta name="theme-color" content="var(--brand)">${tuile}`, 'zenith.io').couleur).toBe('#0055a4');
+  });
+  it('reads an attribute written with spaces around the equals sign', () => {
+    expect(marqueDe(`<meta name = "theme-color" content = "#E30613">`, 'acme.fr').couleur).toBe('#e30613');
+  });
+  it('keeps a character reference past the last code point instead of failing', () => {
+    expect(marqueDe(`<meta name="theme-color" content="#E30613"><title>Acme &#99999999;</title>`, 'acme.fr')).toEqual({ nom: 'Acme &#99999999;', couleur: '#e30613', site: 'acme.fr' });
+  });
   it('keeps the name within the room limit', () => {
     expect(marqueDe(`<title>${'x'.repeat(80)}</title>`, 'acme.com').nom).toBe('Acme');
   });

@@ -33,6 +33,22 @@ const MaxNameLength = 30
 // maxTitlesPerCall bounds the work of one add_stories call.
 const maxTitlesPerCall = 2 * room.MaxStories
 
+// maxTitleInput is how much of one title is read: room.MaxStoryLength runes,
+// with room for the spaces the join collapses. The room cuts the rest anyway.
+const maxTitleInput = 4 * room.MaxStoryLength
+
+// headOf is the first n runes of s, read no further than they reach.
+func headOf(s string, n int) string {
+	count := 0
+	for i := range s {
+		if count == n {
+			return s[:i]
+		}
+		count++
+	}
+	return s
+}
+
 var roomID = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
 
 var (
@@ -215,8 +231,9 @@ func (s service) add(_ context.Context, _ *mcp.CallToolRequest, in addIn) (*mcp.
 	}
 	titles := make([]string, len(in.Stories))
 	for i, t := range in.Stories {
-		// One story per item: a line break inside a title is a space.
-		titles[i] = strings.Join(strings.Fields(t), " ")
+		// One story per item: a line break inside a title is a space. Cut first,
+		// so a huge title costs no more than one the room would keep.
+		titles[i] = strings.Join(strings.Fields(headOf(t, maxTitleInput)), " ")
 	}
 	done, err := rm.AddStoryTitles(id, titles)
 	if err != nil {
@@ -321,8 +338,9 @@ one point. Vote one card of the room deck ("cards") with vote, with a one or
 two sentence reason: votes and reasons stay hidden until a person reveals
 them, and get_room shows the results after the reveal. People choose the story
 on the table, reveal, and keep the estimate of each story; get_estimates
-returns the kept estimates, for you to write back to the tracker yourself.
-PokerAgile connects to no tracker.
+returns the kept estimates, for you to write back to the tracker yourself:
+write back only a story whose estimate is not empty, and none whose title
+two stories share. PokerAgile connects to no tracker.
 
 Once you have delivered a story the team estimated here, report what it cost
 with report_actual: files touched, lines added and removed, tests added, and

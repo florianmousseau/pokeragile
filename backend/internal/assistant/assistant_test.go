@@ -341,8 +341,8 @@ func TestGetEstimates_ListsKeptEstimatesAndAMarkdownTable(t *testing.T) {
 		"stories": []string{"CSV export", "Login | SSO", "Search"}}, nil)
 	rm.CastVote("p1", "5", room.AnyRound)
 	rm.Show("p1")
-	rm.Estimate("p1", "5")
-	rm.SelectStory("p1", 1)
+	rm.Estimate("p1", "5", room.AnyRound)
+	rm.SelectStory("p1", 1, room.AnyRound)
 
 	var out estimatesOut
 	call(t, cs, "get_estimates", map[string]any{"room": "https://pokeragile.com/team42"}, &out)
@@ -376,7 +376,7 @@ func TestGetEstimates_AnEmptyListAndAnUnopenedRoom(t *testing.T) {
 func TestGetRoom_NamesTheStoryOnTheTableAndTheDeck(t *testing.T) {
 	rm, cs, _ := seatIn42(t)
 	rm.AddStories("p1", "CSV export\nLogin")
-	rm.SelectStory("p1", 1)
+	rm.SelectStory("p1", 1, room.AnyRound)
 	var read stateOut
 	call(t, cs, "get_room", map[string]any{"room": "team42"}, &read)
 	if read.Story != "Login" || len(read.State.Cards) == 0 {
@@ -407,10 +407,10 @@ func TestServer_OffersNoHostTool(t *testing.T) {
 func keep(t *testing.T, rm *room.Room, estimates ...string) {
 	t.Helper()
 	for i, card := range estimates {
-		rm.SelectStory("p1", i)
+		rm.SelectStory("p1", i, room.AnyRound)
 		rm.CastVote("p1", card, room.AnyRound)
 		rm.Show("p1")
-		rm.Estimate("p1", card)
+		rm.Estimate("p1", card, room.AnyRound)
 	}
 }
 
@@ -541,7 +541,7 @@ func TestGetRoom_NamesTheDeliveredStoriesThatLookLikeTheOneOnTheTable(t *testing
 		}
 	}
 
-	rm.SelectStory("p1", 5)
+	rm.SelectStory("p1", 5, room.AnyRound)
 	var out stateOut
 	call(t, cs, "get_room", map[string]any{"room": "team42"}, &out)
 	if len(out.Similar) != 2 {
@@ -553,7 +553,7 @@ func TestGetRoom_NamesTheDeliveredStoriesThatLookLikeTheOneOnTheTable(t *testing
 		}
 	}
 
-	rm.SelectStory("p1", 6)
+	rm.SelectStory("p1", 6, room.AnyRound)
 	out = stateOut{}
 	call(t, cs, "get_room", map[string]any{"room": "team42"}, &out)
 	if out.Story != "Migrate Postgres to version 17" || out.Similar != nil {
@@ -576,7 +576,7 @@ func TestVote_ARoundTheTeamLeftIsRefused(t *testing.T) {
 	var joined joinOut
 	call(t, cs, "join_room", map[string]any{"room": "team42", "name": "Claude"}, &joined)
 	seen := joined.State.Round
-	rm.SelectStory("p1", 1)
+	rm.SelectStory("p1", 1, room.AnyRound)
 
 	res := call(t, cs, "vote", map[string]any{"room": "team42", "seat": joined.Seat, "card": "8", "round": seen}, nil)
 	if !res.IsError {
@@ -594,5 +594,22 @@ func TestMarkdownCell_KeepsATitleInert(t *testing.T) {
 	want := `\[clic\](http://x) \\\| &lt;img> a\|b`
 	if got != want {
 		t.Fatalf("got %q, want %q", got, want)
+	}
+}
+
+func TestHeadOf_StopsAtNRunes(t *testing.T) {
+	if got := headOf("éàü", 2); got != "éà" {
+		t.Fatalf("expected the first two runes, got %q", got)
+	}
+	if got := headOf("ab", 5); got != "ab" {
+		t.Fatalf("a short title is kept whole, got %q", got)
+	}
+}
+
+func TestInstructions_WriteBackOnlyKeptAndUnambiguousEstimates(t *testing.T) {
+	for _, want := range []string{"only a story whose estimate is not empty", "none whose title\ntwo stories share"} {
+		if !strings.Contains(instructions, want) {
+			t.Errorf("the instructions no longer say %q", want)
+		}
 	}
 }

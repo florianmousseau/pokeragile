@@ -62,8 +62,8 @@ func (r *Room) AddStoryTitles(initiatorID string, titles []string) (StoriesAdded
 		// history was replayed, are already estimated.
 		if r.currentStory < 0 {
 			r.currentStory = len(r.stories) - out.Added
-			// A result revealed before the story existed is not its estimate.
-			if r.state == StateRevealed {
+			// A result revealed, or votes cast, before the story existed are not its estimate.
+			if r.state == StateRevealed || r.anyVote() {
 				r.newRound()
 			}
 		}
@@ -115,9 +115,11 @@ func (r *Room) ClearStories(initiatorID string) {
 }
 
 // SelectStory puts a story on the table and starts a fresh round for it.
-func (r *Room) SelectStory(initiatorID string, index int) {
+// round is the round the sender saw: a click from a screen that missed
+// another story being put on the table is refused.
+func (r *Room) SelectStory(initiatorID string, index, round int) {
 	r.mutate(func() {
-		if !r.allowed(initiatorID) || index < 0 || index >= len(r.stories) || index == r.currentStory {
+		if !r.allowed(initiatorID) || !r.current(round) || index < 0 || index >= len(r.stories) || index == r.currentStory {
 			return
 		}
 		r.currentStory = index
@@ -128,9 +130,11 @@ func (r *Room) SelectStory(initiatorID string, index int) {
 
 // Estimate keeps a card of the deck, or nothing, as the estimate of the story
 // on the table. Only once the votes are revealed: the team decides on them.
-func (r *Room) Estimate(initiatorID, card string) {
+// round is the round the sender saw: an estimate from a stale screen does not
+// land on the story revealed since.
+func (r *Room) Estimate(initiatorID, card string, round int) {
 	r.mutate(func() {
-		if !r.allowed(initiatorID) || r.currentStory < 0 || r.state != StateRevealed {
+		if !r.allowed(initiatorID) || !r.current(round) || r.currentStory < 0 || r.state != StateRevealed {
 			return
 		}
 		if card != "" && !slices.Contains(r.cards, card) {

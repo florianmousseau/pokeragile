@@ -12,9 +12,16 @@ function cellCsv(value: string): string {
   return quoted ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 
-/** One Markdown table cell, on a single line, with its pipes escaped. */
+/** One Markdown table cell, on a single line and inert: no link, image or tag a wiki would render. */
 function cellMd(value: string): string {
-  return value.replaceAll('|', String.raw`\|`).replaceAll('\r', ' ').replaceAll('\n', ' ');
+  return value
+    .replaceAll('\\', '\\\\')
+    .replaceAll('|', String.raw`\|`)
+    .replaceAll('[', String.raw`\[`)
+    .replaceAll(']', String.raw`\]`)
+    .replaceAll('<', '&lt;')
+    .replaceAll('\r', ' ')
+    .replaceAll('\n', ' ');
 }
 
 /** What one cell holds. `AR` is the person who answers for the task and also does it. */

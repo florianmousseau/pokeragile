@@ -21,8 +21,10 @@
   import { resultMarkdown, withCredit } from '#lib/export.ts';
   import { credit } from '#lib/credit.svelte.ts';
   import { deviceStorage, loadName, saveName } from '#lib/seat.ts';
+  import { brouillonPour } from '#lib/brouillon-stories.svelte.ts';
 
   const roomId = $derived(page.params.id ?? '');
+  $effect.pre(() => brouillonPour(roomId));
   const equipe = $derived(equipeDe(page.url.searchParams));
   let { data }: { data: { T: Translation } } = $props();
   const words = roomWords(() => data.T);

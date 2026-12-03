@@ -25,7 +25,7 @@
         </tr>
       </thead>
       <tbody>
-        {#each similar as story (story.title)}
+        {#each similar as story, i (i)}
           <tr>
             <td>{story.title}</td>
             <td class="card">{story.estimate}</td>

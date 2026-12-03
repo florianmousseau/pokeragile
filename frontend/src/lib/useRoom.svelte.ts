@@ -216,9 +216,11 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   function startTimer(seconds: number) { send('timer', String(seconds)); }
   // A frame holds 4 KB: a long paste leaves in several, each of whole lines.
   // A title past MAX_STORY_LENGTH is cut by the server anyway: cut here, no single line outgrows a frame.
-  function addStories(text: string) {
-    const lines = text.split('\n').map((line) => [...line].slice(0, MAX_STORY_LENGTH).join(''));
-    for (const part of chunkLines(lines.join('\n'), 2500, jsonLength)) send('addStories', part);
+  // False when a part could not leave: the caller keeps what the visitor typed.
+  function addStories(text: string): boolean {
+    // Trimmed before the cut, as the server trims: leading spaces must not eat the title.
+    const lines = text.split('\n').map((line) => [...line.trim()].slice(0, MAX_STORY_LENGTH).join(''));
+    return chunkLines(lines.join('\n'), 2500, jsonLength).every((part) => send('addStories', part));
   }
   function clearStories() { send('clearStories'); }
   function selectStory(index: number): boolean {
