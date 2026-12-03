@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.84] - 2026-12-03
+
+- feat(stories): a story keeps the key and the link of its ticket (#519)
+
 ## [0.0.83] - 2026-12-03
 
 - fix: review batch of 2026-12-03 (stale commands, kept drafts, inert exports) (#514)
