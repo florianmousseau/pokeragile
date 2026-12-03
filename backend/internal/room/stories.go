@@ -62,8 +62,8 @@ func (r *Room) AddStoryTitles(initiatorID string, titles []string) (StoriesAdded
 		// history was replayed, are already estimated.
 		if r.currentStory < 0 {
 			r.currentStory = len(r.stories) - out.Added
-			// A result revealed before the story existed is not its estimate.
-			if r.state == StateRevealed {
+			// A result revealed, or votes cast, before the story existed are not its estimate.
+			if r.state == StateRevealed || r.anyVote() {
 				r.newRound()
 			}
 		}

@@ -242,3 +242,23 @@ func TestEstimateAndSelect_RefuseARoundThatHasGone(t *testing.T) {
 		t.Fatalf("expected 8 from the current round, got %q", got)
 	}
 }
+
+func TestAddStories_TheFirstStoryDoesNotInheritVotesCastBeforeIt(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	r.Join("p2", "Bob", false)
+	r.CastVote("p1", "5", AnyRound)
+	before := snap(r).Round
+	r.AddStories("p1", "A")
+	s := snap(r)
+	if s.Round != before+1 || s.Current != 0 {
+		t.Fatalf("expected a fresh round on the first story, got round %d (was %d), current %d", s.Round, before, s.Current)
+	}
+	r.mu.Lock()
+	kept := r.anyVote()
+	r.mu.Unlock()
+	if kept {
+		t.Fatal("a vote cast before the story existed was kept")
+	}
+}

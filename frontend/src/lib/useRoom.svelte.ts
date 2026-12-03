@@ -218,7 +218,8 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   // A title past MAX_STORY_LENGTH is cut by the server anyway: cut here, no single line outgrows a frame.
   // False when a part could not leave: the caller keeps what the visitor typed.
   function addStories(text: string): boolean {
-    const lines = text.split('\n').map((line) => [...line].slice(0, MAX_STORY_LENGTH).join(''));
+    // Trimmed before the cut, as the server trims: leading spaces must not eat the title.
+    const lines = text.split('\n').map((line) => [...line.trim()].slice(0, MAX_STORY_LENGTH).join(''));
     return chunkLines(lines.join('\n'), 2500, jsonLength).every((part) => send('addStories', part));
   }
   function clearStories() { send('clearStories'); }

@@ -4,3 +4,12 @@
  * story added by someone else moves it, and a draft held inside it was lost.
  */
 export const brouillon = $state({ texte: '' });
+
+let salleDuBrouillon = '';
+
+/** A draft belongs to its room: titles typed in one never show up in the next. */
+export function brouillonPour(salle: string): void {
+  if (salle === salleDuBrouillon) return;
+  salleDuBrouillon = salle;
+  brouillon.texte = '';
+}
