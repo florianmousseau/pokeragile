@@ -64,10 +64,10 @@
     <table>
       <thead><tr><th></th><th>En jours-homme</th><th>En points</th></tr></thead>
       <tbody>
-        <tr><td>Estimation du lot</td><td>80 jours-homme</td><td>120 points</td></tr>
-        <tr><td>Capacité par sprint</td><td>4 personnes x 10 jours = 40 jours-homme</td><td>21, 24 et 26 points sur les 3 derniers sprints</td></tr>
-        <tr><td>Prévision</td><td>2 sprints</td><td>5 à 6 sprints</td></tr>
-        <tr><td>Réalité</td><td>6 sprints</td><td>6 sprints</td></tr>
+        <tr><th scope="row">Estimation du lot</th><td>80 jours-homme</td><td>120 points</td></tr>
+        <tr><th scope="row">Capacité par sprint</th><td>4 personnes x 10 jours = 40 jours-homme</td><td>21, 24 et 26 points sur les 3 derniers sprints</td></tr>
+        <tr><th scope="row">Prévision</th><td>2 sprints</td><td>5 à 6 sprints</td></tr>
+        <tr><th scope="row">Réalité</th><td>6 sprints</td><td>6 sprints</td></tr>
       </tbody>
     </table>
     </div>
@@ -105,10 +105,10 @@
     <table>
       <thead><tr><th>Situation</th><th>Choix</th></tr></thead>
       <tbody>
-        <tr><td>Équipe stable qui travaille en sprints</td><td>Points</td></tr>
-        <tr><td>Prévoir une date pour un lot de stories</td><td>Points et vélocité</td></tr>
-        <tr><td>Devis au forfait, facture</td><td>Jours-homme</td></tr>
-        <tr><td>Tâche isolée, confiée à une personne connue</td><td>Jours ou heures</td></tr>
+        <tr><th scope="row">Équipe stable qui travaille en sprints</th><td>Points</td></tr>
+        <tr><th scope="row">Prévoir une date pour un lot de stories</th><td>Points et vélocité</td></tr>
+        <tr><th scope="row">Devis au forfait, facture</th><td>Jours-homme</td></tr>
+        <tr><th scope="row">Tâche isolée, confiée à une personne connue</th><td>Jours ou heures</td></tr>
       </tbody>
     </table>
     </div>

@@ -59,8 +59,19 @@ describe('the home form', () => {
 
   it('reads the site when the field is left, and before the room is created', () => {
     expect(accueil).toMatch(/id="team-site"[\s\S]*?onchange=\{\(\) => lecteur\.lire\(teamSite\)\}/);
-    expect(accueil).toContain('const takeSiteColors = () => lecteur.lire(teamSite, true);');
+    expect(accueil).toContain('return lecteur.lire(teamSite, true);');
     expect(accueil).toMatch(/async function createRoom\(\)[\s\S]*?await lecteur\.lire\(teamSite\)[\s\S]*?fetch\(/);
+  });
+
+  it('drops an answer for an address no longer in the field, and keeps what the visitor typed', () => {
+    expect(accueil).toMatch(/await res\.json\(\) : \{\};\s*if \(!actuelle\(\)\) return false;/);
+    expect(accueil).toContain('if (marque.nom && nomLibre()) teamName = nomDuSite = marque.nom;');
+    expect(accueil).toContain('if (marque.couleur && couleurLibre()) teamColor = couleurDuSite = marque.couleur;');
+    expect(accueil).toContain('if (c && couleurLibre()) teamColor = couleurDuSite = c;');
+  });
+
+  it('takes the logo away when the site field is emptied', () => {
+    expect(accueil).toMatch(/id="team-site"[\s\S]*?oninput=\{siteSaisi\}/);
   });
 });
 

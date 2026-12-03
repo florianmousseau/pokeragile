@@ -10,7 +10,10 @@ export function isGap(story: Story): boolean {
   return !!story.looksLike && story.looksLike !== story.estimate;
 }
 
-/** The "measure" command: position, files, lines added, lines removed, then tests and minutes a person does not enter. */
-export function measurePayload(index: number, a: Pick<Actual, 'files' | 'added' | 'removed'>): string {
-  return [index, a.files, a.added, a.removed, 0, 0].join(',');
+/**
+ * The "measure" command: position, files, lines added, lines removed, then
+ * tests and minutes, which a person does not enter: those already reported stay.
+ */
+export function measurePayload(index: number, a: Pick<Actual, 'files' | 'added' | 'removed'>, before?: Pick<Actual, 'tests' | 'minutes'> | null): string {
+  return [index, a.files, a.added, a.removed, before?.tests ?? 0, before?.minutes ?? 0].join(',');
 }

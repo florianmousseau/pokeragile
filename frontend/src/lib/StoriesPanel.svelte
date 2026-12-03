@@ -17,11 +17,11 @@
     T: Translation;
     X: Extras;
     canRun: boolean;
-    onAdd: (text: string) => void;
+    onAdd: (text: string) => boolean;
     onClear: () => void;
     onSelect: (index: number) => void;
     // The "measure" command, ready to send: built here so the room page carries none of it.
-    onMeasure: (payload: string) => void;
+    onMeasure: (payload: string) => boolean;
   } = $props();
 
   let copied = $state(false);
@@ -39,8 +39,9 @@
     const field = (name: string) => Number(new FormData(form).get(name));
     const actual = { files: field('files'), added: field('added'), removed: field('removed') };
     if (actual.added + actual.removed <= 0) return;
-    onMeasure(measurePayload(field('story'), actual));
-    form.reset();
+    const index = field('story');
+    // What only an assistant reports (tests, minutes) stays; a measure that did not leave stays typed.
+    if (onMeasure(measurePayload(index, actual, stories[index]?.actual))) form.reset();
   }
 
   function add(e: SubmitEvent) {
@@ -49,7 +50,7 @@
     // What the list cannot take stays in the field instead of vanishing.
     const lines = brouillon.texte.split('\n').filter((line) => line.trim());
     const room = Math.max(0, MAX_STORIES - stories.length);
-    if (room > 0) onAdd(lines.slice(0, room).join('\n'));
+    if (room > 0 && !onAdd(lines.slice(0, room).join('\n'))) return;
     brouillon.texte = lines.slice(room).join('\n');
   }
 

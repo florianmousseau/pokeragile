@@ -177,6 +177,8 @@
       teamSite = kept.site;
       teamLogo = kept.logo;
       teamOpen = true;
+      nomDuSite = kept.nom;
+      couleurDuSite = kept.couleur;
       // A look kept before logos existed has its site and no logo: read again.
       if (kept.logo) lecteur.deja(kept.site);
       else lecteur.lire(kept.site);
@@ -202,36 +204,62 @@
   let siteLoading = $state(false);
   let siteError = $state('');
 
+  // What the last read put in the name and colour fields: a later read may
+  // replace those, never what the visitor typed or picked in between.
+  let nomDuSite = '';
+  let couleurDuSite = DEFAULT_COLOR;
+  const nomLibre = () => !teamName || teamName === nomDuSite;
+  const couleurLibre = () => teamColor === DEFAULT_COLOR || teamColor === couleurDuSite;
+
   // The company's own site names the team and gives its colour. True when
-  // something was taken from it, so a failed read can be tried again.
+  // something was taken from it, so a failed read can be tried again. An
+  // answer for an address no longer in the field is dropped.
   async function lireSite(site: string): Promise<boolean> {
+    const actuelle = () => teamSite.trim() === site;
     siteLoading = true;
     siteError = '';
     try {
       const res = await fetch(`/api/marque?site=${encodeURIComponent(site)}`, { signal: AbortSignal.timeout(8000) });
       const marque: { nom?: string; couleur?: string | null; site?: string } = res.ok ? await res.json() : {};
-      if (marque.nom) teamName = marque.nom;
+      if (!actuelle()) return false;
+      if (marque.nom && nomLibre()) teamName = nomDuSite = marque.nom;
       teamLogo = marque.site ?? '';
-      if (marque.couleur) teamColor = marque.couleur;
+      if (marque.couleur && couleurLibre()) teamColor = couleurDuSite = marque.couleur;
       colourFromLogo = !marque.couleur && !!teamLogo;
       if (!marque.couleur && !teamLogo) siteError = teamSiteError;
       return !siteError;
     } catch {
-      siteError = teamSiteError;
+      if (actuelle()) {
+        teamLogo = '';
+        siteError = teamSiteError;
+      }
       return false;
     } finally {
       siteLoading = false;
     }
   }
 
+  // An emptied site field takes its logo away with it.
+  function siteSaisi() {
+    if (teamSite.trim()) return;
+    teamLogo = '';
+    colourFromLogo = false;
+    siteError = '';
+  }
+
   const lecteur = lecteurDeSite(lireSite);
-  const takeSiteColors = () => lecteur.lire(teamSite, true);
+  // Asked for by the visitor: the site's look replaces what is in the fields.
+  const takeSiteColors = () => {
+    nomDuSite = teamName;
+    couleurDuSite = teamColor;
+    return lecteur.lire(teamSite, true);
+  };
 
   function logoLoaded(img: HTMLImageElement) {
     if (!colourFromLogo) return;
     colourFromLogo = false;
     const c = couleurDuLogo(img);
-    if (c) teamColor = c;
+    if (c && couleurLibre()) teamColor = couleurDuSite = c;
     else siteError = teamSiteError;
   }
 
@@ -253,11 +281,15 @@
     teamSite = '';
     teamLogo = '';
     teamOpen = false;
+    nomDuSite = '';
+    couleurDuSite = DEFAULT_COLOR;
     colourFromLogo = false;
     siteError = '';
     error = '';
     lecteur.oublier();
     oublierHabillage(deviceStorage());
+    // The button goes with the options it reset: the keyboard resumes on the first field.
+    document.getElementById('cards-input')?.focus();
   }
 
   const CREATE_TIMEOUT_MS = 15000;
@@ -382,6 +414,7 @@
               spellcheck="false"
               placeholder="acme.com"
               bind:value={teamSite}
+              oninput={siteSaisi}
               onchange={() => lecteur.lire(teamSite)}
               onkeydown={(e) => { if (e.key === 'Enter') { e.preventDefault(); takeSiteColors(); } }}
             />

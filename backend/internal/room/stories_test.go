@@ -43,12 +43,12 @@ func TestSelectStory_StartsAFreshRound(t *testing.T) {
 	r.CastVote("p1", "5", AnyRound)
 	r.Show("p1")
 	round := snap(r).Round
-	r.SelectStory("p1", 1)
+	r.SelectStory("p1", 1, AnyRound)
 	s := snap(r)
 	if s.Current != 1 || s.State != StateVoting || s.Round != round+1 || s.Results != nil {
 		t.Fatalf("expected a fresh round on story 1, got %+v", s)
 	}
-	r.SelectStory("p1", 7)
+	r.SelectStory("p1", 7, AnyRound)
 	if snap(r).Current != 1 {
 		t.Fatal("an index out of the list moved the table")
 	}
@@ -59,17 +59,17 @@ func TestEstimate_KeepsACardOnlyAfterTheReveal(t *testing.T) {
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
 	r.AddStories("p1", "A")
-	r.Estimate("p1", "5")
+	r.Estimate("p1", "5", AnyRound)
 	if snap(r).Stories[0].Estimate != "" {
 		t.Fatal("an estimate was kept before the reveal")
 	}
 	r.CastVote("p1", "5", AnyRound)
 	r.Show("p1")
-	r.Estimate("p1", "XL")
+	r.Estimate("p1", "XL", AnyRound)
 	if snap(r).Stories[0].Estimate != "" {
 		t.Fatal("a card outside the deck was kept")
 	}
-	r.Estimate("p1", "8")
+	r.Estimate("p1", "8", AnyRound)
 	if got := snap(r).Stories[0].Estimate; got != "8" {
 		t.Fatalf("expected 8, got %q", got)
 	}
@@ -193,7 +193,7 @@ func TestAddStories_ARevealedRoundIsNotTheNewStorysResult(t *testing.T) {
 	if s.Current != 0 || s.State != StateVoting || s.Results != nil || s.Round != round+1 {
 		t.Fatalf("the story went on the table with the old result: %+v", s)
 	}
-	r.Estimate("p1", "5")
+	r.Estimate("p1", "5", AnyRound)
 	if snap(r).Stories[0].Estimate != "" {
 		t.Fatal("the result of a round before the story became its estimate")
 	}
@@ -217,5 +217,28 @@ func TestAutoReveal_RevealsWhenTheLastMissingVoterGoes(t *testing.T) {
 				t.Fatal("the round still waits for a vote nobody owes")
 			}
 		})
+	}
+}
+
+func TestEstimateAndSelect_RefuseARoundThatHasGone(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	r.AddStories("p1", "A\nB\nC")
+	stale := snap(r).Round
+	r.SelectStory("p1", 1, stale)
+	r.CastVote("p1", "5", AnyRound)
+	r.Show("p1")
+	r.Estimate("p1", "8", stale)
+	if got := snap(r).Stories[1].Estimate; got != "" {
+		t.Fatalf("an estimate from a screen that missed the round landed on story 1: %q", got)
+	}
+	r.SelectStory("p1", 2, stale)
+	if snap(r).Current != 1 {
+		t.Fatal("a select from a screen that missed the round moved the table")
+	}
+	r.Estimate("p1", "8", snap(r).Round)
+	if got := snap(r).Stories[1].Estimate; got != "8" {
+		t.Fatalf("expected 8 from the current round, got %q", got)
 	}
 }

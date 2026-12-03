@@ -74,15 +74,18 @@ const localeThemeAndHeaders: Handle = async ({ event, resolve }) => {
     return event.fetch(`${event.url.pathname.replace(/\/$/, "")}/introuvable`);
   }
 
-  const accueil = accueilDuVisiteur(
+  // Only a page read is sent elsewhere: a client following a 302 drops a POST body.
+  const lecture = event.request.method === "GET" || event.request.method === "HEAD";
+  const accueil = lecture && accueilDuVisiteur(
     event.url.pathname,
     event.request.headers.get("cookie") ?? "",
     event.request.headers.get("accept-language") ?? "",
   );
-  if (accueil !== null) {
+  if (accueil) {
     return new Response(null, {
       status: 302,
       headers: {
+        ...SECURITY_HEADERS,
         location: `${accueil}${event.url.search}`,
         vary: VARY_RACINE,
         "cache-control": "private, no-store",

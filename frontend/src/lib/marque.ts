@@ -31,7 +31,7 @@ export function adresseSure(saisie: string): URL | null {
 
 function attributs(balise: string): Record<string, string> {
   const res: Record<string, string> = {};
-  for (const m of balise.matchAll(/\s([a-z:-]+)=(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
+  for (const m of balise.matchAll(/\s([a-z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
     res[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? '';
   }
   return res;
@@ -48,10 +48,13 @@ function meta(liste: Record<string, string>[], cle: string): string | null {
 
 const ENTITES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
+// A reference past the last code point stays as written: fromCodePoint would throw.
+const point = (code: number, brut: string) => (code <= 0x10ffff ? String.fromCodePoint(code) : brut);
+
 function decoder(texte: string): string {
   return texte
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(Number.parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (e, n) => point(Number(n), e))
+    .replace(/&#x([0-9a-f]+);/gi, (e, n) => point(Number.parseInt(n, 16), e))
     .replace(/&([a-z]+);/gi, (e, n) => ENTITES[n.toLowerCase()] ?? e);
 }
 
@@ -177,11 +180,13 @@ export function typeImage(o: Uint8Array): string | null {
 /** The name and colour a home page declares for its company. */
 export function marqueDe(html: string, hote: string): Marque {
   const liste = metas(html);
-  const declaree = meta(liste, 'theme-color') ?? meta(liste, 'msapplication-tilecolor');
-  const couleur = declaree ? couleurCss(declaree) : null;
+  // A neutral or unreadable theme-color still lets the tile colour speak.
+  const couleur = ['theme-color', 'msapplication-tilecolor']
+    .map((cle) => couleurCss(meta(liste, cle) ?? ''))
+    .find((c) => c !== null && !NEUTRES.has(c));
   return {
     nom: nomDuSite(liste, html, hote),
-    couleur: couleur && !NEUTRES.has(couleur) ? couleur : null,
+    couleur: couleur ?? null,
     site: hote,
   };
 }

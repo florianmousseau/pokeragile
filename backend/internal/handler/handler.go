@@ -353,7 +353,7 @@ var commands = map[string]command{
 	"hideSimilar":    func(rm *room.Room, id, p string, _ int) { rm.SetHideSimilar(id, p == "on") },
 	"addStories":     func(rm *room.Room, id, p string, _ int) { rm.AddStories(id, p) },
 	"clearStories":   func(rm *room.Room, id, _ string, _ int) { rm.ClearStories(id) },
-	"estimate":       func(rm *room.Room, id, p string, _ int) { rm.Estimate(id, p) },
+	"estimate":       func(rm *room.Room, id, p string, round int) { rm.Estimate(id, p, round) },
 	"timer": func(rm *room.Room, id, p string, _ int) {
 		if seconds, err := strconv.Atoi(p); err == nil {
 			rm.StartTimer(id, seconds)
@@ -361,9 +361,9 @@ var commands = map[string]command{
 	},
 	"measure": measure,
 	"restore": restore,
-	"selectStory": func(rm *room.Room, id, p string, _ int) {
+	"selectStory": func(rm *room.Room, id, p string, round int) {
 		if index, err := strconv.Atoi(p); err == nil {
-			rm.SelectStory(id, index)
+			rm.SelectStory(id, index, round)
 		}
 	},
 }

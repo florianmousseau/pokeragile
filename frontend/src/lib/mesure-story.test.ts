@@ -19,6 +19,10 @@ describe('a delivered story', () => {
   it('is sent as six whole numbers, the way the room reads them', () => {
     expect(measurePayload(2, { files: 4, added: 120, removed: 30 })).toBe('2,4,120,30,0,0');
   });
+
+  it('keeps the tests and minutes an assistant already reported when a person corrects the lines', () => {
+    expect(measurePayload(2, { files: 5, added: 100, removed: 10 }, actual)).toBe('2,5,100,10,6,45');
+  });
 });
 
 describe('the stories panel', () => {
