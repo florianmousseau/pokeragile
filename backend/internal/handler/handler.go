@@ -352,6 +352,7 @@ var commands = map[string]command{
 	"autoReveal":     func(rm *room.Room, id, p string, _ int) { rm.SetAutoReveal(id, p == "on") },
 	"hideSimilar":    func(rm *room.Room, id, p string, _ int) { rm.SetHideSimilar(id, p == "on") },
 	"addStories":     func(rm *room.Room, id, p string, _ int) { rm.AddStories(id, p) },
+	"importStories":  importStories,
 	"clearStories":   func(rm *room.Room, id, _ string, _ int) { rm.ClearStories(id) },
 	"estimate":       func(rm *room.Room, id, p string, round int) { rm.Estimate(id, p, round) },
 	"timer": func(rm *room.Room, id, p string, _ int) {
@@ -386,17 +387,28 @@ func measure(rm *room.Room, id, p string, _ int) {
 	_ = rm.ReportActual(id, n[0], room.Actual{Files: n[1], Added: n[2], Removed: n[3], Tests: n[4], Minutes: n[5]})
 }
 
+// importStories reads one ticket per line, each a JSON object with a title
+// and, when it has them, the key and the link of the ticket. A line that is
+// not one is dropped alone.
+func importStories(rm *room.Room, id, p string, _ int) {
+	_, _ = rm.ImportStories(id, storyLines(p))
+}
+
 // restore reads one kept story per line, each a JSON object shaped like a story
 // of the state, and replays them. A line that is not one is dropped alone.
 func restore(rm *room.Room, id, p string, _ int) {
-	var kept []room.Story
+	rm.Restore(id, storyLines(p))
+}
+
+func storyLines(p string) []room.Story {
+	var stories []room.Story
 	for line := range strings.SplitSeq(p, "\n") {
 		var story room.Story
 		if json.Unmarshal([]byte(line), &story) == nil {
-			kept = append(kept, story)
+			stories = append(stories, story)
 		}
 	}
-	rm.Restore(id, kept)
+	return stories
 }
 
 func cors(allowed map[string]bool, next http.Handler) http.Handler {

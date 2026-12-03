@@ -32,6 +32,37 @@ describe("storiesMarkdown", () => {
   });
 });
 
+describe("stories that came from a ticket", () => {
+  const tickets = [
+    { key: "PAY-12", url: "https://acme.atlassian.net/browse/PAY-12", title: "Refund", estimate: "5" },
+    { key: "=1+1", url: "https://acme.example/a(b)|c", title: "Odd", estimate: "" },
+    { key: "NOLINK", title: "Bare key", estimate: "3" },
+    { title: "No ticket", estimate: "8" },
+  ];
+  it("opens the CSV row with the key and closes it with the link", () => {
+    expect(storiesCsv(tickets, ["Story", "Estimate"], ["Clé", "Lien"])).toBe(
+      "Clé,Story,Estimate,Lien\r\n" +
+        "PAY-12,Refund,5,https://acme.atlassian.net/browse/PAY-12\r\n" +
+        "'=1+1,Odd,,https://acme.example/a(b)|c\r\n" +
+        "NOLINK,Bare key,3,\r\n" +
+        ",No ticket,8,\r\n",
+    );
+  });
+  it("links the key before the title in Markdown, the table kept whole", () => {
+    expect(storiesMarkdown(tickets, ["Story", "Estimate"])).toBe(
+      "| Story | Estimate |\n| --- | --- |\n" +
+        "| [PAY-12](https://acme.atlassian.net/browse/PAY-12) Refund | 5 |\n" +
+        "| [=1+1](https://acme.example/a%28b%29%7Cc) Odd | - |\n" +
+        "| NOLINK Bare key | 3 |\n" +
+        "| No ticket | 8 |\n",
+    );
+  });
+  it("does not link an address that is not https", () => {
+    expect(storiesMarkdown([{ key: "X", url: "javascript:alert(1)", title: "t", estimate: "1" }], ["S", "E"]))
+      .toBe("| S | E |\n| --- | --- |\n| X t | 1 |\n");
+  });
+});
+
 describe("chunkLines", () => {
   it("keeps whole lines under the byte limit", () => {
     const chunks = chunkLines("aaaa\nbbbb\ncccc", 9);
