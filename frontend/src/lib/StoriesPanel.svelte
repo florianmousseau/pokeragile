@@ -67,7 +67,7 @@
 
   // Built on click, in the page: the stories never leave the browser.
   function downloadCsv() {
-    const blob = new Blob(['﻿' + storiesCsv(stories, header)], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['﻿' + storiesCsv(stories, header, [X.stories.colKey, X.stories.colLink])], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -98,6 +98,13 @@
           {#each stories as story, i (i)}
             <tr class:on-table={i === current} aria-current={i === current ? 'true' : undefined}>
               <td>
+                {#if story.key}
+                  {#if story.url?.startsWith('https://')}
+                    <a class="ticket" href={story.url} target="_blank" rel="noopener noreferrer" data-testid="story-key">{story.key}</a>
+                  {:else}
+                    <span class="ticket" data-testid="story-key">{story.key}</span>
+                  {/if}
+                {/if}
                 {#if canRun && i !== current}
                   <button class="story-link" onclick={() => onSelect(i)} aria-label={X.stories.vote(story.title)}>{story.title}</button>
                 {:else}
@@ -182,6 +189,7 @@
     background: none; border: none; padding: 0; font: inherit; color: var(--color-text);
     text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
   }
+  .ticket { margin-right: 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); }
   .story-link:hover { color: var(--color-primary); }
   .story-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
   .btn-sm { padding: 0.25rem 0.75rem; font-size: 0.8rem; min-height: 0; }

@@ -56,6 +56,8 @@ export const DE: Extras = {
     vote: (t: string) => `„${t}“ schätzen`,
     copyMd: 'Als Markdown kopieren',
     downloadCsv: 'Als CSV herunterladen',
+    colKey: 'Schlüssel',
+    colLink: 'Link',
     colLines: 'Zeilen',
     colLooksLike: 'Geliefert wie',
     measureTitle: 'Eintragen, was eine Story gekostet hat',

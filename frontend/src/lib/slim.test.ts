@@ -106,6 +106,6 @@ describe('copy the result', () => {
   it('leaves the CSV as it was: the line goes to the Markdown only', () => {
     const panel = readFileSync('src/lib/StoriesPanel.svelte', 'utf8');
     expect(panel).toContain('withCredit(storiesMarkdown(stories, header), credit.line(T.results.credit))');
-    expect(panel).toContain("storiesCsv(stories, header)], { type: 'text/csv;charset=utf-8' }");
+    expect(panel).toContain("storiesCsv(stories, header, [X.stories.colKey, X.stories.colLink])], { type: 'text/csv;charset=utf-8' }");
   });
 });

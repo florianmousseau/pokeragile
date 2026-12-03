@@ -56,6 +56,8 @@ export const EN: Extras = {
     vote: (t: string) => `Estimate “${t}”`,
     copyMd: 'Copy as Markdown',
     downloadCsv: 'Download as CSV',
+    colKey: 'Key',
+    colLink: 'Link',
     colLines: 'Lines',
     colLooksLike: 'Delivered like',
     measureTitle: 'Enter what a story cost',

@@ -10,11 +10,24 @@ function cellCsv(value: string): string {
   return /[",\n\r;]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 
-/** The stories as CSV, one row per story, with a header row. */
-export function storiesCsv(stories: Story[], header: [string, string]): string {
+/**
+ * The stories as CSV, one row per story, with a header row. When a story
+ * came from a ticket, its key opens the row and its link closes it, under
+ * the two names of `ticket`.
+ */
+export function storiesCsv(
+  stories: Story[],
+  header: [string, string],
+  ticket: [string, string] = ["Key", "Link"],
+): string {
+  const tickets = stories.some((s) => s.key);
   const rows = [
-    header,
-    ...stories.map((s) => [s.title, s.estimate] as [string, string]),
+    tickets ? [ticket[0], ...header, ticket[1]] : header,
+    ...stories.map((s) =>
+      tickets
+        ? [s.key ?? "", s.title, s.estimate, s.url ?? ""]
+        : [s.title, s.estimate],
+    ),
   ];
   return rows.map((r) => r.map(cellCsv).join(",")).join("\r\n") + "\r\n";
 }
@@ -36,6 +49,15 @@ function cellMd(value: string): string {
     .join(" ");
 }
 
+/** The key of the ticket, linked when the room holds its address, before the title. */
+function ticketMd(story: Story): string {
+  if (!story.key) return "";
+  const key = cellMd(story.key);
+  if (!story.url?.startsWith("https://")) return `${key} `;
+  const href = story.url.replaceAll("(", "%28").replaceAll(")", "%29").replaceAll("|", "%7C").replaceAll(/\s/g, "%20");
+  return `[${key}](${href}) `;
+}
+
 /** The stories as a Markdown table, ready to paste into GitHub, Linear or Jira. */
 export function storiesMarkdown(
   stories: Story[],
@@ -43,7 +65,9 @@ export function storiesMarkdown(
 ): string {
   const lines = [`| ${header[0]} | ${header[1]} |`, "| --- | --- |"];
   for (const s of stories)
-    lines.push(`| ${cellMd(s.title)} | ${cellMd(s.estimate || "-")} |`);
+    lines.push(
+      `| ${ticketMd(s)}${cellMd(s.title)} | ${cellMd(s.estimate || "-")} |`,
+    );
   return lines.join("\n") + "\n";
 }
 

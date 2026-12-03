@@ -294,7 +294,7 @@
 
       {#if onTable}
         <div>
-          <p class="on-table" data-testid="story-on-table">{T.stories.onTable} <strong>{onTable.title}</strong></p>
+          <p class="on-table" data-testid="story-on-table">{T.stories.onTable} {#if onTable.key}{#if onTable.url?.startsWith('https://')}<a class="on-table-key" href={onTable.url} target="_blank" rel="noopener noreferrer">{onTable.key}</a>{:else}<span class="on-table-key">{onTable.key}</span>{/if}{/if}<strong>{onTable.title}</strong></p>
           {#if UnderStory.current && X}
             <UnderStory.current {stories} current={currentIndex} hidden={room.roomState?.hideSimilar && !revealed && !room.myVote} lang={lang.current} {T} {X} />
           {/if}
@@ -709,6 +709,7 @@
   .timer-left.timer-over { color: var(--color-danger); }
   .options summary { cursor: pointer; font-weight: 600; }
   .reason { margin-top: 0.25rem; font-size: 0.8rem; font-weight: 400; color: var(--color-text-muted); overflow-wrap: break-word; }
+  .on-table-key { margin-right: 0.35em; }
   .on-table { font-size: 1rem; padding: 0.625rem min(1rem, 16px); background: var(--color-card-selected); border: 1px solid var(--color-card-border-selected); border-radius: var(--radius-lg); overflow-wrap: break-word; }
   .agreement { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: 0.5rem; }
   .copy-result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.875rem; }

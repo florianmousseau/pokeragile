@@ -864,3 +864,25 @@ func TestWebSocket_NoOriginIsAdmittedOnlyAsAnAI(t *testing.T) {
 		t.Fatalf("expected 101 for an AI without origin, got %d", got)
 	}
 }
+
+func TestWS_ImportStoriesKeepsTheTicketOfEachLine(t *testing.T) {
+	srv := newTestServer(t)
+	id := createRoom(t, srv)
+	conn := wsConnect(t, srv, id, "Alice")
+	recv(t, conn) // welcome
+	recv(t, conn) // Alice arrives
+
+	send(t, conn, "importStories", `{"key":"PAY-12","url":"https://acme.atlassian.net/browse/PAY-12","title":"Refund by card"}`+"\n"+
+		`not a ticket`+"\n"+`{"key":"PAY-13","url":"javascript:alert(1)","title":"Refund by transfer"}`)
+	snap := decodeSnap(t, recv(t, conn))
+	if len(snap.Stories) != 2 {
+		t.Fatalf("expected the two tickets, got %+v", snap.Stories)
+	}
+	first, second := snap.Stories[0], snap.Stories[1]
+	if first.Key != "PAY-12" || first.URL != "https://acme.atlassian.net/browse/PAY-12" || first.Title != "Refund by card" {
+		t.Errorf("unexpected first ticket: %+v", first)
+	}
+	if second.Key != "PAY-13" || second.URL != "" {
+		t.Errorf("a link that is not https was kept: %+v", second)
+	}
+}
