@@ -2,15 +2,21 @@ package room
 
 import (
 	"errors"
+	"net/url"
 	"slices"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 )
 
 // Story is one item the team estimates; Estimate is the card kept for it.
 // Actual is what it cost once delivered, and LooksLike the card its measure
-// is closest to among the other measured stories of the room.
+// is closest to among the other measured stories of the room. Key and URL
+// name the ticket it came from in the team's tracker, when it came from one:
+// the room only carries them, it never calls that address.
 type Story struct {
+	Key       string  `json:"key,omitempty"`
+	URL       string  `json:"url,omitempty"`
 	Title     string  `json:"title"`
 	Estimate  string  `json:"estimate"`
 	Actual    *Actual `json:"actual,omitempty"`
@@ -21,6 +27,8 @@ type Story struct {
 const (
 	MaxStories     = 100
 	MaxStoryLength = 200
+	MaxKeyLength   = 40
+	MaxURLLength   = 500
 )
 
 // StoriesAdded counts what one call did with the titles it was given: Added
@@ -46,30 +54,59 @@ func (r *Room) AddStories(initiatorID, text string) {
 // AddStoryTitles is AddStories for titles already split, and says what became
 // of them or why the seat may not add any.
 func (r *Room) AddStoryTitles(initiatorID string, titles []string) (StoriesAdded, error) {
+	tickets := make([]Story, len(titles))
+	for i, title := range titles {
+		tickets[i] = Story{Title: title}
+	}
+	return r.appendStories(initiatorID, tickets, false)
+}
+
+// ImportStories appends stories that may name the ticket they come from. Only
+// the key, the link and the title are read. A key or a link that is not
+// acceptable is dropped alone, and a ticket whose key the list already holds
+// is left out, so the same sprint imported twice adds nothing.
+func (r *Room) ImportStories(initiatorID string, tickets []Story) (StoriesAdded, error) {
+	return r.appendStories(initiatorID, tickets, true)
+}
+
+func (r *Room) appendStories(initiatorID string, tickets []Story, imported bool) (StoriesAdded, error) {
 	var out StoriesAdded
 	err := errRoomIsClosed
 	r.mutate(func() {
 		if err = r.mayAdd(initiatorID); err != nil {
 			return
 		}
-		for _, title := range titles {
-			r.appendStory(title, &out)
+		for _, ticket := range tickets {
+			r.appendStory(ticket, &out)
 		}
 		if out.Added == 0 {
 			return
 		}
+		r.importPending = r.importPending || imported
 		// The first story added goes on the table: the ones before it, when a
 		// history was replayed, are already estimated.
 		if r.currentStory < 0 {
 			r.currentStory = len(r.stories) - out.Added
-			// A result revealed before the story existed is not its estimate.
-			if r.state == StateRevealed {
+			// A result revealed, or votes cast, before the story existed are not its estimate.
+			if r.state == StateRevealed || r.anyVote() {
 				r.newRound()
 			}
 		}
 		r.logActivity(r.nameOf(initiatorID), "stories_added")
 	})
 	return out, err
+}
+
+// FirstImport reports, once in the life of a room, that it took tickets from
+// an import: what the usage counters call a room opened by a tracker.
+func (r *Room) FirstImport() bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	first := r.importPending && !r.importCounted
+	if first {
+		r.importCounted = true
+	}
+	return first
 }
 
 // mayAdd is allowed with its reason. Callers hold r.mu.
@@ -83,22 +120,55 @@ func (r *Room) mayAdd(initiatorID string) error {
 	return nil
 }
 
-// appendStory adds one title, or counts why it did not. Callers hold r.mu.
-func (r *Room) appendStory(raw string, out *StoriesAdded) {
-	trimmed := strings.TrimSpace(raw)
+// appendStory adds one story, or counts why it did not. Callers hold r.mu.
+func (r *Room) appendStory(ticket Story, out *StoriesAdded) {
+	trimmed := strings.TrimSpace(ticket.Title)
 	title := cut(trimmed, MaxStoryLength)
+	key := ticketKey(ticket.Key)
 	switch {
 	case title == "":
 		out.Blank++
+	case r.holdsKey(key):
 	case len(r.stories) >= MaxStories:
 		out.Full++
 	default:
-		r.stories = append(r.stories, Story{Title: title})
+		r.stories = append(r.stories, Story{Key: key, URL: ticketURL(ticket.URL), Title: title})
 		out.Added++
 		if title != trimmed {
 			out.Cut++
 		}
 	}
+}
+
+// holdsKey is true when a story of the list carries this ticket key. Callers hold r.mu.
+func (r *Room) holdsKey(key string) bool {
+	return key != "" && slices.ContainsFunc(r.stories, func(s Story) bool { return s.Key == key })
+}
+
+// ticketKey is the key as the tracker shows it ("PROJ-12", "#34"), or nothing
+// when it is too long or holds a space or a control character.
+func ticketKey(raw string) string {
+	key := strings.TrimSpace(raw)
+	if utf8.RuneCountInString(key) > MaxKeyLength || strings.ContainsFunc(key, func(c rune) bool {
+		return unicode.IsSpace(c) || unicode.IsControl(c)
+	}) {
+		return ""
+	}
+	return key
+}
+
+// ticketURL is the link to the ticket, or nothing unless it is a plain https
+// address: every participant's page shows it as a link.
+func ticketURL(raw string) string {
+	link := strings.TrimSpace(raw)
+	if link == "" || len(link) > MaxURLLength {
+		return ""
+	}
+	u, err := url.Parse(link)
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
+		return ""
+	}
+	return u.String()
 }
 
 // ClearStories empties the list.
@@ -115,9 +185,11 @@ func (r *Room) ClearStories(initiatorID string) {
 }
 
 // SelectStory puts a story on the table and starts a fresh round for it.
-func (r *Room) SelectStory(initiatorID string, index int) {
+// round is the round the sender saw: a click from a screen that missed
+// another story being put on the table is refused.
+func (r *Room) SelectStory(initiatorID string, index, round int) {
 	r.mutate(func() {
-		if !r.allowed(initiatorID) || index < 0 || index >= len(r.stories) || index == r.currentStory {
+		if !r.allowed(initiatorID) || !r.current(round) || index < 0 || index >= len(r.stories) || index == r.currentStory {
 			return
 		}
 		r.currentStory = index
@@ -128,9 +200,11 @@ func (r *Room) SelectStory(initiatorID string, index int) {
 
 // Estimate keeps a card of the deck, or nothing, as the estimate of the story
 // on the table. Only once the votes are revealed: the team decides on them.
-func (r *Room) Estimate(initiatorID, card string) {
+// round is the round the sender saw: an estimate from a stale screen does not
+// land on the story revealed since.
+func (r *Room) Estimate(initiatorID, card string, round int) {
 	r.mutate(func() {
-		if !r.allowed(initiatorID) || r.currentStory < 0 || r.state != StateRevealed {
+		if !r.allowed(initiatorID) || !r.current(round) || r.currentStory < 0 || r.state != StateRevealed {
 			return
 		}
 		if card != "" && !slices.Contains(r.cards, card) {

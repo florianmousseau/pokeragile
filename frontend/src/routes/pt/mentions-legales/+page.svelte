@@ -94,18 +94,14 @@
       O PokerAgile <strong>não utiliza cookies publicitários nem qualquer ferramenta que siga um visitante</strong>.
     </p>
     <p>
-      <strong>Nenhum script mede a sua visita</strong>: não é carregada qualquer ferramenta de
-      medição, não é colocado qualquer cookie para esse fim e não é escrito qualquer identificador
-      de visitante no seu dispositivo. Como em qualquer site, o alojamento que serve estas
+      Após um gesto na página (clique, deslocamento, toque), <strong>um script do site envia um sinal de leitura</strong>: o endereço da página, o site de onde vem, o fuso horário do navegador, o tipo de renderização gráfica e o formato da janela. Serve para contar os visitantes humanos e afastar os robôs, com uma verificação Cloudflare Turnstile. Não é colocado qualquer cookie para esse fim, nada é escrito no seu dispositivo e nenhum identificador o segue de um dia para o outro. Como em qualquer site, o alojamento que serve estas
       páginas, a Cloudflare, regista os pedidos a que responde, a página, o país, o navegador e o
       endereço IP no momento do pedido, para entregar e proteger o serviço, na qualidade de subcontratante. O servidor de jogo em
-      tempo real, alojado na OVHcloud, regista as suas próprias ligações da mesma forma. É por isso que nada
-      aqui lhe pede consentimento: o consentimento aplica-se à leitura ou escrita de informação no
-      seu dispositivo, e nenhuma página faz uma coisa nem outra.
+      tempo real, alojado na OVHcloud, regista as suas próprias ligações da mesma forma. Nada aqui lhe pede consentimento: nada é escrito no seu dispositivo, e o que o sinal de leitura regista serve apenas para contar os visitantes e afastar os robôs.
     </p>
     <p>
       <strong>E desde 1 de setembro de 2026 o site conta também os seus leitores por si
-      próprio</strong>, do lado do servidor, continuando sem um único script no seu dispositivo.
+      próprio</strong>, do lado do servidor.
       Por cada página servida, o servidor calcula uma <strong>impressão</strong> a partir do seu
       endereço IP, do seu navegador e de um segredo que muda todos os dias, e guarda essa impressão com o nome do site, a data, a página lida, a página de onde vem, o país, o idioma do seu navegador e a assinatura técnica do pedido (user-agent, rede de origem, protocolo, parâmetros de cifragem, atraso de rede), que serve para distinguir os leitores dos robôs. Estas linhas são conservadas durante três meses e depois apagadas. <strong>O seu endereço IP não é registado nem
       conservado</strong>: entra num cálculo irreversível e desaparece. Como o segredo muda todos
@@ -127,7 +123,7 @@
       não requerem consentimento prévio.
     </p>
     <p>
-      O navegador também guarda, no seu armazenamento local, o nome escrito para entrar numa sala e a última aparência de equipe (nome, cor, site). Estes dados não saem do seu dispositivo; apagar os dados do site remove-os. Guarda também, por endereço de sala, as histórias que a equipe estimou, com a estimativa e a medida, e devolve-as à sala quando esse endereço é reaberto; esvaziar a lista de histórias remove-as.
+      O navegador também guarda, no seu armazenamento local, o nome escrito para entrar numa sala e a última aparência de equipe (nome, cor, site). Estes dados não saem do seu dispositivo; apagar os dados do site remove-os. Guarda também, por endereço de sala, as histórias que a equipe estimou, com a estimativa, a medida e, quando uma história vem de um ticket, a chave e o link desse ticket, e devolve-as à sala quando esse endereço é reaberto; esvaziar a lista de histórias remove-as.
     </p>
     <p>
       O Cloudflare pode depositar cookies técnicos de segurança (<code>__cf_bm</code>) estritamente

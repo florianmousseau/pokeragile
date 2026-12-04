@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.0.86] - 2026-12-04
+
+- fix(mesure): strip tags until stable before reading the notices (#527)
+- fix(privacy): describe the reading signal the edge beacon sends (#525)
+
+## [0.0.85] - 2026-12-03
+
+- feat(extension): a browser extension opens a room with the tickets of a Jira board and writes the points back after confirmation; its archive ships with each release
+- feat(stats): `/stats` counts the rooms opened by an import
+
+## [0.0.84] - 2026-12-03
+
+- feat(stories): a story keeps the key and the link of its ticket (#519)
+
+## [0.0.83] - 2026-12-03
+
+- fix: review batch of 2026-12-03 (stale commands, kept drafts, inert exports) (#514)
+- fix(mcp): a vote may name its round (#510)
+- fix(stories): the draft survives the panel moving (#509)
+- fix(stories,qr): Codex review batch 3 (#508)
+- fix(deps): lift ws past its pong memory advisory (#512)
+- fix(room): reveal when the last missing voter goes, keep story titles inert in Markdown exports (#507)
+- fix(assistant): take a room address only from this site, keep the QR answer out of shared caches, say where each part is hosted (#505)
+- fix(deps): lift cross-spawn and minimatch past their advisories (#506)
+- fix(room): unselect the card only once a new round or story command has left (#504)
+- docs(readme): write the feature list as prose, drop semicolons and colons
+
 ## [0.0.82] - 2026-11-27
 
 - fix(show-card): keep the buttons clear of the full-screen hint under a big card (#499)

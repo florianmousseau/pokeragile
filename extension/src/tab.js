@@ -1,0 +1,49 @@
+/**
+ * The two things the popup does inside the tab the user clicked on, both
+ * allowed by that click alone (`activeTab`): a request to the tracker with the
+ * session of the page, and a read of what the room page kept.
+ */
+
+const api = globalThis.browser ?? globalThis.chrome;
+
+/** Runs in the tracker tab. Self-contained: the browser serializes it. */
+async function call(path, init) {
+  const response = await fetch(path, {
+    ...init,
+    credentials: 'same-origin',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Atlassian-Token': 'no-check' },
+  });
+  const text = await response.text();
+  try {
+    return { status: response.status, body: JSON.parse(text) };
+  } catch {
+    return { status: response.status, body: null };
+  }
+}
+
+/** The `request` of `jira.js`, run in this tab. Only the REST API of the tab's own site is reachable. */
+export const requestIn = (tabId) => async (path, init) => {
+  if (!path.startsWith('/rest/')) throw new Error('not a REST path');
+  try {
+    const [{ result }] = await api.scripting.executeScript({ target: { tabId }, func: call, args: [path, init ?? {}] });
+    return result ?? { status: 0, body: null };
+  } catch {
+    return { status: 0, body: null };
+  }
+};
+
+/** What the room page wrote under a key of its own storage. */
+export async function storedIn(tabId, key) {
+  try {
+    const [{ result }] = await api.scripting.executeScript({ target: { tabId }, func: (k) => localStorage.getItem(k), args: [key] });
+    return result ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export const activeTab = async () => (await api.tabs.query({ active: true, currentWindow: true }))[0];
+export const openTab = (url) => api.tabs.create({ url });
+export const remember = (values) => api.storage.local.set(values);
+export const forget = (key) => api.storage.local.remove(key);
+export const recall = async (key) => (await api.storage.local.get(key))[key] ?? null;

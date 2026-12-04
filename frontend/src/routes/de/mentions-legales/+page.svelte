@@ -93,18 +93,15 @@
       PokerAgile <strong>verwendet keine Werbe-Cookies und kein Werkzeug, das Besucher verfolgt</strong>.
     </p>
     <p>
-      <strong>Kein Skript misst hier Ihren Besuch</strong>: es wird kein Messwerkzeug geladen,
-      dafür kein Cookie gesetzt und keine Besucherkennung auf Ihrem Gerät gespeichert. Wie bei
+      Nach einer Geste auf der Seite (Klick, Scrollen, Berühren) <strong>sendet ein Skript dieser Website ein Lesesignal</strong>: die Adresse der Seite, die Website, von der Sie kommen, die Zeitzone des Browsers, die Art der Grafikdarstellung und das Fensterformat. Es dient dazu, menschliche Besucher zu zählen und Roboter auszusortieren, mit einer Prüfung durch Cloudflare Turnstile. Dafür wird kein Cookie gesetzt, nichts auf Ihrem Gerät gespeichert, und keine Kennung folgt Ihnen von einem Tag zum nächsten. Wie bei
       jeder Website protokolliert der Hoster dieser Seiten, Cloudflare, die Anfragen, die er
       beantwortet, die Seite, das Land, den Browser und die IP-Adresse im Moment der Anfrage, um
       den Dienst als Auftragsverarbeiter auszuliefern und zu schützen. Der Echtzeit-Spielserver
-      bei OVHcloud protokolliert seine eigenen Verbindungen ebenso. Deshalb fragt hier nichts nach Ihrer Einwilligung:
-      die Einwilligung knüpft an das Lesen oder Schreiben auf dem Endgerät an, und keine Seite tut
-      hier das eine oder das andere.
+      bei OVHcloud protokolliert seine eigenen Verbindungen ebenso. Hier fragt nichts nach Ihrer Einwilligung: auf Ihrem Gerät wird nichts gespeichert, und was das Lesesignal festhält, dient nur dazu, Besucher zu zählen und Roboter auszusortieren.
     </p>
     <p>
       <strong>Und seit dem 1. September 2026 zählt die Website ihre Leser auch selbst</strong>,
-      serverseitig, weiterhin ohne ein einziges Skript auf Ihrem Gerät. Für jede ausgelieferte
+      serverseitig. Für jede ausgelieferte
       Seite berechnet der Server einen <strong>Fingerabdruck</strong> aus Ihrer IP-Adresse, Ihrem
       Browser und einem Geheimnis, das täglich wechselt, und speichert diesen Fingerabdruck dann mit dem Namen der Website, dem Datum, der gelesenen Seite, der Seite, von der Sie kommen, dem Land, der Sprache Ihres Browsers und der technischen Signatur der Anfrage (User-Agent, Herkunftsnetz, Protokoll, Verschlüsselungsparameter, Netzlaufzeit), die Leser von Robotern unterscheidet. Diese Zeilen werden drei Monate aufbewahrt und dann gelöscht.
       <strong>Ihre IP-Adresse wird weder gespeichert noch aufbewahrt</strong>: sie geht in eine
@@ -128,7 +125,7 @@
       Daten und erfordern keine vorherige Einwilligung.
     </p>
     <p>
-      Ihr Browser speichert außerdem lokal den Namen, mit dem Sie einem Raum beitreten, und das letzte Team-Design (Name, Farbe, Website). Diese Daten verlassen Ihr Gerät nicht; das Löschen der Website-Daten entfernt sie. Er speichert außerdem pro Raumadresse die Storys, die das Team geschätzt hat, mit Schätzung und Messung, und sendet sie an den Raum zurück, wenn diese Adresse erneut geöffnet wird; das Leeren der Story-Liste löscht sie.
+      Ihr Browser speichert außerdem lokal den Namen, mit dem Sie einem Raum beitreten, und das letzte Team-Design (Name, Farbe, Website). Diese Daten verlassen Ihr Gerät nicht; das Löschen der Website-Daten entfernt sie. Er speichert außerdem pro Raumadresse die Storys, die das Team geschätzt hat, mit Schätzung, Messung und, wenn eine Story aus einem Ticket stammt, dem Schlüssel und dem Link dieses Tickets, und sendet sie an den Raum zurück, wenn diese Adresse erneut geöffnet wird; das Leeren der Story-Liste löscht sie.
     </p>
     <p>
       Cloudflare kann technische Sicherheits-Cookies setzen (<code>__cf_bm</code>), die für das

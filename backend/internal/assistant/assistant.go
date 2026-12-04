@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/florianmousseau/pokeragile/internal/room"
@@ -32,6 +33,22 @@ const MaxNameLength = 30
 
 // maxTitlesPerCall bounds the work of one add_stories call.
 const maxTitlesPerCall = 2 * room.MaxStories
+
+// maxTitleInput is how much of one title is read: room.MaxStoryLength runes,
+// with room for the spaces the join collapses. The room cuts the rest anyway.
+const maxTitleInput = 4 * room.MaxStoryLength
+
+// headOf is the first n runes of s, read no further than they reach.
+func headOf(s string, n int) string {
+	count := 0
+	for i := range s {
+		if count == n {
+			return s[:i]
+		}
+		count++
+	}
+	return s
+}
 
 var roomID = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
 
@@ -131,6 +148,8 @@ type addOut struct {
 }
 
 type estimate struct {
+	Key       string       `json:"key,omitempty" jsonschema:"the key of the ticket in the team's tracker, when the story came from one"`
+	URL       string       `json:"url,omitempty" jsonschema:"the link to that ticket"`
 	Title     string       `json:"title"`
 	Estimate  string       `json:"estimate" jsonschema:"the card the team kept, empty when none yet"`
 	OnTable   bool         `json:"onTable" jsonschema:"true for the story being estimated now"`
@@ -215,8 +234,9 @@ func (s service) add(_ context.Context, _ *mcp.CallToolRequest, in addIn) (*mcp.
 	}
 	titles := make([]string, len(in.Stories))
 	for i, t := range in.Stories {
-		// One story per item: a line break inside a title is a space.
-		titles[i] = strings.Join(strings.Fields(t), " ")
+		// One story per item: a line break inside a title is a space. Cut first,
+		// so a huge title costs no more than one the room would keep.
+		titles[i] = strings.Join(strings.Fields(headOf(t, maxTitleInput)), " ")
 	}
 	done, err := rm.AddStoryTitles(id, titles)
 	if err != nil {
@@ -248,7 +268,7 @@ func (s service) estimates(_ context.Context, _ *mcp.CallToolRequest, in roomIn)
 	snap := rm.Snapshot()
 	out := estimatesOut{Stories: make([]estimate, len(snap.Stories))}
 	for i, st := range snap.Stories {
-		out.Stories[i] = estimate{Title: st.Title, Estimate: st.Estimate, OnTable: i == snap.Current, Actual: st.Actual, LooksLike: st.LooksLike}
+		out.Stories[i] = estimate{Key: st.Key, URL: st.URL, Title: st.Title, Estimate: st.Estimate, OnTable: i == snap.Current, Actual: st.Actual, LooksLike: st.LooksLike}
 	}
 	out.Markdown = markdown(out.Stories)
 	return nil, out, nil
@@ -260,9 +280,16 @@ var cell = strings.NewReplacer(`\`, `\\`, "|", `\|`, "[", `\[`, "]", `\]`, "<", 
 
 func markdown(stories []estimate) string {
 	var b strings.Builder
-	b.WriteString("| # | Story | Estimate |\n| --- | --- | --- |\n")
+	if !slices.ContainsFunc(stories, func(st estimate) bool { return st.Key != "" }) {
+		b.WriteString("| # | Story | Estimate |\n| --- | --- | --- |\n")
+		for i, st := range stories {
+			fmt.Fprintf(&b, "| %d | %s | %s |\n", i+1, cell.Replace(st.Title), cell.Replace(st.Estimate))
+		}
+		return b.String()
+	}
+	b.WriteString("| # | Key | Story | Estimate |\n| --- | --- | --- | --- |\n")
 	for i, st := range stories {
-		fmt.Fprintf(&b, "| %d | %s | %s |\n", i+1, cell.Replace(st.Title), cell.Replace(st.Estimate))
+		fmt.Fprintf(&b, "| %d | %s | %s | %s |\n", i+1, cell.Replace(st.Key), cell.Replace(st.Title), cell.Replace(st.Estimate))
 	}
 	return b.String()
 }
@@ -321,8 +348,9 @@ one point. Vote one card of the room deck ("cards") with vote, with a one or
 two sentence reason: votes and reasons stay hidden until a person reveals
 them, and get_room shows the results after the reveal. People choose the story
 on the table, reveal, and keep the estimate of each story; get_estimates
-returns the kept estimates, for you to write back to the tracker yourself.
-PokerAgile connects to no tracker.
+returns the kept estimates, for you to write back to the tracker yourself:
+write back only a story whose estimate is not empty, and none whose title
+two stories share. PokerAgile connects to no tracker.
 
 Once you have delivered a story the team estimated here, report what it cost
 with report_actual: files touched, lines added and removed, tests added, and

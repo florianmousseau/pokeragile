@@ -17,11 +17,11 @@
     T: Translation;
     X: Extras;
     canRun: boolean;
-    onAdd: (text: string) => void;
+    onAdd: (text: string) => boolean;
     onClear: () => void;
     onSelect: (index: number) => void;
     // The "measure" command, ready to send: built here so the room page carries none of it.
-    onMeasure: (payload: string) => void;
+    onMeasure: (payload: string) => boolean;
   } = $props();
 
   let copied = $state(false);
@@ -39,8 +39,9 @@
     const field = (name: string) => Number(new FormData(form).get(name));
     const actual = { files: field('files'), added: field('added'), removed: field('removed') };
     if (actual.added + actual.removed <= 0) return;
-    onMeasure(measurePayload(field('story'), actual));
-    form.reset();
+    const index = field('story');
+    // What only an assistant reports (tests, minutes) stays; a measure that did not leave stays typed.
+    if (onMeasure(measurePayload(index, actual, stories[index]?.actual))) form.reset();
   }
 
   function add(e: SubmitEvent) {
@@ -49,7 +50,7 @@
     // What the list cannot take stays in the field instead of vanishing.
     const lines = brouillon.texte.split('\n').filter((line) => line.trim());
     const room = Math.max(0, MAX_STORIES - stories.length);
-    if (room > 0) onAdd(lines.slice(0, room).join('\n'));
+    if (room > 0 && !onAdd(lines.slice(0, room).join('\n'))) return;
     brouillon.texte = lines.slice(room).join('\n');
   }
 
@@ -66,7 +67,7 @@
 
   // Built on click, in the page: the stories never leave the browser.
   function downloadCsv() {
-    const blob = new Blob(['﻿' + storiesCsv(stories, header)], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['﻿' + storiesCsv(stories, header, [X.stories.colKey, X.stories.colLink])], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -97,6 +98,13 @@
           {#each stories as story, i (i)}
             <tr class:on-table={i === current} aria-current={i === current ? 'true' : undefined}>
               <td>
+                {#if story.key}
+                  {#if story.url?.startsWith('https://')}
+                    <a class="ticket" href={story.url} target="_blank" rel="noopener noreferrer" data-testid="story-key">{story.key}</a>
+                  {:else}
+                    <span class="ticket" data-testid="story-key">{story.key}</span>
+                  {/if}
+                {/if}
                 {#if canRun && i !== current}
                   <button class="story-link" onclick={() => onSelect(i)} aria-label={X.stories.vote(story.title)}>{story.title}</button>
                 {:else}
@@ -181,6 +189,7 @@
     background: none; border: none; padding: 0; font: inherit; color: var(--color-text);
     text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
   }
+  .ticket { margin-right: 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); }
   .story-link:hover { color: var(--color-primary); }
   .story-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
   .btn-sm { padding: 0.25rem 0.75rem; font-size: 0.8rem; min-height: 0; }

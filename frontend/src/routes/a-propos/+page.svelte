@@ -40,7 +40,7 @@
       <li>JS bundle <strong>&lt; 50 KB</strong> (brotli)</li>
       <li>Lighthouse Performance and Accessibility: <strong>100 / 100</strong></li>
       <li>100% renewable energy hosting (Cloudflare Pages + OVHcloud Gravelines)</li>
-      <li>No tracker, no advertising cookies, no third-party script</li>
+      <li>No tracker, no advertising cookies, one third-party script: Cloudflare Turnstile, after a gesture</li>
       <li>Open source under <a href="https://github.com/florianmousseau/pokeragile/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a></li>
     </ul>
 

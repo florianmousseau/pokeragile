@@ -39,7 +39,11 @@ func (r *Room) restoreStory(story Story) bool {
 	case slices.ContainsFunc(r.stories, func(s Story) bool { return s.Title == title }):
 		return false
 	}
-	out := Story{Title: title, Estimate: story.Estimate}
+	key := ticketKey(story.Key)
+	if r.holdsKey(key) {
+		return false
+	}
+	out := Story{Key: key, URL: ticketURL(story.URL), Title: title, Estimate: story.Estimate}
 	if story.Actual != nil && story.Actual.valid() {
 		actual := *story.Actual
 		out.Actual = &actual

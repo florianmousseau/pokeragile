@@ -96,7 +96,7 @@
       </tbody>
     </table>
     </div>
-    <p>L'équipe annonce 6 à 8 sprints, soit 12 à 16 semaines, et recalcule à chaque fin de sprint. La fourchette se resserre quand le backlog diminue.</p>
+    <p>L'équipe annonce 6 à 8 sprints, soit 12 à 16 semaines, et recalcule à chaque fin de sprint. La fourchette se resserre en général quand le backlog diminue, et s'élargit quand un sprint s'écarte des autres.</p>
     <p>Le calcul vaut pour un lot. Sur une story seule, la moyenne ne dit rien de fiable. La page <a href="/fr/points-de-complexite">points de complexité ou jours-homme</a> compare cette prévision à un chiffrage en jours.</p>
 
     <h2>Congés et jours fériés&nbsp;: la vélocité se corrige par la capacité</h2>

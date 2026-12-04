@@ -20,10 +20,10 @@ func measuredRoom(t *testing.T, estimates []string, sizes []int) *Room {
 	}
 	r.AddStories("p1", strings.Join(titles, "\n"))
 	for i, card := range estimates {
-		r.SelectStory("p1", i)
+		r.SelectStory("p1", i, AnyRound)
 		r.CastVote("p1", card, AnyRound)
 		r.Show("p1")
-		r.Estimate("p1", card)
+		r.Estimate("p1", card, AnyRound)
 		if sizes[i] == 0 {
 			continue
 		}
@@ -98,7 +98,7 @@ func TestLooksLike_SaysNothingWithTooFewStoriesToCompareWith(t *testing.T) {
 
 func TestLooksLike_AnEstimateWithdrawnLeavesTheComparison(t *testing.T) {
 	r := measuredRoom(t, []string{"3", "3", "8", "8", "3"}, []int{40, 50, 400, 500, 450})
-	r.Estimate("p1", "")
+	r.Estimate("p1", "", AnyRound)
 	if got := r.Snapshot().Stories[4].LooksLike; got != "" {
 		t.Fatalf("a story with no estimate still looks like %q", got)
 	}

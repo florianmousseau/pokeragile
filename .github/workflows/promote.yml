@@ -281,6 +281,48 @@ jobs:
         # Ce dispatch est le SEUL chemin vers la prod, et il n'est pas optionnel.
         run: gh workflow run deploy.yml --ref main
 
+      - name: Tag the release
+        # `vX.Y.Z` goes on `main` at every release; before this step none did
+        # (v0.0.83 was tagged by hand). After the deployment, so a failed tag
+        # never holds production back; on the merge commit read from the PR.
+        if: ${{ !cancelled() && steps.merge.outcome == 'success' }}
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          tag="v${BRANCH#release/v}"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            echo "$tag already exists."
+            exit 0
+          fi
+          sha=$(gh pr view "$BRANCH" --json mergeCommit --jq .mergeCommit.oid)
+          git fetch origin main --quiet
+          git tag "$tag" "$sha"
+          git push origin "refs/tags/$tag"
+
+      - name: Publish the extension archive
+        # The browser extension ships as an archive on the GitHub release of the
+        # tag, at the version of the release: what a team loads in developer
+        # mode. Its tests are not shipped. A failure here holds nothing back.
+        if: ${{ !cancelled() && steps.merge.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          tag="v${BRANCH#release/v}"
+          git fetch origin main --quiet
+          rm -rf dist && mkdir -p dist/pokeragile-extension
+          git archive origin/main:extension | tar -x -C dist/pokeragile-extension
+          rm -rf dist/pokeragile-extension/test
+          cp LICENSE dist/pokeragile-extension/
+          manifest=dist/pokeragile-extension/manifest.json
+          jq --arg v "${tag#v}" '.version = $v' "$manifest" > "$manifest.tmp" && mv "$manifest.tmp" "$manifest"
+          (cd dist && zip -qr "pokeragile-extension-$tag.zip" pokeragile-extension)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "dist/pokeragile-extension-$tag.zip" --clobber
+          else
+            gh release create "$tag" "dist/pokeragile-extension-$tag.zip" --verify-tag --title "$tag" --notes-file generated-notes.md
+          fi
+
       - name: Back-merge main into develop
         # After the deployment, and run even if it failed: the release is in `main`,
         # `develop` has to carry it whatever happened to production.

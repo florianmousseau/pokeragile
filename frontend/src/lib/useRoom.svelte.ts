@@ -13,7 +13,7 @@ export type Player = { id: string; name: string; vote: string; observer: boolean
 /** What a delivered story cost: numbers only. */
 export type Actual = { files: number; added: number; removed: number; tests: number; minutes: number };
 export type Reference = { card: string; title: string };
-export type Story = { title: string; estimate: string; actual?: Actual; looksLike?: string };
+export type Story = { key?: string; url?: string; title: string; estimate: string; actual?: Actual; looksLike?: string };
 export type Results = { avg: string; median: string; min: string; max: string; dist: Record<string, number> };
 // timestamp: Unix milliseconds; a server not yet updated sends its clock as text.
 export type ActivityEntry = { timestamp: number | string; initiator: string; message: string; target?: string };
@@ -60,6 +60,11 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   function keepHistory(roomId: string, state: RoomState) {
     const replay = arriving;
     arriving = false;
+    // The tickets a tracker extension handed over in the address fragment,
+    // which no server sees, join the list at the first state.
+    if (replay && globalThis.location?.hash.startsWith('#import=')) {
+      void import('#lib/import-tickets.ts').then((m) => m.importFromFragment(globalThis.location, globalThis.history, send), () => {});
+    }
     const storage = deviceStorage();
     if (!storage || !(state.stories?.length || storage.getItem(historyKey(roomId)))) return;
     void import('#lib/history.ts').then((m) => m.syncHistory(storage, roomId, state, replay ? send : null), () => {});
@@ -216,9 +221,11 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   function startTimer(seconds: number) { send('timer', String(seconds)); }
   // A frame holds 4 KB: a long paste leaves in several, each of whole lines.
   // A title past MAX_STORY_LENGTH is cut by the server anyway: cut here, no single line outgrows a frame.
-  function addStories(text: string) {
-    const lines = text.split('\n').map((line) => [...line].slice(0, MAX_STORY_LENGTH).join(''));
-    for (const part of chunkLines(lines.join('\n'), 2500, jsonLength)) send('addStories', part);
+  // False when a part could not leave: the caller keeps what the visitor typed.
+  function addStories(text: string): boolean {
+    // Trimmed before the cut, as the server trims: leading spaces must not eat the title.
+    const lines = text.split('\n').map((line) => [...line.trim()].slice(0, MAX_STORY_LENGTH).join(''));
+    return chunkLines(lines.join('\n'), 2500, jsonLength).every((part) => send('addStories', part));
   }
   function clearStories() { send('clearStories'); }
   function selectStory(index: number): boolean {

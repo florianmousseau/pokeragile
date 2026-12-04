@@ -128,3 +128,22 @@ func TestAddStories_AfterARestoreTheFirstNewStoryGoesOnTheTable(t *testing.T) {
 		t.Fatalf("on the table: %d, want the first new story", snap.Current)
 	}
 }
+
+func TestRestore_BringsBackTheTicketOfAKeptStory(t *testing.T) {
+	r := emptyRoom(t)
+	kept := []Story{
+		{Key: "PAY-12", URL: "https://acme.atlassian.net/browse/PAY-12", Title: "Refund by card", Estimate: "5"},
+		{Key: "PAY-13", URL: "javascript:alert(1)", Title: "Refund by transfer", Estimate: "3"},
+	}
+	if got := r.Restore("p1", kept); got != 2 {
+		t.Fatalf("restored %d stories, want 2", got)
+	}
+	s := r.Snapshot().Stories
+	if s[0].Key != "PAY-12" || s[0].URL != kept[0].URL || s[1].Key != "PAY-13" || s[1].URL != "" {
+		t.Fatalf("unexpected tickets: %+v", s)
+	}
+	renamed := []Story{{Key: "PAY-12", Title: "Refund by card, renamed in the tracker", Estimate: "5"}}
+	if got := r.Restore("p1", renamed); got != 0 {
+		t.Fatalf("a ticket the room holds came back a second time")
+	}
+}

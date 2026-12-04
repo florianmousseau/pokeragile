@@ -121,12 +121,15 @@ type Room struct {
 	activity     []ActivityEntry
 	lastActivity time.Time
 	everJoined   bool
-	host         string
-	locked       bool
-	timerEnd     time.Time
-	nextSeq      int
-	stories      []Story
-	currentStory int
+	// importPending and importCounted: see FirstImport.
+	importPending bool
+	importCounted bool
+	host          string
+	locked        bool
+	timerEnd      time.Time
+	nextSeq       int
+	stories       []Story
+	currentStory  int
 	// cleared is set once someone emptied the list: a history replayed after
 	// that would bring back what the team chose to drop.
 	cleared    bool
@@ -618,6 +621,16 @@ func (r *Room) reveal(by string) {
 
 // everyoneVoted reports whether at least one participant sits and all of them
 // hold a vote. Callers hold r.mu.
+// anyVote reports whether a seat holds a card. Callers hold r.mu.
+func (r *Room) anyVote() bool {
+	for _, p := range r.players {
+		if p.Vote != "" {
+			return true
+		}
+	}
+	return false
+}
+
 func (r *Room) everyoneVoted() bool {
 	seated := 0
 	for _, p := range r.players {
