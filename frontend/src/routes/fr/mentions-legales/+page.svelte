@@ -94,19 +94,14 @@
       PokerAgile <strong>n'utilise aucun cookie publicitaire, ni aucun outil qui suive un visiteur</strong>.
     </p>
     <p>
-      <strong>Aucun script ne mesure votre visite</strong>&nbsp;: aucun outil de mesure n'est chargé,
-      aucun cookie n'est déposé à cette fin et aucun identifiant de visiteur n'est écrit sur votre
-      appareil. Comme pour tout site web, l'hébergeur qui sert ces pages, Cloudflare, enregistre
+      Après un geste sur la page (clic, défilement, toucher), <strong>un script du site envoie un signal de lecture</strong>&nbsp;: l'adresse de la page, le site d'où vous venez, le fuseau horaire du navigateur, le type de rendu graphique et le format de la fenêtre. Il sert à compter les visiteurs humains et à écarter les robots, avec une vérification Cloudflare Turnstile. Aucun cookie n'est déposé à cette fin, rien n'est écrit sur votre appareil, et aucun identifiant ne vous suit d'un jour à l'autre. Comme pour tout site web, l'hébergeur qui sert ces pages, Cloudflare, enregistre
       les requêtes auxquelles il répond, la page, le pays, le navigateur et l'adresse IP au moment
       de la requête, pour délivrer et protéger le service, en qualité de sous-traitant. Le serveur de jeu temps
-      réel, hébergé chez OVHcloud, journalise ses propres connexions de la même façon. C'est pourquoi rien ne vous demande
-      votre consentement&nbsp;: le consentement de l'article 82 de la loi Informatique et Libertés
-      porte sur la lecture ou l'écriture d'informations dans votre terminal, et aucune page n'en
-      fait ni l'une ni l'autre.
+      réel, hébergé chez OVHcloud, journalise ses propres connexions de la même façon. Rien ne vous demande votre consentement&nbsp;: rien n'est écrit sur votre appareil, et ce que le signal de lecture relève sert seulement à compter les visiteurs et à écarter les robots.
     </p>
     <p>
       <strong>Et depuis le 1er septembre 2026, le site compte aussi ses lecteurs lui-même</strong>,
-      côté serveur, toujours sans le moindre script chez vous. À chaque page servie, le serveur
+      côté serveur. À chaque page servie, le serveur
       calcule une <strong>empreinte</strong> à partir de votre adresse IP, de votre navigateur et
       d'un secret qui change chaque jour, puis enregistre cette empreinte avec le nom du site, la date, la page lue, la page d'où vous venez, le pays, la langue de votre navigateur et la signature technique de la requête (user-agent, réseau d'origine, protocole, paramètres de chiffrement, délai réseau), qui sert à séparer les lecteurs des robots. Ces lignes sont gardées trois mois, puis effacées. <strong>Votre adresse IP n'est ni enregistrée ni conservée</strong>&nbsp;:
       elle entre dans un calcul irréversible et disparaît. Le secret changeant tous les jours,

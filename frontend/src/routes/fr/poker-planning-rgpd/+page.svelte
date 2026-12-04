@@ -35,7 +35,7 @@
       {
         '@type': 'Question',
         name: 'Où sont hébergées les sessions PokerAgile ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le serveur temps réel tourne exclusivement à Gravelines, en France. Les sessions vivent en mémoire vive, ne sont jamais écrites sur disque, et sont supprimées 24 heures après la dernière activité. Il n\'y a ni compte, ni adresse e-mail collectée, ni cookie publicitaire, ni script tiers : les deux seuls cookies retiennent la langue et le thème choisis, et restent sur l\'appareil.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le serveur temps réel tourne exclusivement à Gravelines, en France. Les sessions vivent en mémoire vive, ne sont jamais écrites sur disque, et sont supprimées 24 heures après la dernière activité. Il n\'y a ni compte, ni adresse e-mail collectée, ni cookie publicitaire, et le seul script tiers est la vérification Cloudflare Turnstile du signal de lecture : les deux seuls cookies retiennent la langue et le thème choisis, et restent sur l\'appareil.' },
       },
     ],
   })}<\/script>`}
@@ -131,10 +131,10 @@
         <tbody>
           <tr><td>Compte utilisateur</td><td>Aucun. Ni e-mail, ni mot de passe, ni profil.</td></tr>
           <tr><td>Cookies</td><td>Deux, techniques&nbsp;: la langue et le thème. Aucun cookie publicitaire, aucun cookie de mesure.</td></tr>
-          <tr><td>Scripts tiers</td><td>Aucun. Pas de script de mesure, pas de police distante, pas de CDN externe.</td></tr>
+          <tr><td>Scripts tiers</td><td>Un seul&nbsp;: Cloudflare Turnstile, chargé après un geste pour écarter les robots. Pas de police distante, pas de CDN externe.</td></tr>
           <tr><td>Conservation des sessions</td><td>En mémoire vive uniquement, jamais écrites sur disque. Supprimées 24 heures après la dernière activité.</td></tr>
           <tr><td>Hébergement</td><td>Serveur temps réel exclusivement en France (Gravelines), pages servies par un réseau de diffusion sur énergie renouvelable.</td></tr>
-          <tr><td>Mesure d'audience</td><td>Aucun script, aucun cookie, aucun identifiant sur votre appareil. Comme pour tout site, l'hébergeur compte les requêtes qu'il sert. Le serveur de jeu tient trois compteurs agrégés (sessions créées, participants, sessions actives) qui n'identifient ni une salle ni une personne et repartent de zéro à chaque redémarrage.</td></tr>
+          <tr><td>Mesure d'audience</td><td>Après un geste, un script du site envoie un signal de lecture (adresse de la page, provenance, fuseau, rendu graphique, format de fenêtre), vérifié par Cloudflare Turnstile. Aucun cookie, et aucun identifiant ne vous suit d'un jour à l'autre. Comme pour tout site, l'hébergeur compte les requêtes qu'il sert. Le serveur de jeu tient trois compteurs agrégés (sessions créées, participants, sessions actives) qui n'identifient ni une salle ni une personne et repartent de zéro à chaque redémarrage.</td></tr>
           <tr><td>Vérifiable</td><td>Le code est public et sous licence MIT. Les trois vérifications ci-dessus s'appliquent aussi à cette page.</td></tr>
         </tbody>
       </table>
