@@ -106,6 +106,15 @@ require_(
 // une, et pas par mot-cle : une formulation voisine qui ne garderait que la
 // premiere moitie est exactement le mensonge qu'on repare.
 const flat = (texte) => texte.replace(/\s+/g, " ");
+// Repeat until stable: one pass leaves a tag rebuilt from two halves.
+const sansBalises = (texte) => {
+  let avant;
+  do {
+    avant = texte;
+    texte = texte.replace(/<[^<>]*>/g, "");
+  } while (texte !== avant);
+  return texte;
+};
 const NUANCE = [
   [
     "../README.md",
@@ -346,7 +355,7 @@ const SIGNAL = [
   ],
 ];
 for (const [ou, signal, sansIdentifiant] of SIGNAL) {
-  const texte = flat(lire(ou).replace(/<[^<>]*>/g, ""));
+  const texte = flat(sansBalises(lire(ou)));
   require_(
     texte.includes(signal),
     `${ou} describes the reading signal the edge beacon sends`,
