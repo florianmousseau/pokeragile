@@ -30,7 +30,7 @@
       {
         '@type': 'Question',
         name: 'How do I check whether a planning poker tool tracks users?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Open the browser developer tools, Network tab, and reload the page: every domain that is not the site itself is a third party. Run it here and you get none. The Application tab shows cookies and local storage. The check takes two minutes and beats any promise printed on a homepage.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Open the browser developer tools, Network tab, and reload the page: every domain that is not the site itself is a third party. Run it here and the only one is challenges.cloudflare.com, the Cloudflare Turnstile check that loads after a gesture. The Application tab shows cookies and local storage. The check takes two minutes and beats any promise printed on a homepage.' },
       },
     ],
   })}<\/script>`}
@@ -70,7 +70,7 @@
       An ad network, an analytics vendor or a remote font sees every visit, and for a European
       employer each one is a transfer to document.
       <strong>How to check</strong>: browser developer tools, Network tab, reload. Every domain that
-      is not the site itself is a third party. Run it here and you get none.
+      is not the site itself is a third party. Run it here and the only one is challenges.cloudflare.com, the Cloudflare Turnstile check that loads after a gesture.
     </p>
 
     <h2>4. Real accessibility, not the badge</h2>
@@ -114,7 +114,7 @@
         <tbody>
           <tr><td>Paywall</td><td>None. No paid tier, no participant cap, no session quota.</td></tr>
           <tr><td>Sessions after the meeting</td><td>In memory only, never written to disk, deleted 24 hours after the last activity.</td></tr>
-          <tr><td>Third-party scripts</td><td>None. Two technical cookies: language and theme.</td></tr>
+          <tr><td>Third-party scripts</td><td>One: Cloudflare Turnstile, after a gesture. Two technical cookies: language and theme.</td></tr>
           <tr><td>Accessibility</td><td>WCAG 2.1 AA, full keyboard navigation, NVDA and VoiceOver, Lighthouse accessibility 100.</td></tr>
           <tr><td>Weight</td><td>Under 50 KB of JavaScript on a first visit, home or room, brotli compressed, measured on every CI run.</td></tr>
           <tr><td>Dropped connection</td><td>Automatic WebSocket reconnect with exponential backoff.</td></tr>
