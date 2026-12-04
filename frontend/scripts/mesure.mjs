@@ -106,6 +106,15 @@ require_(
 // une, et pas par mot-cle : une formulation voisine qui ne garderait que la
 // premiere moitie est exactement le mensonge qu'on repare.
 const flat = (texte) => texte.replace(/\s+/g, " ");
+// Repeat until stable: one pass leaves a tag rebuilt from two halves.
+const sansBalises = (texte) => {
+  let avant;
+  do {
+    avant = texte;
+    texte = texte.replace(/<[^<>]*>/g, "");
+  } while (texte !== avant);
+  return texte;
+};
 const NUANCE = [
   [
     "../README.md",
@@ -308,6 +317,89 @@ for (const chemin of livres) {
   }
 }
 
+// --- LA BALISE DU PARC, DECRITE DANS LES CINQ LANGUES ---
+//
+// Depuis le 2026-11-29, le Worker de zone du parc pose dans chaque page servie
+// le chargeur de `/__moi/balise.js` : apres un geste, il charge Cloudflare
+// Turnstile et envoie un signal de lecture (adresse, referent, fuseau, rendu
+// graphique, fenetre). Ce depot ne le voit pas, la balise est posee au bord.
+// « Aucun script ne mesure votre visite » et « aucun script tiers » sont donc
+// FAUX : les pages legales decrivent le signal, Turnstile nomme, avec
+// l'absence de cookie et d'identifiant garde, et ces tournures sont refusees
+// partout ou un lecteur les lirait.
+const SIGNAL = [
+  [
+    "src/routes/mentions-legales/+page.svelte",
+    "a script of this site sends a reading signal",
+    "no identifier follows you from one day to the next",
+  ],
+  [
+    "src/routes/fr/mentions-legales/+page.svelte",
+    "un script du site envoie un signal de lecture",
+    "aucun identifiant ne vous suit d'un jour à l'autre",
+  ],
+  [
+    "src/routes/de/mentions-legales/+page.svelte",
+    "sendet ein Skript dieser Website ein Lesesignal",
+    "keine Kennung folgt Ihnen von einem Tag zum nächsten",
+  ],
+  [
+    "src/routes/es/mentions-legales/+page.svelte",
+    "un script del sitio envía una señal de lectura",
+    "ningún identificador le sigue de un día a otro",
+  ],
+  [
+    "src/routes/pt/mentions-legales/+page.svelte",
+    "um script do site envia um sinal de leitura",
+    "nenhum identificador o segue de um dia para o outro",
+  ],
+];
+for (const [ou, signal, sansIdentifiant] of SIGNAL) {
+  const texte = flat(sansBalises(lire(ou)));
+  require_(
+    texte.includes(signal),
+    `${ou} describes the reading signal the edge beacon sends`,
+  );
+  require_(
+    texte.includes("Cloudflare Turnstile"),
+    `${ou} names the Turnstile check`,
+  );
+  require_(
+    texte.includes(sansIdentifiant),
+    `${ou} says no identifier is kept from one day to the next`,
+  );
+}
+const NIENT_LA_BALISE = [
+  "no script here measures your visit",
+  "no third-party script",
+  "you get none",
+  "no analytics script",
+  "without a single script",
+  "aucun script ne mesure votre visite",
+  "aucun script tiers",
+  "pas de script de mesure",
+  "sans le moindre script",
+  "kein skript misst hier",
+  "keine drittanbieter-skripte",
+  "ohne ein einziges skript",
+  "ningún script mide su visita",
+  "ningún script de terceros",
+  "sin un solo script",
+  "nenhum script mede a sua visita",
+  "nenhum script de terceiros",
+  "sem um único script",
+];
+for (const chemin of livres.filter((c) => !/\.test\.ts$/.test(c))) {
+  const texte = flat(lire(chemin)).toLowerCase();
+  for (const phrase of NIENT_LA_BALISE) {
+    if (texte.includes(phrase)) {
+      faults.push(
+        `${chemin.replaceAll("\\", "/")} still says "${phrase}", which the edge beacon makes false`,
+      );
+    }
+  }
+}
+
 // --- et ce qui reste vrai, verifie sans condition ---
 require_(
   lire("src/routes/green/+page.svelte").includes(
@@ -438,7 +530,7 @@ if (faults.length) {
 }
 
 console.log(
-  "No measurement script: both policies closed, no page names a tool, and BOTH counts are " +
+  "Edge reading signal described, both repo policies closed, no page names a tool, and BOTH counts are " +
     "stated in five languages - the host one and the site own, with what it never keeps and " +
     `on what legal basis. ${EXCLUSIVITE_DE_L_HEBERGEUR.length} ways of claiming the host is the only counter are refused.`,
 );

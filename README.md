@@ -62,7 +62,7 @@ Where Chrome exposes its on-device model (the Prompt API, Chrome 148 and later o
 
 ## Privacy
 
-No analytics script, no advertising cookie, no visitor identifier, nothing loaded from a third party. Like any website, the host that serves the pages counts the requests it answers. The site also counts its own readers on the server, with a daily fingerprint derived from the IP address. The address itself is never kept. Both counts are server-side and never touch the reader's device. `npm run mesure` checks that the pages keep saying both halves of this.
+No advertising cookie and no visitor identifier kept from one day to the next. After a gesture, a script of the site sends a reading signal (page address, referrer, time zone, graphics rendering, window format), checked by Cloudflare Turnstile, the one third party loaded. Like any website, the host that serves the pages counts the requests it answers. The site also counts its own readers on the server, with a daily fingerprint derived from the IP address. The address itself is never kept. Those two counts are server-side. `npm run mesure` checks that the pages keep saying both halves of this.
 
 ## Run it locally
 

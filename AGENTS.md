@@ -43,11 +43,17 @@ red, fix the cause; never loosen the check or the budget.
   `src/lib/routage-serveur.test.ts` holds it.
 - **Lighthouse Performance and Accessibility: 100/100.**
 - **WCAG 2.1 AA.**
-- No third-party script, no advertising cookie, no account.
+- No third-party script of our own (the edge adds Cloudflare Turnstile), no advertising cookie, no account.
 
 ## Audience measurement
 
-No script, no cookie, no visitor identifier on any page. The host (Cloudflare)
+No script of this repo, no cookie, no visitor identifier on any page. **Since
+2026-11-29 the served page carries the estate's edge beacon**: the zone Worker
+injects a loader for `/__moi/balise.js` which, after a real gesture, loads
+Cloudflare Turnstile and sends a reading signal (page address, referrer, time
+zone, graphics renderer, window format). The legal notices describe it in five
+languages, and `npm run mesure` refuses "no third-party script" and "no script
+here measures your visit" and their translations. The host (Cloudflare)
 still counts requests at network level, as for any site. Any public sentence about
 measurement states both halves: no script or cookie on the device, AND request
 counting by the host. Never write that the site "measures nothing", in any of the
