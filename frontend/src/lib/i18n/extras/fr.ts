@@ -56,6 +56,8 @@ export const FR: Extras = {
     vote: (t: string) => `Estimer «\u00A0${t}\u00A0»`,
     copyMd: 'Copier en Markdown',
     downloadCsv: 'Télécharger en CSV',
+    colKey: 'Clé',
+    colLink: 'Lien',
     colLines: 'Lignes',
     colLooksLike: 'Livrée comme',
     measureTitle: 'Saisir ce qu\u2019une story a coûté',

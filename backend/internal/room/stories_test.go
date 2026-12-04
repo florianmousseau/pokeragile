@@ -262,3 +262,84 @@ func TestAddStories_TheFirstStoryDoesNotInheritVotesCastBeforeIt(t *testing.T) {
 		t.Fatal("a vote cast before the story existed was kept")
 	}
 }
+
+func TestImportStories_KeepsTheKeyAndTheLinkOfEachTicket(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	done, err := r.ImportStories("p1", []Story{
+		{Key: " PAY-12 ", URL: "https://acme.atlassian.net/browse/PAY-12", Title: "Refund by card"},
+		{Key: "#34", URL: "https://github.com/acme/shop/issues/34", Title: "Search", Estimate: "8"},
+		{Title: "No ticket"},
+	})
+	if err != nil || done.Added != 3 {
+		t.Fatalf("got %+v, %v", done, err)
+	}
+	s := snap(r)
+	want := []Story{
+		{Key: "PAY-12", URL: "https://acme.atlassian.net/browse/PAY-12", Title: "Refund by card"},
+		{Key: "#34", URL: "https://github.com/acme/shop/issues/34", Title: "Search"},
+		{Title: "No ticket"},
+	}
+	for i, w := range want {
+		if got := s.Stories[i]; got.Key != w.Key || got.URL != w.URL || got.Title != w.Title || got.Estimate != "" {
+			t.Errorf("story %d: got %+v, want %+v", i, got, w)
+		}
+	}
+	if s.Current != 0 {
+		t.Errorf("the first imported story is not on the table: current %d", s.Current)
+	}
+}
+
+func TestImportStories_TheSameSprintTwiceAddsNothing(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	sprint := []Story{{Key: "PAY-12", Title: "Refund by card"}, {Key: "PAY-13", Title: "Refund by transfer"}}
+	_, _ = r.ImportStories("p1", sprint)
+	done, _ := r.ImportStories("p1", append(sprint, Story{Key: "PAY-14", Title: "Receipt"}))
+	if done.Added != 1 || len(snap(r).Stories) != 3 {
+		t.Fatalf("a second import added %+v, list %+v", done, snap(r).Stories)
+	}
+}
+
+func TestImportStories_DropsAKeyOrALinkTheRoomWillNotShow(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	_, _ = r.ImportStories("p1", []Story{
+		{Key: "A", URL: "javascript:alert(1)", Title: "script"},
+		{Key: "B", URL: "http://acme.example/B", Title: "plain http"},
+		{Key: "C", URL: "https://user:secret@acme.example/C", Title: "credentials"},
+		{Key: "D", URL: "https:///no-host", Title: "no host"},
+		{Key: "E", URL: "https://acme.example/" + strings.Repeat("x", MaxURLLength), Title: "too long"},
+		{Key: "two words", URL: "https://acme.example/F", Title: "spaced key"},
+		{Key: strings.Repeat("K", MaxKeyLength+1), Title: "long key"},
+	})
+	s := snap(r)
+	if len(s.Stories) != 7 {
+		t.Fatalf("a bad key or link must not drop the story: %+v", s.Stories)
+	}
+	for i, story := range s.Stories[:5] {
+		if story.URL != "" {
+			t.Errorf("story %d kept the link %q", i, story.URL)
+		}
+	}
+	if s.Stories[5].Key != "" || s.Stories[5].URL != "https://acme.example/F" || s.Stories[6].Key != "" {
+		t.Errorf("unexpected keys: %+v %+v", s.Stories[5], s.Stories[6])
+	}
+}
+
+func TestImportStories_RefusedWithoutASeatOrInALockedRoom(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	r.Join("p2", "Bob", false)
+	if _, err := r.ImportStories("ghost", []Story{{Title: "x"}}); !errors.Is(err, ErrNoSeat) {
+		t.Fatalf("expected ErrNoSeat, got %v", err)
+	}
+	r.SetLocked("p1", true)
+	if _, err := r.ImportStories("p2", []Story{{Title: "x"}}); !errors.Is(err, ErrLocked) {
+		t.Fatalf("expected ErrLocked, got %v", err)
+	}
+}

@@ -30,7 +30,10 @@ type Usage struct {
 	Since              time.Time `json:"since"`
 	RoomsCreated       int64     `json:"roomsCreated"`
 	ParticipantsJoined int64     `json:"participantsJoined"`
-	ActiveRooms        int       `json:"activeRooms"`
+	// RoomsImported counts the rooms that took tickets from an address
+	// fragment, which is how the tracker extension opens one.
+	RoomsImported int64 `json:"roomsImported"`
+	ActiveRooms   int   `json:"activeRooms"`
 }
 
 type Store struct {
@@ -40,6 +43,7 @@ type Store struct {
 	since              time.Time
 	roomsCreated       int64
 	participantsJoined int64
+	roomsImported      int64
 }
 
 func New() *Store {
@@ -106,6 +110,13 @@ func (s *Store) RecordJoin() {
 	s.mu.Unlock()
 }
 
+// RecordImport counts one room opened with the tickets of a tracker.
+func (s *Store) RecordImport() {
+	s.mu.Lock()
+	s.roomsImported++
+	s.mu.Unlock()
+}
+
 func (s *Store) Usage() Usage {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -113,6 +124,7 @@ func (s *Store) Usage() Usage {
 		Since:              s.since,
 		RoomsCreated:       s.roomsCreated,
 		ParticipantsJoined: s.participantsJoined,
+		RoomsImported:      s.roomsImported,
 		ActiveRooms:        len(s.rooms),
 	}
 }

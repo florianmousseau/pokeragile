@@ -19,7 +19,7 @@
       '@type': 'WebApplication',
       name: 'PokerAgile',
       url: 'https://pokeragile.com',
-      sustainabilityNote: 'Hébergé sur énergie renouvelable (Cloudflare Pages + OVHcloud Gravelines). Bundle JS < 50 Ko brotli. Aucun script tiers. CO₂ < 0,1 g par visite.',
+      sustainabilityNote: 'Hébergé sur énergie renouvelable (Cloudflare Pages + OVHcloud Gravelines). Bundle JS < 50 Ko brotli. Un seul tiers, Cloudflare Turnstile, chargé après un geste. CO₂ < 0,1 g par visite.',
     },
   })}<\/script>`}
 </svelte:head>
@@ -48,8 +48,8 @@
           <tr><td>CO₂ estimé par visite</td><td><strong>&lt; 0,1 g</strong></td></tr>
           <tr><td>Lighthouse Performance</td><td><strong>100 / 100</strong></td></tr>
           <tr><td>Lighthouse Accessibilité</td><td><strong>100 / 100</strong></td></tr>
-          <tr><td>Requêtes vers des tiers</td><td><strong>0</strong></td></tr>
-          <tr><td>Traceurs, scripts de mesure</td><td><strong>0</strong></td></tr>
+          <tr><td>Requêtes vers des tiers</td><td><strong>1</strong> (Cloudflare Turnstile, après un geste)</td></tr>
+          <tr><td>Traceurs, scripts publicitaires</td><td><strong>0</strong></td></tr>
           <tr><td>Requêtes comptées par l'hébergeur</td><td><strong>oui</strong> (Cloudflare, comme pour tout site, côté serveur)</td></tr>
           <tr><td>Comptage par le site lui-même</td><td><strong>oui</strong> (empreinte du jour, côté serveur, aucune IP conservée)</td></tr>
           <tr><td>Cookies publicitaires</td><td><strong>0</strong></td></tr>
@@ -65,7 +65,7 @@
       <li><strong>Pas de polices Google</strong>&nbsp;: polices système uniquement, aucune requête réseau</li>
       <li><strong>Pas de DOM virtuel</strong>&nbsp;: SvelteKit compile en JavaScript vanilla, bundle minimal</li>
       <li><strong>Pas de base de données</strong>&nbsp;: sessions en mémoire Go, auto-supprimées après 24 h d'inactivité</li>
-      <li><strong>Aucun script tiers</strong>&nbsp;: aucun SDK Analytics, Chat ou A/B testing</li>
+      <li><strong>Un seul script tiers</strong>&nbsp;: la vérification Cloudflare Turnstile du signal de lecture. Aucun SDK Analytics, Chat ou A/B testing</li>
       <li><strong>Compression Brotli</strong>&nbsp;: plus efficace que gzip, activée par défaut sur Cloudflare</li>
       <li><strong>Backend Go</strong>&nbsp;: binaire natif ~15 Mo RAM, pas de runtime JVM ou Node.js à maintenir</li>
       <li><strong>WebSocket natif</strong>&nbsp;: pas de polling HTTP, connexion persistante légère</li>

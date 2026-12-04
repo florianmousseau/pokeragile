@@ -33,6 +33,13 @@ describe('mergeHistory', () => {
     ]);
   });
 
+  it('keeps the ticket a story came from', () => {
+    const ticket = { key: 'PAY-12', url: 'https://acme.atlassian.net/browse/PAY-12', title: 'Refund', estimate: '5', looksLike: '3' };
+    expect(mergeHistory([], [ticket])).toEqual([
+      { key: 'PAY-12', url: 'https://acme.atlassian.net/browse/PAY-12', title: 'Refund', estimate: '5' },
+    ]);
+  });
+
   it('keeps the stories the room no longer lists', () => {
     expect(mergeHistory([{ title: 'Old', estimate: '8' }], [login]).map((s) => s.title)).toEqual(['Old', 'Login']);
   });

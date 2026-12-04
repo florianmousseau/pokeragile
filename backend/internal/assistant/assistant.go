@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/florianmousseau/pokeragile/internal/room"
@@ -147,6 +148,8 @@ type addOut struct {
 }
 
 type estimate struct {
+	Key       string       `json:"key,omitempty" jsonschema:"the key of the ticket in the team's tracker, when the story came from one"`
+	URL       string       `json:"url,omitempty" jsonschema:"the link to that ticket"`
 	Title     string       `json:"title"`
 	Estimate  string       `json:"estimate" jsonschema:"the card the team kept, empty when none yet"`
 	OnTable   bool         `json:"onTable" jsonschema:"true for the story being estimated now"`
@@ -265,7 +268,7 @@ func (s service) estimates(_ context.Context, _ *mcp.CallToolRequest, in roomIn)
 	snap := rm.Snapshot()
 	out := estimatesOut{Stories: make([]estimate, len(snap.Stories))}
 	for i, st := range snap.Stories {
-		out.Stories[i] = estimate{Title: st.Title, Estimate: st.Estimate, OnTable: i == snap.Current, Actual: st.Actual, LooksLike: st.LooksLike}
+		out.Stories[i] = estimate{Key: st.Key, URL: st.URL, Title: st.Title, Estimate: st.Estimate, OnTable: i == snap.Current, Actual: st.Actual, LooksLike: st.LooksLike}
 	}
 	out.Markdown = markdown(out.Stories)
 	return nil, out, nil
@@ -277,9 +280,16 @@ var cell = strings.NewReplacer(`\`, `\\`, "|", `\|`, "[", `\[`, "]", `\]`, "<", 
 
 func markdown(stories []estimate) string {
 	var b strings.Builder
-	b.WriteString("| # | Story | Estimate |\n| --- | --- | --- |\n")
+	if !slices.ContainsFunc(stories, func(st estimate) bool { return st.Key != "" }) {
+		b.WriteString("| # | Story | Estimate |\n| --- | --- | --- |\n")
+		for i, st := range stories {
+			fmt.Fprintf(&b, "| %d | %s | %s |\n", i+1, cell.Replace(st.Title), cell.Replace(st.Estimate))
+		}
+		return b.String()
+	}
+	b.WriteString("| # | Key | Story | Estimate |\n| --- | --- | --- | --- |\n")
 	for i, st := range stories {
-		fmt.Fprintf(&b, "| %d | %s | %s |\n", i+1, cell.Replace(st.Title), cell.Replace(st.Estimate))
+		fmt.Fprintf(&b, "| %d | %s | %s | %s |\n", i+1, cell.Replace(st.Key), cell.Replace(st.Title), cell.Replace(st.Estimate))
 	}
 	return b.String()
 }

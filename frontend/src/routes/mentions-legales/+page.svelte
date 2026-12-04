@@ -93,17 +93,14 @@
       PokerAgile <strong>does not use any advertising cookie, and no tool that follows a visitor</strong>.
     </p>
     <p>
-      <strong>No script here measures your visit</strong>: no analytics tool is loaded, no cookie
-      is set for that purpose, and no visitor identifier is written to your device. Like every
+      After a gesture on the page (click, scroll, touch), <strong>a script of this site sends a reading signal</strong>: the page address, the site you came from, the browser's time zone, the type of graphics rendering and the window format. It is used to count human visitors and to set robots aside, with a Cloudflare Turnstile check. No cookie is set for that purpose, nothing is written to your device, and no identifier follows you from one day to the next. Like every
       website, the host that serves these pages, Cloudflare, records the requests it answers, the
       page, the country, the browser and the IP address at the moment of the request, in order to
       deliver and protect the service, as a processor. The real-time game server, hosted at
-      OVHcloud, logs its own connections in the same way. This is why nothing here asks for your consent: consent
-      attaches to reading or writing information on your device, and no page here does either.
+      OVHcloud, logs its own connections in the same way. Nothing here asks for your consent: nothing is written to your device, and what the reading signal notes serves only to count visitors and set robots aside.
     </p>
     <p>
-      <strong>And since 1 September 2026 the site counts its readers itself</strong>, server-side,
-      still without a single script on your device. For each page served, the server derives a
+      <strong>And since 1 September 2026 the site counts its readers itself</strong>, server-side. For each page served, the server derives a
       <strong>fingerprint</strong> from your IP address, your browser and a secret that changes
       every day, then stores that fingerprint with the site name, the date, the page read, the page you came from, the country, your browser's language and the technical signature of the request (user agent, originating network, protocol, encryption parameters, network delay), used to tell readers from robots. These lines are kept for three months, then deleted.
       <strong>Your IP address is neither recorded nor kept</strong>: it goes into a one-way
@@ -125,7 +122,7 @@
       not require prior consent.
     </p>
     <p>
-      Your browser also keeps, in its local storage, the name typed to join a room and the last team look (name, colour, website). This data never leaves your device; clearing the site data erases it. It also keeps, per room address, the stories the team estimated, with their estimate and their measure, and sends them back to the room when that address is opened again; clearing the story list erases them.
+      Your browser also keeps, in its local storage, the name typed to join a room and the last team look (name, colour, website). This data never leaves your device; clearing the site data erases it. It also keeps, per room address, the stories the team estimated, with their estimate, their measure and, when a story came from a ticket, the key and the link of that ticket, and sends them back to the room when that address is opened again; clearing the story list erases them.
     </p>
     <p>
       Cloudflare may set technical security cookies (<code>__cf_bm</code>) strictly
