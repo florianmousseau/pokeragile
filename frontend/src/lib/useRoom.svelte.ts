@@ -14,7 +14,10 @@ export type Player = { id: string; name: string; vote: string; observer: boolean
 export type Actual = { files: number; added: number; removed: number; tests: number; minutes: number };
 export type Reference = { card: string; title: string };
 export type Story = { key?: string; url?: string; title: string; estimate: string; actual?: Actual; looksLike?: string };
-export type Results = { avg: string; median: string; min: string; max: string; dist: Record<string, number> };
+/** One card the results were computed on, frozen at the reveal. */
+export type RevealedVote = { id: string; name: string; vote: string };
+// votes: absent from a server not yet updated.
+export type Results = { avg: string; median: string; min: string; max: string; dist: Record<string, number>; votes?: RevealedVote[] };
 // timestamp: Unix milliseconds; a server not yet updated sends its clock as text.
 export type ActivityEntry = { timestamp: number | string; initiator: string; message: string; target?: string };
 export type RoomState = {
