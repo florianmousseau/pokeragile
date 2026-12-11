@@ -17,6 +17,7 @@
   import { moyenneAffichee } from '#lib/moyenne.ts';
   import { cadran, peutMener, secondesRestantes } from '#lib/minuteur.ts';
   import { agreement, extreme } from '#lib/consensus.ts';
+  import { absentVoters, shownVote } from '#lib/revealed.ts';
   import { lazily } from '#lib/lazy.svelte.ts';
   import { resultMarkdown, withCredit } from '#lib/export.ts';
   import { credit } from '#lib/credit.svelte.ts';
@@ -126,6 +127,7 @@
   }
 
   const participants = $derived(room.roomState?.players.filter(p => !p.observer) ?? []);
+  const gone = $derived(room.roomState ? absentVoters(room.roomState, participants) : []);
   const observers = $derived(room.roomState?.players.filter(p => p.observer) ?? []);
   const votes = $derived(voteCount(room.roomState?.players ?? []));
   const revealed = $derived(room.roomState?.state === 'revealed');
@@ -456,7 +458,7 @@
                     </td>
                     <td class="vote-cell">
                       {#if room.roomState.state === 'revealed'}
-                        <span class="vote-revealed" data-extreme={room.roomState.results ? extreme(player.vote, room.roomState.results.min, room.roomState.results.max) : null}>{player.vote || '-'}</span>
+                        <span class="vote-revealed" data-extreme={room.roomState.results ? extreme(shownVote(room.roomState, player), room.roomState.results.min, room.roomState.results.max) : null}>{shownVote(room.roomState, player) || '-'}</span>
                       {:else if player.vote === 'hidden'}
                         <span class="vote-pending">{T.participants.votePending}</span>
                       {:else}
@@ -478,6 +480,14 @@
                     </td>
                   </tr>
                   {/if}
+                {/each}
+                {#each gone as voter (voter.id)}
+                  <tr class="gone" data-testid="gone-voter">
+                    <td class="voted-icon" aria-hidden="true"></td>
+                    <td class="player-name-cell">{voter.name}</td>
+                    <td class="vote-cell"><span class="vote-revealed" data-extreme={room.roomState.results ? extreme(voter.vote, room.roomState.results.min, room.roomState.results.max) : null}>{voter.vote}</span></td>
+                    {#if optionsOpen}<td class="col-action"></td><td class="col-action"></td>{/if}
+                  </tr>
                 {/each}
               </tbody>
             </table>
@@ -723,6 +733,7 @@
   .stat { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; padding: 0.625rem; background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-border); }
   .stat-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
   .stat-value { font-size: 1.375rem; font-weight: 700; color: var(--color-primary); }
+  .gone { color: var(--color-text-muted); }
   .no-results { font-size: 0.875rem; color: var(--color-text-muted); }
 
   .dist { display: flex; flex-direction: column; gap: 0.3rem; }
