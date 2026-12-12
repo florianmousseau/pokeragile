@@ -69,6 +69,17 @@ type Results struct {
 	Min    string         `json:"min"`
 	Max    string         `json:"max"`
 	Dist   map[string]int `json:"dist"`
+	// Votes are the cards the results were computed on, frozen at the
+	// reveal: a voter who leaves or turns observer afterwards keeps the card
+	// the average and the distribution still count.
+	Votes []RevealedVote `json:"votes"`
+}
+
+// RevealedVote is one card of a revealed round and the seat that cast it.
+type RevealedVote struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	Vote string `json:"vote"`
 }
 
 type Message struct {
@@ -238,6 +249,7 @@ func (r *Room) buildSnapshot(masked bool) Snapshot {
 	var results *Results
 	if r.results != nil {
 		cp := *r.results
+		cp.Votes = slices.Clone(r.results.Votes)
 		results = &cp
 	}
 	return Snapshot{
@@ -609,12 +621,19 @@ func (r *Room) reveal(by string) {
 	r.state = StateRevealed
 	r.timerEnd = time.Time{}
 	votes := make([]string, 0, len(r.players))
+	cast := make([]*Player, 0, len(r.players))
 	for _, p := range r.players {
 		if !p.Observer && p.Vote != "" {
 			votes = append(votes, p.Vote)
+			cast = append(cast, p)
 		}
 	}
 	res := computeResults(votes, r.cards)
+	slices.SortFunc(cast, func(a, b *Player) int { return a.seq - b.seq })
+	res.Votes = make([]RevealedVote, 0, len(cast))
+	for _, p := range cast {
+		res.Votes = append(res.Votes, RevealedVote{ID: p.ID, Name: p.Name, Vote: p.Vote})
+	}
 	r.results = &res
 	r.logActivity(by, "revealed")
 }

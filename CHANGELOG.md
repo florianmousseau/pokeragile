@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.0.87] - 2026-12-11
+
+- fix(room): freeze the revealed votes beside the results (#533)
+- fix(backend): move to Go 1.27.5 and x/net 0.64.0 for GO-2026-7051 and 7052 (#534)
+
 ## [0.0.86] - 2026-12-04
 
 - fix(mesure): strip tags until stable before reading the notices (#527)

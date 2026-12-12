@@ -876,6 +876,30 @@ func TestShow_SecondRevealKeepsTheResults(t *testing.T) {
 	}
 }
 
+// The results kept counting a card the room no longer showed once its voter
+// turned observer or left after the reveal.
+func TestReveal_FreezesTheVotesBehindTheResults(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	r.Join("p2", "Bob", false)
+	r.Join("p3", "Carol", false)
+	r.CastVote("p1", "3", AnyRound)
+	r.CastVote("p2", "8", AnyRound)
+	r.Show("p1")
+	r.ToggleObserver("p1", "p2")
+	r.Leave("p1")
+	want := []RevealedVote{{ID: "p1", Name: "Alice", Vote: "3"}, {ID: "p2", Name: "Bob", Vote: "8"}}
+	got := snap(r).Results.Votes
+	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
+		t.Fatalf("expected the revealed cards %v to stay beside the results, got %v", want, got)
+	}
+	r.Clear("p3", AnyRound)
+	if snap(r).Results != nil {
+		t.Fatal("a new round drops the frozen votes with the results")
+	}
+}
+
 func TestComputeResults_SpecialNumbersAreLabels(t *testing.T) {
 	got := computeResults([]string{"NaN", "Inf", "1e308", "1e308", "3", "5"}, []string{"NaN", "Inf", "1e308", "3", "5"})
 	if got.Avg != "4" || got.Min != "3" || got.Max != "5" {

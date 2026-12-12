@@ -169,6 +169,26 @@ describe("resultMarkdown", () => {
     expect(md).not.toContain("Eve");
   });
 
+  it("keeps the card of a voter who turned observer after the reveal", () => {
+    const results = {
+      ...round().results!,
+      votes: [
+        { id: "Alice", name: "Alice", vote: "5" },
+        { id: "Eve", name: "Eve", vote: "8" },
+      ],
+    };
+    const md = resultMarkdown(
+      round({
+        results,
+        players: [player("Alice", "5"), { ...player("Eve", ""), observer: true }],
+      }),
+      EN,
+      "en",
+    );
+    expect(md).toContain("| Alice | 5 |");
+    expect(md).toContain("| Eve | 8 |");
+  });
+
   it("gives no average for a deck that has none, as the room does", () => {
     const md = resultMarkdown(
       round({

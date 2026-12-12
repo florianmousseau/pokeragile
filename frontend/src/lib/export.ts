@@ -2,6 +2,7 @@ import type { Translation } from "#lib/i18n.ts";
 import type { Lang } from "#lib/lang.svelte.ts";
 import type { RoomState, Story } from "#lib/useRoom.svelte.ts";
 import { agreement } from "#lib/consensus.ts";
+import { absentVoters, shownVote } from "#lib/revealed.ts";
 import { moyenneAffichee } from "#lib/moyenne.ts";
 
 // A cell a spreadsheet would run as a formula is written as text instead.
@@ -86,7 +87,9 @@ function roundMarkdown(room: RoomState, T: Translation, lang: Lang): string {
     "| --- | --- |",
   ];
   for (const p of voters)
-    lines.push(`| ${named(p)} | ${cellMd(p.vote || "-")} |`);
+    lines.push(`| ${named(p)} | ${cellMd(shownVote(room, p) || "-")} |`);
+  for (const v of absentVoters(room, voters))
+    lines.push(`| ${named(v)} | ${cellMd(v.vote)} |`);
   const reasons = voters
     .filter((p) => p.reason)
     .map((p) => `> **${named(p)}** ${cellMd(p.reason ?? "")}`);
