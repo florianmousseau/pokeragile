@@ -1,3 +1,22 @@
+<script lang="ts">
+  import { PUBLIC_API_URL } from '$app/env/public';
+  import { goto } from '$app/navigation';
+  import { JEU_PAR_DEFAUT, ouvrirSalle } from '#lib/ouvrir-salle.ts';
+
+  let opening = $state(false);
+
+  // One click opens a room with the Fibonacci deck; the home form stays the fallback.
+  async function ouvrir(event: MouseEvent) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    if (opening) return;
+    opening = true;
+    const adresse = await ouvrirSalle(PUBLIC_API_URL);
+    await goto(adresse ?? '/');
+    opening = false;
+  }
+</script>
+
 <svelte:head>
   <title>Scrum poker online: free tool, no account | PokerAgile</title>
   <meta name="description" content="Scrum poker online: create a room, send the link, vote in secret and reveal the cards together. Fibonacci, T-shirt, powers of two or a custom deck." />
@@ -21,7 +40,7 @@
     url: 'https://pokeragile.com/scrum-poker',
     inLanguage: 'en',
     datePublished: '2026-11-20',
-    dateModified: '2026-11-20',
+    dateModified: '2026-12-13',
     author: { '@type': 'Person', name: 'Florian Mousseau', url: 'https://florianmousseau.com' },
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
@@ -44,11 +63,6 @@
         name: 'Which cards are used in scrum poker?',
         acceptedAnswer: { '@type': 'Answer', text: 'Most often 1, 2, 3, 5, 8, 13 and 21, taken from the Fibonacci sequence. Some decks use the rounded variant 0, ½, 1, 2, 3, 5, 8, 13, 20, 40, 100. The gap between two cards grows with size: 1 point between 2 and 3, 8 points between 13 and 21.' },
       },
-      {
-        '@type': 'Question',
-        name: 'What do you do when the cards differ at the reveal?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The person who voted lowest and the person who voted highest explain their choice, then the team votes again. If the votes are still split between two adjacent cards after two rounds, the team can take the higher one.' },
-      },
     ],
   })}<\/script>`}
 </svelte:head>
@@ -59,22 +73,22 @@
 
     <h1>Scrum poker online</h1>
 
-    <p class="lead">
-    On PokerAgile, one person creates a scrum poker room and sends the link. Each team member picks a card in secret, and all cards are turned over at the same time. Scrum poker, planning poker and pointing poker are three names for this estimation technique.
-    </p>
-
-    <div class="cta">
-    <a href="/" class="btn">Create a scrum poker room</a>
+    <div class="cta cta-first">
+    <a href="/" class="btn" onclick={ouvrir} aria-busy={opening} data-testid="open-room">Create a scrum poker room</a>
+    <ul class="deck" aria-label="Fibonacci deck">
+      {#each JEU_PAR_DEFAUT as carte (carte)}<li>{carte}</li>{/each}
+    </ul>
+    <p class="cta-note">No account. <a href="/">Choose another deck</a></p>
     </div>
 
     <h2>How a scrum poker round goes</h2>
     <ol>
-    <li>One person <a href="/">creates a room on PokerAgile</a>, chooses the card deck and sends the link to the team.</li>
-    <li>Each person opens the link and types a first name or a username. Someone who watches without voting joins as an observer.</li>
+    <li>One person creates the room and sends the link to the team.</li>
+    <li>Each person opens the link and types a first name. An observer watches without voting.</li>
     <li>The product owner reads the user story and answers questions.</li>
     <li>Each participant picks a card. The room shows who has voted, not which card.</li>
-    <li>Once everyone has voted, the "Reveal" button turns all cards over at the same time. An option reveals them automatically when the last vote arrives.</li>
-    <li>The person who voted lowest and the person who voted highest explain their card. The team then starts a new round or keeps a card for the story.</li>
+    <li>"Reveal" turns all cards over at the same time. An option does it when the last vote arrives.</li>
+    <li>The lowest and the highest voter explain their card. The team votes again or keeps a card for the story.</li>
     </ol>
 
     <h2>The card decks</h2>
@@ -103,9 +117,13 @@
     <ul>
     <li><strong>Price</strong>: free. There is no paid tier and no cap on the number of participants in a room.</li>
     <li><strong>Account</strong>: none. A name is enough to join a room.</li>
+    <li><strong>Advertising</strong>: none.</li>
+    <li><strong>Timer</strong>: a countdown shown to the whole room.</li>
+    <li><strong>Host</strong>: in a locked room, only the host runs the round.</li>
+    <li><strong>Room address</strong>: a saved link reopens the room with its deck.</li>
     <li><strong>Source code</strong>: published on <a href="https://github.com/florianmousseau/pokeragile" rel="noopener noreferrer">GitHub</a> under the MIT license.</li>
     <li><strong>Data</strong>: rooms are kept in memory on a server in Gravelines, France, and deleted 24 hours after the last activity.</li>
-    <li><strong>AI</strong>: an assistant such as Claude, ChatGPT or Cursor can <a href="/planning-poker-ai">join the room and vote through MCP</a>.</li>
+    <li><strong>AI</strong>: an assistant such as Claude, ChatGPT or Cursor can <a href="/planning-poker-ai">join the room and vote</a>.</li>
     <li><strong>Languages</strong>: English, French, German, Spanish and Portuguese.</li>
     </ul>
 
@@ -119,11 +137,9 @@
     <p>No. The 2020 Scrum Guide mentions neither scrum poker, nor planning poker, nor story points. Teams use the technique during backlog refinement or sprint planning.</p>
     <h3>Which cards are used in scrum poker?</h3>
     <p>Most often 1, 2, 3, 5, 8, 13 and 21, taken from the Fibonacci sequence. Some decks use the rounded variant 0, ½, 1, 2, 3, 5, 8, 13, 20, 40, 100. The gap between two cards grows with size: 1 point between 2 and 3, 8 points between 13 and 21.</p>
-    <h3>What do you do when the cards differ at the reveal?</h3>
-    <p>The person who voted lowest and the person who voted highest explain their choice, then the team votes again. If the votes are still split between two adjacent cards after two rounds, the team can take the higher one.</p>
 
     <div class="cta">
-      <a href="/" class="btn">Create a scrum poker room</a>
+      <a href="/" class="btn" onclick={ouvrir} aria-busy={opening}>Create a scrum poker room</a>
     </div>
 
     <p class="related">
@@ -165,7 +181,6 @@
 
   p, li { line-height: 1.7; }
 
-  .lead { font-size: 1.05rem; color: var(--color-text-muted); }
 
   ul, ol {
     padding-left: min(1.5rem, 24px);
@@ -217,6 +232,49 @@
   }
 
   .btn:hover { opacity: 0.85; }
+
+  .cta-first {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  .cta-first .btn {
+    display: block;
+    max-width: 24rem;
+    text-align: center;
+  }
+
+  .cta-first .deck { max-width: 24rem; }
+
+  .cta-first .deck li { flex: 1 1 2.25rem; }
+
+  .deck {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .deck li {
+    min-width: 2.25rem;
+    height: 3.5rem;
+    line-height: 3.5rem;
+    text-align: center;
+    background: var(--color-primary);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+  }
+
+  .cta-note {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
 
   .related {
     margin-top: 2.5rem;

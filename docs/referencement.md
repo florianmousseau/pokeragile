@@ -168,3 +168,25 @@ mesure n'est qu'un souhait, et celle-ci était écrite nulle part.
 `app.html` : un analyseur HTML statique ne voit pas l'injection au moment du
 rendu, et remettre la balise reproduirait le défaut. Le contrôle ci-dessus prend
 le relais.
+
+## Pari P-D365 : une salle en un clic depuis `/scrum-poker` (2026-12-13)
+
+Mesure du 2026-12-13 (35 pages de résultats Google par DataForSEO, 7 marchés,
+50 premiers résultats, bureau) : pokeragile.com n'est dans les 50 premiers sur
+aucune requête ; scrumpoker-online.org est 1er sur « scrum poker » aux
+États-Unis et en France, et hors des 50 premiers sur « scrum poker online » et
+« planning poker online » aux États-Unis et au Royaume-Uni. Search Console, du
+14 septembre au 12 décembre : `/scrum-poker` au rang 13 à 29 sur « planning
+poker online » et « planning poker online free » (Australie, États-Unis), 4
+impressions ; au rang 58 sur « scrum poker online ».
+
+Changement, sur la page anglaise seule : le bouton ouvre une salle avec le jeu
+Fibonacci sans passer par l'accueil, le jeu se voit en cartes, les six étapes
+sont raccourcies (718 mots avant, 637 après), et la liste des faits gagne la
+publicité, le minuteur, l'hôte et l'adresse de la salle.
+
+**Jugement le 2027-01-24** : Search Console, 28 jours, requêtes « planning
+poker online », « planning poker online free » et « scrum poker online », page
+`/scrum-poker`. Gagné si le rang moyen passe sous 20 avec au moins 10
+impressions. Sinon le pari suivant prend la place ; les pages sœurs (`/fr`,
+`/de`, `/es`, `/pt`) ne changent pas avant ce jugement.
