@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.88] - 2026-12-13
+
+- feat(scrum-poker): open a room in one click from the page (#537)
+
 ## [0.0.87] - 2026-12-11
 
 - fix(room): freeze the revealed votes beside the results (#533)
