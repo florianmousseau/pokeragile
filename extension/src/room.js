@@ -12,9 +12,9 @@ export const SITE = 'https://pokeragile.com';
 /** Where the room page keeps the estimates of a room. */
 export const historyKey = (/** @type {string} */ roomId) => `cleanpoker:history:${roomId}`;
 
-/** A room address the server never handed out: eight hex characters, as it draws them. */
+/** A room address the server never handed out: 24 hex characters, as it draws them. */
 export function newRoomId(random = (/** @type {Uint8Array<ArrayBuffer>} */ bytes) => crypto.getRandomValues(bytes)) {
-  return Array.from(random(new Uint8Array(4)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return Array.from(random(new Uint8Array(12)), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 /**

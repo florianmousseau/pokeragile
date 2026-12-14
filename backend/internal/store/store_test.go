@@ -2,6 +2,7 @@ package store
 
 import (
 	"errors"
+	"strings"
 	"testing"
 	"time"
 )
@@ -69,5 +70,16 @@ func TestSweep_LeavesNoCommandToAClosedRoom(t *testing.T) {
 
 	if _, ok := r.Rejoin("tok"); ok {
 		t.Fatal("a swept room still handed a seat back")
+	}
+}
+
+func TestNewID_DrawsNinetySixBits(t *testing.T) {
+	seen := map[string]bool{}
+	for range 1000 {
+		id := newID()
+		if len(id) != 24 || strings.Trim(id, "0123456789abcdef") != "" || seen[id] {
+			t.Fatalf("not a fresh 24 hex address: %q", id)
+		}
+		seen[id] = true
 	}
 }
