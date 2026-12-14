@@ -1059,3 +1059,21 @@ func TestActivity_CarriesAnInstantNotAServerClock(t *testing.T) {
 		t.Fatalf("expected a number on the wire, got %s", raw)
 	}
 }
+
+func TestShowRound_ALateClickDoesNotRevealTheNextRound(t *testing.T) {
+	r := New("team42", nil)
+	t.Cleanup(r.Stop)
+	r.Join("p1", "Alice", false)
+	r.CastVote("p1", "3", AnyRound)
+	seen := r.Snapshot().Round
+	r.Clear("p1", seen)
+	r.CastVote("p1", "5", AnyRound)
+	r.ShowRound("p1", seen)
+	if snap := r.Snapshot(); snap.State != StateVoting {
+		t.Fatalf("a reveal sent for round %d revealed round %d", seen, snap.Round)
+	}
+	r.ShowRound("p1", seen+1)
+	if r.Snapshot().State != StateRevealed {
+		t.Fatal("the reveal of the round shown was refused")
+	}
+}

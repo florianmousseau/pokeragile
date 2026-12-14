@@ -216,8 +216,9 @@ describe('what the room hands back', () => {
   });
 
   it('draws a room address as the server does', () => {
-    expect(newRoomId((bytes) => bytes.fill(10))).toBe('0a0a0a0a');
-    expect(newRoomId()).toMatch(/^[0-9a-f]{8}$/);
+    expect(newRoomId((bytes) => bytes.fill(10))).toBe('0a'.repeat(12));
+    expect(newRoomId()).toMatch(/^[0-9a-f]{24}$/);
+    expect(roomOf(`https://pokeragile.com/${newRoomId()}`)).not.toBeNull();
   });
 });
 
