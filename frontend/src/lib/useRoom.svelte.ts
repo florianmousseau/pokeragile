@@ -7,13 +7,14 @@ import { chunkLines, jsonLength } from '#lib/export.ts';
 
 /** backend room.MaxStoryLength */
 const MAX_STORY_LENGTH = 200;
-import { deviceStorage, forgetSeat, historyKey, loadSeat, saveSeat, tabStorage } from '#lib/seat.ts';
+import { deviceStorage, clearedKey, forgetSeat, historyKey, loadSeat, saveSeat, tabStorage } from '#lib/seat.ts';
 
 export type Player = { id: string; name: string; vote: string; observer: boolean; ai?: boolean; reason?: string };
 /** What a delivered story cost: numbers only. */
 export type Actual = { files: number; added: number; removed: number; tests: number; minutes: number };
 export type Reference = { card: string; title: string };
-export type Story = { key?: string; url?: string; title: string; estimate: string; actual?: Actual; looksLike?: string };
+// at: when the story joined the list, in Unix milliseconds of the server.
+export type Story = { key?: string; url?: string; title: string; estimate: string; actual?: Actual; looksLike?: string; at?: number };
 /** One card the results were computed on, frozen at the reveal. */
 export type RevealedVote = { id: string; name: string; vote: string };
 // votes: absent from a server not yet updated.
@@ -25,7 +26,7 @@ export type RoomState = {
   state: 'voting' | 'revealed'; round: number;
   results: Results | null; players: Player[]; activity: ActivityEntry[];
   host: string; locked: boolean; timerEnd: number;
-  stories?: Story[]; current?: number; autoReveal?: boolean; references?: Reference[]; cleared?: boolean; hideSimilar?: boolean;
+  stories?: Story[]; current?: number; autoReveal?: boolean; references?: Reference[]; cleared?: boolean; clearedAt?: number; hideSimilar?: boolean;
 };
 
 const PING_MS = 25_000;
@@ -69,7 +70,7 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
       void import('#lib/import-tickets.ts').then((m) => m.importFromFragment(globalThis.location, globalThis.history, send), () => {});
     }
     const storage = deviceStorage();
-    if (!storage || !(state.stories?.length || storage.getItem(historyKey(roomId)))) return;
+    if (!storage || !(state.stories?.length || state.clearedAt || storage.getItem(historyKey(roomId)) || storage.getItem(clearedKey(roomId)))) return;
     void import('#lib/history.ts').then((m) => m.syncHistory(storage, roomId, state, replay ? send : null), () => {});
   }
 
