@@ -371,6 +371,11 @@ var commands = map[string]command{
 	},
 	"measure": measure,
 	"restore": restore,
+	"forget": func(rm *room.Room, id, p string, _ int) {
+		if clearedAt, err := strconv.ParseInt(p, 10, 64); err == nil {
+			rm.Forget(id, clearedAt)
+		}
+	},
 	"selectStory": func(rm *room.Room, id, p string, round int) {
 		if index, err := strconv.Atoi(p); err == nil {
 			rm.SelectStory(id, index, round)
