@@ -160,6 +160,20 @@ describe('the board on screen', () => {
     expect(query.get('fields')).toBe('summary');
   });
 
+  it('reads every page when Jira caps one at fifty, up to a hundred', async () => {
+    const all = Array.from({ length: 120 }, (_, n) => issue([`PAY-${n + 1}`, `Story ${n + 1}`]));
+    const starts: number[] = [];
+    const paged: Request = async (path) => {
+      const startAt = Number(new URL(path, ORIGIN).searchParams.get('startAt'));
+      starts.push(startAt);
+      return { status: 200, body: { startAt, maxResults: 50, total: all.length, issues: all.slice(startAt, startAt + 50) } };
+    };
+    const tickets = await readBoard(paged, { origin: ORIGIN, id: '84', backlog: true });
+    expect(tickets).toHaveLength(100);
+    expect(tickets?.at(-1)?.key).toBe('PAY-100');
+    expect(starts).toEqual([0, 50]);
+  });
+
   it('says so when Jira refuses the read', async () => {
     const signedOut: Request = async () => ({ status: 401, body: null });
     expect(await readBoard(signedOut, { origin: ORIGIN, id: '84', backlog: true })).toBeNull();
