@@ -10,7 +10,8 @@ ARG COMMIT=inconnu
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w -X main.commit=${COMMIT}" -o cleanpoker-server ./cmd/server
 
 FROM alpine:3.25
-RUN addgroup -S app && adduser -S app -G app && mkdir -p /data && chown app:app /data
+# The published alpine tag lags its own security fixes (busybox CVE-2026-124747).
+RUN apk upgrade --no-cache && addgroup -S app && adduser -S app -G app && mkdir -p /data && chown app:app /data
 COPY --from=builder /app/cleanpoker-server /cleanpoker-server
 USER app
 EXPOSE 8080
