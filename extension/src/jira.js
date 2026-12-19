@@ -46,22 +46,44 @@ const record = (value) => (typeof value === 'object' && value !== null ? /** @ty
 const list = (value) => (Array.isArray(value) ? value : []);
 
 /**
- * @param {Request} request
- * @param {string} path
- * @returns {Promise<Ticket[] | null>} null when Jira refused the read
+ * The tickets one page of an answer carries.
+ * @param {unknown[]} page
+ * @param {string} origin
+ * @returns {Ticket[]}
  */
-async function issues(request, path, origin = '') {
-  const query = `?fields=summary&maxResults=${MAX_TICKETS}&jql=${encodeURIComponent(TO_ESTIMATE)}`;
-  const { status, body } = await request(path + query);
-  if (status !== 200) return null;
+function ticketsOf(page, origin) {
   /** @type {Ticket[]} */
   const tickets = [];
-  for (const issue of list(record(body).issues)) {
+  for (const issue of page) {
     const { key, fields } = record(issue);
     const title = record(fields).summary;
     if (typeof key === 'string' && typeof title === 'string' && title.trim()) {
       tickets.push({ key, url: `${origin}/browse/${key}`, title });
     }
+  }
+  return tickets;
+}
+
+/**
+ * Every page of the answer, up to a room's worth: Jira may cap a page below
+ * what was asked, and says how many tickets there are in `total`.
+ * @param {Request} request
+ * @param {string} path
+ * @returns {Promise<Ticket[] | null>} null when Jira refused a read
+ */
+async function issues(request, path, origin = '') {
+  /** @type {Ticket[]} */
+  const tickets = [];
+  let read = 0;
+  while (tickets.length < MAX_TICKETS) {
+    const query = `?fields=summary&maxResults=${MAX_TICKETS}&jql=${encodeURIComponent(TO_ESTIMATE)}&startAt=${read}`;
+    const { status, body } = await request(path + query);
+    if (status !== 200) return null;
+    const page = list(record(body).issues);
+    tickets.push(...ticketsOf(page, origin));
+    read += page.length;
+    const { total } = record(body);
+    if (page.length === 0 || typeof total !== 'number' || read >= total) break;
   }
   return tickets.slice(0, MAX_TICKETS);
 }
