@@ -309,9 +309,10 @@ jobs:
           BRANCH: ${{ steps.pr.outputs.branch }}
         run: |
           tag="v${BRANCH#release/v}"
-          git fetch origin main --quiet
+          # The tag, not main: main may have moved since the release merge.
+          git fetch origin "refs/tags/$tag:refs/tags/$tag" --quiet
           rm -rf dist && mkdir -p dist/pokeragile-extension
-          git archive origin/main:extension | tar -x -C dist/pokeragile-extension
+          git archive "$tag:extension" | tar -x -C dist/pokeragile-extension
           rm -rf dist/pokeragile-extension/test
           cp LICENSE dist/pokeragile-extension/
           manifest=dist/pokeragile-extension/manifest.json
