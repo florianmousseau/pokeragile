@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.89] - 2026-12-19
+
+- fix(backend): upgrade the alpine packages of the room server image (#544)
+
 ## [0.0.88] - 2026-12-13
 
 - feat(scrum-poker): open a room in one click from the page (#537)
