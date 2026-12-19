@@ -13,7 +13,7 @@ func estimatedRoom(t *testing.T) *room.Room {
 	rm.Join("p1", "Alice", false)
 	rm.AddStories("p1", "CSV export")
 	rm.CastVote("p1", "3", room.AnyRound)
-	rm.Show("p1")
+	rm.Show("p1", room.AnyRound)
 	rm.Estimate("p1", "3", room.AnyRound)
 	return rm
 }

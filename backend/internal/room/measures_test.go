@@ -22,7 +22,7 @@ func measuredRoom(t *testing.T, estimates []string, sizes []int) *Room {
 	for i, card := range estimates {
 		r.SelectStory("p1", i, AnyRound)
 		r.CastVote("p1", card, AnyRound)
-		r.Show("p1")
+		r.Show("p1", AnyRound)
 		r.Estimate("p1", card, AnyRound)
 		if sizes[i] == 0 {
 			continue
