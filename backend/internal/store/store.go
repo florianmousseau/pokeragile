@@ -1,12 +1,13 @@
 package store
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"errors"
 	"sync"
 	"time"
 
 	"github.com/florianmousseau/pokeragile/internal/room"
-	"github.com/google/uuid"
 )
 
 // MaxRooms bounds how many rooms the server holds at once. Every room keeps a
@@ -81,8 +82,8 @@ func (s *Store) CreateUncounted(cards []string) (string, error) {
 	if len(s.rooms) >= s.limit {
 		return "", ErrFull
 	}
-	// Eight hex characters are 32 bits: a draw that lands on a live room
-	// would hand its participants to strangers, so it is drawn again.
+	// The address is the key to the room and what it holds: 96 random bits
+	// cannot be guessed. A draw that lands on a live room is drawn again.
 	id := newID()
 	for s.rooms[id] != nil {
 		id = newID()
@@ -91,7 +92,13 @@ func (s *Store) CreateUncounted(cards []string) (string, error) {
 	return id, nil
 }
 
-var newID = func() string { return uuid.New().String()[:8] }
+var newID = func() string { return hex.EncodeToString(randomBytes(12)) }
+
+func randomBytes(n int) []byte {
+	b := make([]byte, n)
+	_, _ = rand.Read(b) // crypto/rand.Read never fails since Go 1.24.
+	return b
+}
 
 // Remove closes a room at once instead of leaving it to the daily cleanup.
 func (s *Store) Remove(id string) {
