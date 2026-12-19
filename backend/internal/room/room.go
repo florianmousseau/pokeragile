@@ -604,11 +604,13 @@ func (r *Room) record(p *Player, vote, reason string) {
 	r.logActivity(p.Name, "voted")
 }
 
-func (r *Room) Show(initiatorID string) {
+// Show reveals the votes. round is the round the initiator saw: a reveal sent
+// just before a new round started must not reveal the new one.
+func (r *Room) Show(initiatorID string, round int) {
 	r.mutate(func() {
 		// A second reveal of the same round would recompute the results on
 		// whoever is seated now, after departures and role changes.
-		if !r.allowed(initiatorID) || r.state == StateRevealed {
+		if !r.allowed(initiatorID) || !r.current(round) || r.state == StateRevealed {
 			return
 		}
 		r.reveal(r.nameOf(initiatorID))

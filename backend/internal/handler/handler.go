@@ -353,7 +353,7 @@ type command func(rm *room.Room, seatID, payload string, round int)
 
 var commands = map[string]command{
 	"vote":           func(rm *room.Room, id, p string, round int) { rm.CastVote(id, p, round) },
-	"show":           func(rm *room.Room, id, _ string, _ int) { rm.Show(id) },
+	"show":           func(rm *room.Room, id, _ string, round int) { rm.Show(id, round) },
 	"clear":          func(rm *room.Room, id, _ string, round int) { rm.Clear(id, round) },
 	"kick":           func(rm *room.Room, id, p string, _ int) { rm.Kick(id, p) },
 	"toggleObserver": func(rm *room.Room, id, p string, _ int) { rm.ToggleObserver(id, p) },

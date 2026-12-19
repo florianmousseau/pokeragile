@@ -88,7 +88,7 @@ func TestJoinVoteLeave(t *testing.T) {
 
 	rm, _ := s.GetOrCreate("team42", nil)
 	rm.Join("p1", "Alice", false)
-	rm.Show("p1")
+	rm.Show("p1", room.AnyRound)
 	var read stateOut
 	call(t, cs, "get_room", map[string]any{"room": "team42"}, &read)
 	if read.State.State != room.StateRevealed || read.State.Results == nil || read.State.Results.Avg != "5" {
@@ -180,7 +180,7 @@ func TestVote_CarriesAReasonAndTheStoryOnTheTableIsReadable(t *testing.T) {
 		t.Fatalf("the assistant cannot read the story on the table: %+v", joined.State.Stories)
 	}
 	call(t, cs, "vote", map[string]any{"room": "team42", "seat": joined.Seat, "card": "8", "reason": "No test plan."}, nil)
-	rm.Show("p1")
+	rm.Show("p1", room.AnyRound)
 	var read stateOut
 	call(t, cs, "get_room", map[string]any{"room": "team42"}, &read)
 	for _, p := range read.State.Players {
@@ -226,7 +226,7 @@ func TestVote_AfterTheRevealIsAnError(t *testing.T) {
 	var joined joinOut
 	call(t, cs, "join_room", map[string]any{"room": "team42", "name": "Claude"}, &joined)
 	rm.CastVote("p1", "5", room.AnyRound)
-	rm.Show("p1")
+	rm.Show("p1", room.AnyRound)
 
 	res := call(t, cs, "vote", map[string]any{"room": "team42", "seat": joined.Seat, "card": "8"}, nil)
 	if got := errorText(res); !strings.Contains(got, "already revealed") {
@@ -340,7 +340,7 @@ func TestGetEstimates_ListsKeptEstimatesAndAMarkdownTable(t *testing.T) {
 	call(t, cs, "add_stories", map[string]any{"room": "team42", "seat": seat,
 		"stories": []string{"CSV export", "Login | SSO", "Search"}}, nil)
 	rm.CastVote("p1", "5", room.AnyRound)
-	rm.Show("p1")
+	rm.Show("p1", room.AnyRound)
 	rm.Estimate("p1", "5", room.AnyRound)
 	rm.SelectStory("p1", 1, room.AnyRound)
 
@@ -368,7 +368,7 @@ func TestGetEstimates_ReturnsTheKeyAndTheLinkOfATicket(t *testing.T) {
 		{Title: "No ticket"},
 	})
 	rm.CastVote("p1", "5", room.AnyRound)
-	rm.Show("p1")
+	rm.Show("p1", room.AnyRound)
 	rm.Estimate("p1", "5", room.AnyRound)
 
 	var out estimatesOut
@@ -431,7 +431,7 @@ func keep(t *testing.T, rm *room.Room, estimates ...string) {
 	for i, card := range estimates {
 		rm.SelectStory("p1", i, room.AnyRound)
 		rm.CastVote("p1", card, room.AnyRound)
-		rm.Show("p1")
+		rm.Show("p1", room.AnyRound)
 		rm.Estimate("p1", card, room.AnyRound)
 	}
 }

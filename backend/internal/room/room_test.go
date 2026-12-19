@@ -55,7 +55,7 @@ func TestShow_TransitionsToRevealed(t *testing.T) {
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
 	r.CastVote("p1", "5", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	s := snap(r)
 	if s.State != StateRevealed {
 		t.Fatalf("expected revealed, got %s", s.State)
@@ -70,7 +70,7 @@ func TestClear_ResetsToVoting(t *testing.T) {
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
 	r.CastVote("p1", "5", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.Clear("p1", AnyRound)
 	s := snap(r)
 	if s.State != StateVoting {
@@ -89,7 +89,7 @@ func TestClear_ClearsVotes(t *testing.T) {
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
 	r.CastVote("p1", "8", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.Clear("p1", AnyRound)
 	if v := playerVote(r, "p1"); v != "" {
 		t.Fatalf("expected empty vote after clear, got %q", v)
@@ -125,6 +125,35 @@ func TestClear_TwoClicksForOneRoundStartOneRound(t *testing.T) {
 	}
 	if v := playerVote(r, "p1"); v != hiddenVote {
 		t.Fatalf("the late click erased a vote of the new round: %q", v)
+	}
+}
+
+func TestShow_LateRevealDoesNotRevealTheNextRound(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	r.Join("p2", "Bob", false)
+	r.Clear("p1", 1)
+	r.CastVote("p1", "8", 2)
+	r.Show("p2", 1)
+	if s := snap(r); s.State == StateRevealed {
+		t.Fatal("a reveal meant for round 1 revealed round 2")
+	}
+	r.Show("p2", 2)
+	if s := snap(r); s.State != StateRevealed {
+		t.Fatalf("a reveal for the current round was refused: %s", s.State)
+	}
+}
+
+func TestShow_ClientWithoutRoundStillReveals(t *testing.T) {
+	r := newTestRoom(nil)
+	defer r.Stop()
+	r.Join("p1", "Alice", false)
+	r.Clear("p1", 1)
+	r.CastVote("p1", "8", 2)
+	r.Show("p1", AnyRound)
+	if s := snap(r); s.State != StateRevealed {
+		t.Fatalf("a reveal naming no round was refused: %s", s.State)
 	}
 }
 
@@ -192,7 +221,7 @@ func TestKick_KickedPlayerCanNoLongerCommand(t *testing.T) {
 	r.Join("p1", "Alice", false)
 	r.CastVote("host", "5", AnyRound)
 	r.Kick("host", "p1")
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.Clear("p1", AnyRound)
 	r.Kick("p1", "host")
 	r.ToggleObserver("p1", "host")
@@ -227,7 +256,7 @@ func TestCastVote_IgnoresACardOutsideTheDeck(t *testing.T) {
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
 	r.CastVote("p1", "1000", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	if s := snap(r); len(s.Results.Dist) != 0 {
 		t.Fatalf("a card outside the deck was counted: %+v", s.Results.Dist)
 	}
@@ -239,7 +268,7 @@ func TestCastVote_RecordsVote(t *testing.T) {
 	r.Join("p1", "Alice", false)
 	r.CastVote("p1", "5", AnyRound)
 	// Raw vote visible only after reveal; check via show
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	s := snap(r)
 	for _, p := range s.Players {
 		if p.ID == "p1" && p.Vote != "5" {
@@ -253,7 +282,7 @@ func TestCastVote_ObserverCannotVote(t *testing.T) {
 	defer r.Stop()
 	r.Join("obs", "Bob", true)
 	r.CastVote("obs", "3", AnyRound)
-	r.Show("obs")
+	r.Show("obs", AnyRound)
 	if v := playerVote(r, "obs"); v != "" {
 		t.Fatalf("observer should not have a vote, got %q", v)
 	}
@@ -263,7 +292,7 @@ func TestCastVote_BlockedAfterReveal(t *testing.T) {
 	r := newTestRoom(nil)
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.CastVote("p1", "8", AnyRound)
 	s := snap(r)
 	for _, p := range s.Players {
@@ -291,7 +320,7 @@ func TestSnapshot_VotesVisibleAfterReveal(t *testing.T) {
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
 	r.CastVote("p1", "8", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	s := snap(r)
 	for _, p := range s.Players {
 		if p.ID == "p1" && p.Vote != "8" {
@@ -436,7 +465,7 @@ func TestShow_CountsBothVotesOfSameNamedPlayers(t *testing.T) {
 	r.CastVote("p1", "1", AnyRound)
 	r.CastVote("p2", "8", AnyRound)
 	r.CastVote("p3", "3", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 
 	res := snap(r).Results
 	counted := 0
@@ -464,7 +493,7 @@ func TestShow_SameNamedPlayersGiveStableResults(t *testing.T) {
 		r.Join("p2", "Alex", false)
 		r.CastVote("p1", "1", AnyRound)
 		r.CastVote("p2", "8", AnyRound)
-		r.Show("p1")
+		r.Show("p1", AnyRound)
 		avg := snap(r).Results.Avg
 		r.Stop()
 		if avg != "4.5" {
@@ -840,7 +869,7 @@ func TestCastVote_TellsTheVoterTheVoteHeld(t *testing.T) {
 	r.Join("p1", "Alice", false)
 	ch := r.Subscribe("c1", "p1")
 	r.CastVote("p1", "5", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.CastVote("p1", "8", AnyRound)
 
 	var acks []any
@@ -868,9 +897,9 @@ func TestShow_SecondRevealKeepsTheResults(t *testing.T) {
 	r.Join("p2", "Bob", false)
 	r.CastVote("p1", "3", AnyRound)
 	r.CastVote("p2", "8", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.ToggleObserver("p1", "p2")
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	if avg := snap(r).Results.Avg; avg != "5.5" {
 		t.Fatalf("expected the revealed average 5.5 to hold, got %s", avg)
 	}
@@ -886,7 +915,7 @@ func TestReveal_FreezesTheVotesBehindTheResults(t *testing.T) {
 	r.Join("p3", "Carol", false)
 	r.CastVote("p1", "3", AnyRound)
 	r.CastVote("p2", "8", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.ToggleObserver("p1", "p2")
 	r.Leave("p1")
 	want := []RevealedVote{{ID: "p1", Name: "Alice", Vote: "3"}, {ID: "p2", Name: "Bob", Vote: "8"}}
@@ -1039,7 +1068,7 @@ func TestCastVoteWithReason_SaysWhyAVoteIsRefused(t *testing.T) {
 			t.Errorf("%s voting %q: got %v, want %v", c.player, c.card, err, c.want)
 		}
 	}
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	if err := r.CastVoteWithReason("p1", "2", "", AnyRound); !errors.Is(err, ErrRevealed) {
 		t.Errorf("after the reveal: got %v, want %v", err, ErrRevealed)
 	}
