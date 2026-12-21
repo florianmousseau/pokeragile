@@ -331,7 +331,7 @@ console.log(fibonacci(100));
   p { margin-bottom: 0.75rem; }
   ul { padding-left: min(1.5rem, 24px); margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 0.375rem; }
   .sommaire { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1.25rem 0; font-size: 0.9rem; }
-  .formule { font-family: var(--font-mono); font-weight: 700; padding: 0.75rem min(1rem, 16px); border-left: 3px solid var(--color-primary); background: var(--color-surface); overflow-wrap: anywhere; }
+  .formule { font-family: var(--font-mono); font-weight: 700; padding: 0.75rem min(1rem, 16px); border: 1px solid var(--color-border); background: var(--color-surface); overflow-wrap: anywhere; }
   .calcul { display: flex; flex-direction: column; gap: 0.5rem; }
   .calcul label { font-weight: 600; }
   .calcul input { max-width: 10rem; padding: 0.5rem 0.75rem; font: inherit; color: inherit; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
