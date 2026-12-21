@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.90] - 2026-12-21
+
+- fix(content): state the 50 seat limit and the Turnstile script (#556)
+- fix(guides): drop the questions a page already answers (#555)
+- fix(style): frame formulas with a plain border instead of a side rule (#554)
+- fix(rooms): admit rooms opened by address, cap seats, parse assistant room links, keep only imported tickets (#553)
+- fix(extension): stay on the board a room came from, keep other trackers, read parallel sprints (#552)
+- fix(import): await only the tickets a connection sends; name the points field exactly
+- fix(extension): write points only to a named field, fail on an unreadable board; fix(import): keep the fragment until the room holds the tickets
+- fix(extension): read every page of a Jira board up to a room's worth
+- fix(room): refuse a reveal meant for a round that has ended
+
 ## [0.0.89] - 2026-12-19
 
 - fix(backend): upgrade the alpine packages of the room server image (#544)
