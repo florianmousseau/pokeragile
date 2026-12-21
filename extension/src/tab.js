@@ -32,13 +32,13 @@ export const requestIn = (tabId) => async (path, init) => {
   }
 };
 
-/** What the room page wrote under a key of its own storage. */
+/** What the room page wrote under a key of its own storage; undefined when the page could not be read. */
 export async function storedIn(tabId, key) {
   try {
     const [{ result }] = await api.scripting.executeScript({ target: { tabId }, func: (k) => localStorage.getItem(k), args: [key] });
     return result ?? null;
   } catch {
-    return null;
+    return undefined;
   }
 }
 

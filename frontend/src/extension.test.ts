@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { boardOf, pointsFields, readBoard, writePoints, type Answer, type Request } from '../../extension/src/jira.js';
-import { historyKey as extensionHistoryKey, keptEstimates, newRoomId, pointsOf, roomAddress, roomOf } from '../../extension/src/room.js';
+import { historyKey as extensionHistoryKey, keptEstimates, newRoomId, pointsOf, roomAddress, roomOf, storedWithout } from '../../extension/src/room.js';
 import { WORDS, counted, wordsOf } from '../../extension/src/words.js';
 import { mergeHistory } from '#lib/history.ts';
 import { clearImported, importFromFragment } from '#lib/import-tickets.ts';
@@ -189,6 +189,17 @@ describe('the board on screen', () => {
     expect(await readBoard(nameless, { origin: ORIGIN, id: '84', backlog: false })).toBeNull();
   });
 
+  it('takes every active sprint, in either order, never the first alone (Codex audit of 2026-12-21)', async () => {
+    const parallel = (ids: number[]): Request => async (path) => {
+      if (path.includes('/sprint?')) return { status: 200, body: { values: ids.map((id) => ({ id, state: 'active' })) } };
+      const sprint = /\/sprint\/(\d+)\/issue/.exec(path)?.[1];
+      return { status: 200, body: { startAt: 0, total: 1, issues: [issue([`PAY-${sprint}`, `Story of ${sprint}`])] } };
+    };
+    const board = { origin: ORIGIN, id: '84', backlog: false };
+    expect((await readBoard(parallel([37, 38]), board))?.map(({ key }) => key)).toEqual(['PAY-37', 'PAY-38']);
+    expect((await readBoard(parallel([38, 37]), board))?.map(({ key }) => key)).toEqual(['PAY-38', 'PAY-37']);
+  });
+
   it('says so when Jira refuses the read', async () => {
     const signedOut: Request = async () => ({ status: 401, body: null });
     expect(await readBoard(signedOut, { origin: ORIGIN, id: '84', backlog: true })).toBeNull();
@@ -293,5 +304,20 @@ describe('the package', () => {
     // The one `fetch` of the package runs in the clicked tab, on a path of that tab's own site.
     expect(files.filter((file) => read(file).includes('fetch('))).toEqual(['src/tab.js']);
     expect(read('src/tab.js')).toContain("if (!path.startsWith('/rest/')) throw");
+  });
+});
+
+describe('a batch of two trackers', () => {
+  it('keeps the estimates of the other tracker once the first is written (Codex audit of 2026-12-21)', () => {
+    const other = 'https://beta.atlassian.net';
+    const stored = JSON.stringify([
+      { key: 'PAY-12', url: `${ORIGIN}/browse/PAY-12`, title: 'A', estimate: '3' },
+      { key: 'OPS-1', url: `${other}/browse/OPS-1`, title: 'B', estimate: '5' },
+    ]);
+    const rest = storedWithout(stored, ORIGIN);
+    expect(keptEstimates(rest, other).map(({ key }) => key)).toEqual(['OPS-1']);
+    expect(keptEstimates(rest, ORIGIN)).toEqual([]);
+    expect(storedWithout(rest, other)).toBeNull();
+    expect(storedWithout('not json', ORIGIN)).toBeNull();
   });
 });
