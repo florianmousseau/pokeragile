@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"regexp"
 	"slices"
 	"strings"
@@ -53,11 +54,12 @@ func headOf(s string, n int) string {
 var roomID = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
 
 var (
-	errRoom    = errors.New("room must be a PokerAgile room address or its id, e.g. https://pokeragile.com/1a2b3c4d")
-	errSeat    = errors.New("no seat matches this token in this room: join it first")
-	errName    = errors.New("name must be 1 to 30 characters")
-	errTooMany = errors.New("too many stories in one call: a room holds 100 at most")
-	errGone    = errors.New("no open room at this address: check it, or ask a person to open it in a browser first")
+	errRoom     = errors.New("room must be a PokerAgile room address or its id, e.g. https://pokeragile.com/1a2b3c4d")
+	errSeat     = errors.New("no seat matches this token in this room: join it first")
+	errName     = errors.New("name must be 1 to 30 characters")
+	errRoomFull = errors.New("the room holds its maximum of seats")
+	errTooMany  = errors.New("too many stories in one call: a room holds 100 at most")
+	errGone     = errors.New("no open room at this address: check it, or ask a person to open it in a browser first")
 )
 
 // roomHosts are the hosts a pasted room address may come from: a link from
@@ -71,17 +73,14 @@ var roomHosts = map[string]bool{
 // RoomID reads a room address of this site or a bare id.
 func RoomID(s string) (string, error) {
 	s = strings.TrimSpace(s)
-	if i := strings.Index(s, "://"); i >= 0 {
-		s = s[i+3:]
-		host := s
-		if j := strings.IndexByte(s, '/'); j >= 0 {
-			host, s = s[:j], s[j+1:]
-		} else {
-			s = ""
-		}
-		if h, _, found := strings.Cut(host, ":"); !roomHosts[strings.ToLower(h)] || (found && h == "") {
+	if strings.Contains(s, "://") {
+		// Parsed, never cut by hand: "https://pokeragile.com:x@other.example/abc"
+		// names other.example, and a browser would open it there.
+		u, err := url.Parse(s)
+		if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.User != nil || !roomHosts[strings.ToLower(u.Hostname())] {
 			return "", errRoom
 		}
+		s = u.Path
 	}
 	s = strings.Trim(strings.SplitN(strings.SplitN(s, "?", 2)[0], "#", 2)[0], "/")
 	if !roomID.MatchString(s) {
@@ -209,6 +208,9 @@ func (s service) join(_ context.Context, _ *mcp.CallToolRequest, in joinIn) (*mc
 	rm, err := s.open(in.Room)
 	if err != nil {
 		return nil, joinOut{}, err
+	}
+	if !rm.Admits("") {
+		return nil, joinOut{}, errRoomFull
 	}
 	token := uuid.New().String()
 	s.rooms.RecordJoin()

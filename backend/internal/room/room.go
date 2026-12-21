@@ -29,6 +29,11 @@ const (
 // vote included, and the room never reads a departure that did not happen.
 const DepartureGrace = 30 * time.Second
 
+// MaxSeats bounds the seats of one room, people and assistants together: every
+// seat rides in each broadcast state, and an assistant's seat has no
+// connection to lose, so it stays until the room itself expires.
+const MaxSeats = 50
+
 type Player struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
@@ -369,6 +374,22 @@ func (r *Room) JoinSeat(p Player, token string) {
 			r.logActivity(name, "joined")
 		}
 	})
+}
+
+// Admits reports whether this token takes a seat back, or a new seat fits
+// under MaxSeats.
+func (r *Room) Admits(token string) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if len(r.players) < MaxSeats {
+		return true
+	}
+	for _, p := range r.players {
+		if token != "" && subtle.ConstantTimeCompare([]byte(p.token), []byte(token)) == 1 {
+			return true
+		}
+	}
+	return false
 }
 
 // Rejoin hands a returning client the seat its token opens, with the vote it

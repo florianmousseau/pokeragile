@@ -1,10 +1,12 @@
-import { boardOf, pointsFields, readBoard, writePoints } from './src/jira.js';
-import { historyKey, keptEstimates, newRoomId, roomAddress, roomOf, storedWithout } from './src/room.js';
-import { activeTab, forget, openTab, recall, remember, requestIn, storedIn } from './src/tab.js';
+import { boardAddressOf, boardOf, pointsFields, readBoard, writePoints } from './src/jira.js';
+import { historyKey, keptEstimates, newRoomId, pendingOf, roomAddress, roomOf, storedWithout } from './src/room.js';
+import { activeTab, forget, forgetOlder, openTab, recall, remember, requestIn, storedIn } from './src/tab.js';
 import { counted, wordsOf } from './src/words.js';
 
 /** The estimates read in a room, waiting for the click on the tracker. */
 const PENDING = 'pending';
+/** Estimates nobody wrote within this time are forgotten, as a room is. */
+const PENDING_DAYS = 7;
 
 const words = wordsOf(navigator.language);
 const main = document.getElementById('main');
@@ -42,13 +44,16 @@ async function showRoom(tab, roomId) {
     add('p', words.unreadable);
     return;
   }
-  const kept = keptEstimates(stored, null);
+  const opened = await recall(`board:${roomId}`);
+  // Only the tickets the extension imported may be written back; a room opened before it kept them keeps the tracker check alone.
+  const board = typeof opened === 'string' ? opened : (opened?.address ?? null);
+  const pending = pendingOf(stored, Array.isArray(opened?.keys) ? opened.keys : null);
+  const kept = keptEstimates(pending, null);
   if (kept.length === 0) {
     add('p', words.noKept);
     return;
   }
-  const board = (await recall(`board:${roomId}`)) ?? null;
-  await remember({ [PENDING]: { stored, board } });
+  await remember({ [PENDING]: { stored: pending, board, kept: Date.now() } });
   add('p', counted(words.kept, kept.length));
   const listing = add('ul', '');
   for (const { key, estimate } of kept) line(listing, key, estimate);
@@ -64,6 +69,10 @@ async function keepOthers(pending, origin) {
 
 /** On a board, with estimates waiting: list them, and write on confirmation only. */
 async function showWrite(request, board, pending) {
+  if (typeof pending.kept === 'number' && Date.now() - pending.kept > PENDING_DAYS * 86_400_000) {
+    await forget(PENDING);
+    return;
+  }
   const kept = keptEstimates(pending.stored, board.origin);
   if (kept.length === 0) return;
   // A field belongs to a board: estimates from another board of the same site wait for it.
@@ -143,13 +152,14 @@ async function showOpen(request, board, address) {
   status.remove();
   button(counted(words.open, tickets.length), async () => {
     const roomId = newRoomId();
-    await remember({ [`board:${roomId}`]: address });
+    await remember({ [`board:${roomId}`]: { address: boardAddressOf(address), keys: tickets.map(({ key }) => key), le: Date.now() } });
     await openTab(roomAddress(roomId, tickets));
     globalThis.close();
   });
 }
 
 async function show() {
+  await forgetOlder('board:', PENDING_DAYS * 86_400_000);
   const tab = await activeTab();
   const address = tab?.url ?? '';
   const roomId = roomOf(address);

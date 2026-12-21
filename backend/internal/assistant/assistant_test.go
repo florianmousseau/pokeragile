@@ -27,7 +27,7 @@ func TestRoomID(t *testing.T) {
 			t.Errorf("%q: got %q, %v; want %q", in, got, err, want)
 		}
 	}
-	for _, in := range []string{"", "https://cleanpoker.dev", "cleanpoker.dev/abc", "a/b", "../x", strings.Repeat("a", 65), "https://example.com/1a2b3c4d"} {
+	for _, in := range []string{"", "https://cleanpoker.dev", "cleanpoker.dev/abc", "a/b", "../x", strings.Repeat("a", 65), "https://example.com/1a2b3c4d", "https://pokeragile.com:x@example.com/1a2b3c4d", "https://pokeragile.com@example.com/1a2b3c4d", "ftp://pokeragile.com/1a2b3c4d"} {
 		if _, err := RoomID(in); err == nil {
 			t.Errorf("%q: expected an error", in)
 		}

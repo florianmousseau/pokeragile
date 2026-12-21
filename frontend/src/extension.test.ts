@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { boardOf, pointsFields, readBoard, writePoints, type Answer, type Request } from '../../extension/src/jira.js';
-import { historyKey as extensionHistoryKey, keptEstimates, newRoomId, pointsOf, roomAddress, roomOf, storedWithout } from '../../extension/src/room.js';
+import { boardAddressOf, boardOf, pointsFields, readBoard, writePoints, type Answer, type Request } from '../../extension/src/jira.js';
+import { historyKey as extensionHistoryKey, keptEstimates, newRoomId, pointsOf, roomAddress, roomOf, pendingOf, storedWithout } from '../../extension/src/room.js';
 import { WORDS, counted, wordsOf } from '../../extension/src/words.js';
 import { mergeHistory } from '#lib/history.ts';
 import { clearImported, importFromFragment } from '#lib/import-tickets.ts';
@@ -319,5 +319,23 @@ describe('a batch of two trackers', () => {
     expect(keptEstimates(rest, ORIGIN)).toEqual([]);
     expect(storedWithout(rest, other)).toBeNull();
     expect(storedWithout('not json', ORIGIN)).toBeNull();
+  });
+});
+
+describe('what the extension keeps of a room (Codex audit of 2026-12-21, angle 4)', () => {
+  it('keeps only the tickets it imported, and only their key, link and estimate', () => {
+    const stored = JSON.stringify([
+      { key: 'PAY-12', url: `${ORIGIN}/browse/PAY-12`, title: 'Refund', estimate: '3', extra: 'x' },
+      { key: 'PAY-99', url: `${ORIGIN}/browse/PAY-99`, title: 'Slipped in', estimate: '8' },
+      { key: '', url: '', title: 'Typed by hand', estimate: '2' },
+    ]);
+    expect(JSON.parse(pendingOf(stored, ['PAY-12']))).toEqual([{ key: 'PAY-12', url: `${ORIGIN}/browse/PAY-12`, estimate: '3' }]);
+    expect(JSON.parse(pendingOf(stored, null)).map(({ key }: { key: string }) => key)).toEqual(['PAY-12', 'PAY-99']);
+    expect(pendingOf('not json', ['PAY-12'])).toBe('[]');
+  });
+
+  it('keeps a board address without its query, except what a legacy board is read by', () => {
+    expect(boardAddressOf(`${ORIGIN}/jira/software/projects/PAY/boards/84?selectedIssue=PAY-1&assignee=me`)).toBe(`${ORIGIN}/jira/software/projects/PAY/boards/84`);
+    expect(boardAddressOf(`${ORIGIN}/secure/RapidBoard.jspa?rapidView=84&view=planning&quickFilter=7`)).toBe(`${ORIGIN}/secure/RapidBoard.jspa?rapidView=84&view=planning`);
   });
 });

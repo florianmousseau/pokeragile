@@ -39,6 +39,22 @@ export function boardOf(address) {
   return null;
 }
 
+/**
+ * The address of a board without what the extension does not need: the
+ * origin and the path, plus the two parameters a legacy board is read by.
+ * @param {string} address
+ */
+export function boardAddressOf(address) {
+  const url = new URL(address);
+  const kept = new URLSearchParams();
+  for (const name of ['rapidView', 'view']) {
+    const value = url.searchParams.get(name);
+    if (url.pathname.endsWith('/RapidBoard.jspa') && value) kept.set(name, value);
+  }
+  const query = kept.toString();
+  return `${url.origin}${url.pathname}${query ? `?${query}` : ''}`;
+}
+
 /** @param {unknown} value @returns {Record<string, unknown>} */
 const record = (value) => (typeof value === 'object' && value !== null ? /** @type {Record<string, unknown>} */ (value) : {});
 
