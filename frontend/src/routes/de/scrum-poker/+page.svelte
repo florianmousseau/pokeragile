@@ -101,7 +101,7 @@
 
     <h2>Was PokerAgile ist</h2>
     <ul>
-    <li><strong>Preis</strong>: kostenlos. Es gibt keinen Bezahltarif und keine Obergrenze für Teilnehmende pro Raum.</li>
+    <li><strong>Preis</strong>: kostenlos. Es gibt keinen Bezahltarif. Ein Raum fasst bis zu 50 Plätze.</li>
     <li><strong>Konto</strong>: keines. Zum Beitreten genügt ein Name.</li>
     <li><strong>Quellcode</strong>: auf <a href="https://github.com/florianmousseau/pokeragile" rel="noopener noreferrer">GitHub</a> unter der MIT-Lizenz veröffentlicht.</li>
     <li><strong>Daten</strong>: Die Räume liegen im Arbeitsspeicher eines Servers in Gravelines (Frankreich) und werden 24 Stunden nach der letzten Aktivität gelöscht.</li>
