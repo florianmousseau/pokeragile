@@ -929,3 +929,25 @@ func TestWS_ARoomOpenedByAnImportIsCountedOnce(t *testing.T) {
 		t.Fatalf("expected the room counted once, got %d", n)
 	}
 }
+
+// Codex audit of 2026-12-21: a room opened by its address passes the same
+// admission as POST /rooms, and joining an open room does not spend it.
+func TestWebSocket_OpeningRoomsByAddressIsAdmittedPerSource(t *testing.T) {
+	srv := newTestServer(t)
+	first := "room-0000"
+	if dialFails(t, srv, first, "Ana") {
+		t.Fatal("the first room by address was refused")
+	}
+	refused := 0
+	for i := 1; i < 40; i++ {
+		if dialFails(t, srv, "room-"+string(rune('a'+i/26))+string(rune('a'+i%26)), "Ana") {
+			refused++
+		}
+	}
+	if refused == 0 {
+		t.Fatal("forty rooms opened by address from one source were all admitted")
+	}
+	if dialFails(t, srv, first, "Bea") {
+		t.Fatal("joining a room that is open was refused after the burst")
+	}
+}

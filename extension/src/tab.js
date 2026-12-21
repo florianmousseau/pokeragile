@@ -47,3 +47,10 @@ export const openTab = (url) => api.tabs.create({ url });
 export const remember = (values) => api.storage.local.set(values);
 export const forget = (key) => api.storage.local.remove(key);
 export const recall = async (key) => (await api.storage.local.get(key))[key] ?? null;
+
+/** Forgets the entries under this prefix whose `le` is older than `ageMs`, and those that carry none. */
+export async function forgetOlder(prefix, ageMs, now = Date.now()) {
+  const all = await api.storage.local.get(null);
+  const old = Object.keys(all).filter((key) => key.startsWith(prefix) && !(typeof all[key]?.le === 'number' && now - all[key].le <= ageMs));
+  if (old.length > 0) await api.storage.local.remove(old);
+}

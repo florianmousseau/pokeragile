@@ -128,6 +128,17 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 			http.Error(w, "too many rooms", http.StatusServiceUnavailable)
 			return
 		}
+		// A room opened by its address is a creation like POST /rooms and
+		// passes the same admission; joining a room that exists does not.
+		if _, open := s.Get(roomID); !open && !isProbe(r) && !admit.allow(sourceOf(r)) {
+			w.Header().Set("Retry-After", "600")
+			http.Error(w, "too many rooms from this address", http.StatusTooManyRequests)
+			return
+		}
+		if rm, open := s.Get(roomID); open && !rm.Admits(token) {
+			http.Error(w, "room full", http.StatusServiceUnavailable)
+			return
+		}
 		recordJoin := s.RecordJoin
 		open := s.GetOrCreate
 		if isProbe(r) {
