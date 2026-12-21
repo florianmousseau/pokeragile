@@ -13,27 +13,6 @@
     description: 'Seven criteria for choosing an online planning poker tool, all checkable yourself, and exactly what PokerAgile covers, including what it cannot do.',
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Which free planning poker tool should I choose?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Almost every online planning poker tool advertises being free and requiring no signup, so neither claim sorts anything. What actually differs: when the paywall appears, what happens to session content afterwards, whether third-party scripts load, whether the tool works by keyboard and with a screen reader, and whether the source can be inspected.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What can PokerAgile not do?',
-        acceptedAnswer: { '@type': 'Answer', text: 'PokerAgile has no Jira, Azure DevOps or Linear integration, no backlog import from a tracker, no history of past sessions and no permanent teams. If any of those is essential, a tool built into the issue tracker is the right choice. Stories are pasted into the room and their estimates leave as CSV or a Markdown table.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How do I check whether a planning poker tool tracks users?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Open the browser developer tools, Network tab, and reload the page: every domain that is not the site itself is a third party. Run it here and the only one is challenges.cloudflare.com, the Cloudflare Turnstile check that loads after a gesture. The Application tab shows cookies and local storage. The check takes two minutes and beats any promise printed on a homepage.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -112,7 +91,7 @@
           <tr><th>Criterion</th><th>PokerAgile</th></tr>
         </thead>
         <tbody>
-          <tr><td>Paywall</td><td>None. No paid tier, no participant cap, no session quota.</td></tr>
+          <tr><td>Paywall</td><td>None. No paid tier, no session quota.</td></tr>
           <tr><td>Sessions after the meeting</td><td>In memory only, never written to disk, deleted 24 hours after the last activity.</td></tr>
           <tr><td>Third-party scripts</td><td>One: Cloudflare Turnstile, after a gesture. Two technical cookies: language and theme.</td></tr>
           <tr><td>Accessibility</td><td>WCAG 2.1 AA, full keyboard navigation, NVDA and VoiceOver, Lighthouse accessibility 100.</td></tr>

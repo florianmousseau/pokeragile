@@ -20,23 +20,8 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Comment calculer la vélocité d\'une équipe Scrum ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'L\'équipe additionne les points des stories terminées à la fin de chaque sprint, puis fait la moyenne des 3 derniers sprints. Avec 24, 21 et 27 points, sa vélocité est de 24 points par sprint.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Quelle est une bonne vélocité en Scrum ?',
         acceptedAnswer: { '@type': 'Answer', text: 'Aucun chiffre n\'est bon ou mauvais, car la vélocité de deux équipes ne se compare pas. Une vélocité stable d\'un sprint à l\'autre donne des prévisions fiables.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'La vélocité est-elle obligatoire en Scrum ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Non. Le Guide Scrum 2020 ne la mentionne pas, et chaque équipe choisit de la suivre ou non.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Quelle différence entre vélocité et capacité ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'La vélocité compte les points terminés par sprint dans le passé. La capacité compte les jours de présence de l\'équipe sur le sprint à venir. La première se corrige par la seconde quand des congés ou un jour férié réduisent la présence.' },
       },
     ],
   })}<\/script>`}
@@ -129,14 +114,8 @@
     <p>Le Guide dit une chose proche à propos du Sprint Planning. Les développeurs prévoient mieux leur sprint quand ils connaissent leurs performances passées, leur capacité à venir et leur Definition of Done. La vélocité est une façon courante de chiffrer ces performances passées, parmi les méthodes d'<a href="/fr/estimation-agile">estimation agile</a>.</p>
 
     <h2>Questions fréquentes</h2>
-    <h3>Comment calculer la vélocité d'une équipe Scrum&nbsp;?</h3>
-    <p>L'équipe additionne les points des stories terminées à la fin de chaque sprint, puis fait la moyenne des 3 derniers sprints. Avec 24, 21 et 27 points, sa vélocité est de 24 points par sprint.</p>
     <h3>Quelle est une bonne vélocité en Scrum&nbsp;?</h3>
     <p>Aucun chiffre n'est bon ou mauvais, car la vélocité de deux équipes ne se compare pas. Une vélocité stable d'un sprint à l'autre donne des prévisions fiables.</p>
-    <h3>La vélocité est-elle obligatoire en Scrum&nbsp;?</h3>
-    <p>Non. Le Guide Scrum 2020 ne la mentionne pas, et chaque équipe choisit de la suivre ou non.</p>
-    <h3>Quelle différence entre vélocité et capacité&nbsp;?</h3>
-    <p>La vélocité compte les points terminés par sprint dans le passé. La capacité compte les jours de présence de l'équipe sur le sprint à venir. La première se corrige par la seconde quand des congés ou un jour férié réduisent la présence.</p>
 
     <div class="cta">
       <a href="/fr" class="btn">Estimer le prochain sprint en équipe</a>

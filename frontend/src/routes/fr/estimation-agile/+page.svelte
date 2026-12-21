@@ -22,16 +22,6 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Quelle est la différence entre les story points et les heures ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Les story points mesurent l'effort relatif, pas le temps. L'effort combine le volume de travail, l'incertitude et la complexité : une tâche simple mais très volumineuse peut peser plus lourd qu'une petite tâche délicate. Les heures varient selon le développeur ; l'effort relatif est propre à l'équipe et stable." },
-      },
-      {
-        "@type": "Question",
-        "name": "Définition de la vélocité en agile",
-        "acceptedAnswer": { "@type": "Answer", "text": "La vélocité est le nombre de story points complétés par sprint en moyenne. Après 3 à 5 sprints, elle se stabilise et devient un outil fiable pour la planification de release et la prévision de sprint." },
-      },
-      {
-        "@type": "Question",
         "name": "Faut-il estimer les bugs et la dette technique ?",
         "acceptedAnswer": { "@type": "Answer", "text": "Oui. Si un bug demande un effort significatif, estimez-le. Le compter dans la vélocité évite une vélocité gonflée qui trompe la planification." },
       },
@@ -47,8 +37,7 @@
 
     <p>
       L'estimation agile est souvent mal comprise. Certaines équipes la sur-ingénièrent avec
-      des tableaux complexes, d'autres la rejettent comme inexacte. Ce guide explique les
-      principes, les outils et les erreurs courantes.
+      des tableaux complexes, d'autres la rejettent comme inexacte.
     </p>
 
     <h2>Pourquoi estimer&nbsp;?</h2>
@@ -110,25 +99,6 @@
     </div>
 
     <h2>Questions fréquentes</h2>
-
-    <details>
-      <summary>Quelle est la différence entre story points et heures&nbsp;?</summary>
-      <p>
-        Les story points mesurent l'effort relatif, pas le temps. L'effort combine le volume
-        de travail, l'incertitude et la complexité&nbsp;: une tâche simple mais très volumineuse
-        peut peser plus lourd qu'une petite tâche délicate. Les heures varient selon le
-        développeur&nbsp;; l'effort relatif est propre à l'équipe et stable.
-      </p>
-    </details>
-
-    <details>
-      <summary>Qu'est-ce que la vélocité en agile&nbsp;?</summary>
-      <p>
-        La vélocité est le nombre de story points complétés par sprint en moyenne. Après 3 à 5
-        sprints, elle se stabilise et devient un outil fiable pour la planification de release
-        et la prévision de sprint.
-      </p>
-    </details>
 
     <details>
       <summary>Faut-il estimer les bugs et la dette technique&nbsp;?</summary>

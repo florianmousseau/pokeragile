@@ -22,16 +22,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Quelles sont les 5 étapes d\'une rétrospective ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Poser le cadre, collecter les données, faire émerger les causes, décider des actions, clore la rétrospective. Esther Derby et Diana Larsen ont décrit ces cinq phases dans « Agile Retrospectives: Making Good Teams Great », paru en 2006.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Combien de temps dure une rétrospective de sprint ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le Guide Scrum de 2020 fixe un maximum de trois heures pour un sprint d\'un mois et précise que l\'événement est en général plus court pour un sprint plus court. À titre d\'exemple, une équipe en sprints de deux semaines peut réserver 60 à 90 minutes ; le guide ne donne pas de chiffre pour cette durée de sprint.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Qui participe à la rétrospective de sprint ?',
         acceptedAnswer: { '@type': 'Answer', text: 'L\'équipe Scrum : les développeurs, le product owner et le scrum master. Le Guide Scrum ne cite aucun autre participant. Un manager ou une partie prenante vient seulement si l\'équipe l\'invite.' },
       },
@@ -228,10 +218,6 @@
     <p>Une action qui demande du développement passe au sprint planning suivant, où l'équipe peut l'estimer en <a href="/fr/planning-poker">poker planning</a>.</p>
 
     <h2>FAQ</h2>
-    <h3>Quelles sont les 5 étapes d'une rétrospective&nbsp;?</h3>
-    <p>Poser le cadre, collecter les données, faire émerger les causes, décider des actions, clore la rétrospective. Esther Derby et Diana Larsen ont décrit ces cinq phases dans «&nbsp;Agile Retrospectives: Making Good Teams Great&nbsp;», paru en 2006.</p>
-    <h3>Combien de temps dure une rétrospective de sprint&nbsp;?</h3>
-    <p>Le Guide Scrum de 2020 fixe un maximum de trois heures pour un sprint d'un mois et précise que l'événement est en général plus court pour un sprint plus court. À titre d'exemple, une équipe en sprints de deux semaines peut réserver 60 à 90 minutes&nbsp;; le guide ne donne pas de chiffre pour cette durée de sprint.</p>
     <h3>Qui participe à la rétrospective de sprint&nbsp;?</h3>
     <p>L'équipe Scrum&nbsp;: les développeurs, le product owner et le scrum master. Le Guide Scrum ne cite aucun autre participant. Un manager ou une partie prenante vient seulement si l'équipe l'invite.</p>
     <h3>Quelle est la différence entre la revue de sprint et la rétrospective&nbsp;?</h3>

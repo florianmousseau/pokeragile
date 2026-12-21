@@ -22,16 +22,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What are the 5 stages of a retrospective?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Set the stage, gather data, generate insights, decide what to do, close the retrospective. Esther Derby and Diana Larsen described these five phases in "Agile Retrospectives: Making Good Teams Great", published in 2006.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How long should a sprint retrospective last?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The 2020 Scrum Guide sets a maximum of three hours for a one-month sprint and says the event is usually shorter for shorter sprints. As an example, a team on two-week sprints can book 60 to 90 minutes; the guide gives no figure for that sprint length.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Who attends the sprint retrospective?',
         acceptedAnswer: { '@type': 'Answer', text: 'The Scrum Team: the developers, the product owner and the scrum master. The Scrum Guide names no other participant. A manager or a stakeholder comes only if the team invites them.' },
       },
@@ -228,10 +218,6 @@
     <p>An action that needs development work goes into the next sprint planning, where the team can size it with <a href="/planning-poker">planning poker</a>.</p>
 
     <h2>FAQ</h2>
-    <h3>What are the 5 stages of a retrospective?</h3>
-    <p>Set the stage, gather data, generate insights, decide what to do, close the retrospective. Esther Derby and Diana Larsen described these five phases in "Agile Retrospectives: Making Good Teams Great", published in 2006.</p>
-    <h3>How long should a sprint retrospective last?</h3>
-    <p>The 2020 Scrum Guide sets a maximum of three hours for a one-month sprint and says the event is usually shorter for shorter sprints. As an example, a team on two-week sprints can book 60 to 90 minutes; the guide gives no figure for that sprint length.</p>
     <h3>Who attends the sprint retrospective?</h3>
     <p>The Scrum Team: the developers, the product owner and the scrum master. The Scrum Guide names no other participant. A manager or a stakeholder comes only if the team invites them.</p>
     <h3>What is the difference between a sprint review and a sprint retrospective?</h3>

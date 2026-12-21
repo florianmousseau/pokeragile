@@ -13,32 +13,6 @@
     description: 'What an online planning poker tool processes as personal data, how to verify it yourself, and where PokerAgile stands: no account, no tracking cookie, nothing written to disk.',
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Does a planning poker tool process personal data?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Almost always, even unintentionally. The nickname a participant types is usually their real first and last name, a story title can name a client, and an IP address counts as personal data under the GDPR. The real question is not whether a tool processes data, but how long it keeps it and who else sees it.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Do you need a data processing agreement for a planning poker tool?',
-        acceptedAnswer: { '@type': 'Answer', text: 'As soon as a vendor processes personal data on the company\'s behalf, Article 28 of the GDPR requires a data processing agreement. Many teams adopt a free tool without one, which is exactly what a DPO flags during an audit. A tool that stores nothing shrinks the question without removing it.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How can I check what a tool sends?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Open the browser developer tools, Network tab, and reload the page: every domain that is not the site itself is a third party. Then the Application tab, Cookies and local storage: anything written there outlives the session. Both checks take two minutes and need no special skill.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Where are PokerAgile sessions hosted?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The real-time server runs in Gravelines, France, and nowhere else. Sessions live in memory only, are never written to disk, and are deleted 24 hours after the last activity. There is no account, no email collected, no advertising cookie, and the only third-party script is the Cloudflare Turnstile check of the reading signal: the only two cookies remember the chosen language and theme, and stay on the device.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">

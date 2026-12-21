@@ -28,21 +28,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What are the T-shirt sizes in agile estimation?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Six sizes: XS, S, M, L, XL and XXL. They rank backlog items by relative size. Each team defines them with one reference item per size, and no size equals a fixed number of days.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How do you convert T-shirt sizes to story points?',
-        acceptedAnswer: { '@type': 'Answer', text: 'No standard conversion exists. A team can adopt its own table, for example XS = 1, S = 2, M = 3, L = 5, XL = 8 and XXL = 13, and apply it when an item enters a sprint. An XXL item is split before it is converted.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can you measure velocity with T-shirt sizes?',
-        acceptedAnswer: { '@type': 'Answer', text: 'No. Velocity is the sum of the points finished per sprint, and sizes cannot be added. A team that needs velocity converts its sizes to points, or estimates its sprint stories directly in points.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Is T-shirt sizing the same as planning poker?',
         acceptedAnswer: { '@type': 'Answer', text: 'No. T-shirt sizing is a scale, and planning poker is a way of voting. A team that votes its sizes in secret and reveals them together plays planning poker with a T-shirt deck, which is what the T-shirt preset of PokerAgile does.' },
       },
@@ -153,12 +138,6 @@
     </div>
 
     <h2>FAQ</h2>
-    <h3>What are the T-shirt sizes in agile estimation?</h3>
-    <p>Six sizes: XS, S, M, L, XL and XXL. They rank backlog items by relative size. Each team defines them with one reference item per size, and no size equals a fixed number of days.</p>
-    <h3>How do you convert T-shirt sizes to story points?</h3>
-    <p>No standard conversion exists. A team can adopt its own table, for example XS = 1, S = 2, M = 3, L = 5, XL = 8 and XXL = 13, and apply it when an item enters a sprint. An XXL item is split before it is converted.</p>
-    <h3>Can you measure velocity with T-shirt sizes?</h3>
-    <p>No. Velocity is the sum of the points finished per sprint, and sizes cannot be added. A team that needs velocity converts its sizes to points, or estimates its sprint stories directly in points.</p>
     <h3>Is T-shirt sizing the same as planning poker?</h3>
     <p>No. T-shirt sizing is a scale, and planning poker is a way of voting. A team that votes its sizes in secret and reveals them together plays planning poker with a T-shirt deck, which is what the T-shirt preset of PokerAgile does.</p>
 

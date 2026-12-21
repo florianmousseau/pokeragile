@@ -22,26 +22,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Was ist der Unterschied zwischen Story Points und Stunden?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Story Points messen relativen Aufwand, keine Zeit. Aufwand verbindet den Umfang der Arbeit, die Unsicherheit und die Komplexität einer Story: eine einfache, aber sehr umfangreiche Aufgabe kann schwerer wiegen als eine kleine, knifflige. Stunden variieren je nach Entwickler und Kontext; relativer Aufwand ist teamspezifisch und stabil.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Was ist Velocity in Agile?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Velocity ist die Anzahl der Story Points, die ein Team pro Sprint im Durchschnitt abschließt. Nach 3-5 Sprints stabilisiert sich die Velocity und wird zu einem zuverlässigen Input für Release-Planung und Sprint-Prognose.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Sollte das Team Bugs und technische Schulden schätzen?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Ja. Wenn ein Bug erheblichen Aufwand erfordert, schätzen Sie ihn. Wenn technische Schuldenarbeit in einem Sprint geplant ist, sollte sie geschätzt und in der Velocity gezählt werden. Sie zu ignorieren erzeugt eine aufgeblähte Velocity, die die Planung irreführt.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Was ist die richtige Team-Velocity?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Es gibt keine universell korrekte Velocity. Ein Team von 4 Personen mit 30 Punkten pro Sprint ist nicht besser oder schlechter als ein Team von 6 mit 60 Punkten. Velocity ist eine interne Teammetrik für Prognosen, kein Leistungsmaßstab.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Wie viele Sprints dauert es, bis sich die Velocity stabilisiert?',
         acceptedAnswer: { '@type': 'Answer', text: 'Typischerweise 3 bis 5 Sprints. Der erste Sprint ist oft niedriger, da sich das Team kalibriert. Ab Sprint 4 oder 5 wird der Durchschnitt für Release-Datumsprognosen zuverlässig genug.' },
       },
@@ -95,16 +75,6 @@
     </div>
 
     <h2>Häufig gestellte Fragen</h2>
-
-    <details>
-      <summary>Was ist der Unterschied zwischen Story Points und Stunden?</summary>
-      <p>
-        Story Points messen relativen Aufwand, nicht Zeit. Aufwand verbindet den Umfang der
-        Arbeit, die Unsicherheit und die Komplexität: eine einfache, aber sehr umfangreiche
-        Aufgabe kann schwerer wiegen als eine kleine, knifflige. Stunden variieren je nach
-        Entwickler; relativer Aufwand ist teamspezifisch und stabil.
-      </p>
-    </details>
 
     <details>
       <summary>Wie viele Sprints braucht Velocity zur Stabilisierung?</summary>

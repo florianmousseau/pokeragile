@@ -234,7 +234,7 @@ describe('the two pages', () => {
 
   it.each(pages)('declares the FAQ it shows, from one array', (source) => {
     expect(source).toContain('mainEntity: FAQ.map(');
-    expect(source).toContain('{#each FAQ as { q, r } (q)}');
-    expect([...source.matchAll(/^ {6}q: /gm)]).toHaveLength(5);
+    expect(source).toMatch(/\{#each FAQ as \{ q, r \} \(q\)\}\s*<h3>\{q\}<\/h3>\s*<p>\{r\}<\/p>/);
+    expect([...source.matchAll(/^ {6}q: /gm)]).toHaveLength(2);
   });
 });

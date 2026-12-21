@@ -22,26 +22,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Qual é a diferença entre story points e horas?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Os story points medem esforço relativo, não tempo. O esforço combina o volume de trabalho, a incerteza e a complexidade de uma história: uma tarefa simples mas muito volumosa pode pesar mais do que uma pequena e delicada. As horas variam por desenvolvedor e contexto; o esforço relativo é próprio da equipe e estável.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'O que é velocidade em agile?',
-        acceptedAnswer: { '@type': 'Answer', text: 'A velocidade é o número de story points que uma equipe conclui por sprint em média. Após 3-5 sprints, a velocidade se estabiliza e se torna um input confiável para o planejamento de releases e a previsão de sprint.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'A equipe deve estimar bugs e dívida técnica?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Sim. Se um bug exige esforço significativo, estime-o. Se o trabalho de dívida técnica estiver planejado em um sprint, ele deve ser estimado e contado na velocidade. Ignorá-lo produz uma velocidade inflada que engana o planejamento.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Qual é a velocidade correta da equipe?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Não há uma velocidade universalmente correta. Uma equipe de 4 entregando 30 pontos por sprint não é melhor ou pior do que uma equipe de 6 entregando 60 pontos. A velocidade é uma métrica interna da equipe para previsões, não um benchmark de desempenho.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Quantos sprints leva para a velocidade se estabilizar?',
         acceptedAnswer: { '@type': 'Answer', text: 'Tipicamente 3 a 5 sprints. O primeiro sprint costuma ser mais baixo enquanto a equipe se calibra. No sprint 4 ou 5, a média se torna confiável o suficiente para prever datas de release.' },
       },
@@ -94,16 +74,6 @@
     </div>
 
     <h2>Perguntas frequentes</h2>
-
-    <details>
-      <summary>Qual é a diferença entre story points e horas?</summary>
-      <p>
-        Story points medem esforço relativo, não tempo. O esforço combina o volume de
-        trabalho, a incerteza e a complexidade: uma tarefa simples mas muito volumosa pode
-        pesar mais do que uma pequena e delicada. As horas variam por desenvolvedor; o
-        esforço relativo é próprio da equipe e estável.
-      </p>
-    </details>
 
     <details>
       <summary>Quantos sprints são necessários para a velocidade se estabilizar?</summary>

@@ -16,27 +16,6 @@
     author: { '@type': 'Person', name: 'Florian Mousseau', url: 'https://florianmousseau.com' },
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Peut-on faire voter une IA au planning poker ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Oui. Sur PokerAgile, un assistant compatible MCP (Claude, ChatGPT, Cursor, VS Code) rejoint la salle par l\'adresse https://salles.pokeragile.com/mcp, lit la story en cours si l\'équipe a collé sa liste dans la salle, ou la reçoit dans sa conversation, puis choisit une carte en secret, comme les autres participants. Il apparaît marqué IA et ne peut ni révéler les votes ni lancer un tour.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Une IA estime-t-elle mieux qu\'une équipe ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Non. Elle ne connaît ni la vélocité de l\'équipe, ni l\'état réel du code, ni qui dépend de qui. Elle est utile pour repérer ce que la story oublie : tests, migration de données, cas limites. Son vote sert à ouvrir la discussion quand il s\'écarte de celui de l\'équipe.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Le texte de la story est-il envoyé à une IA ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Oui, à l\'assistant qu\'une personne de l\'équipe a connecté, et à aucun autre service d\'IA : PokerAgile n\'en appelle aucun. L\'assistant reçoit l\'état de la salle : les titres des stories et leurs estimations si l\'équipe en a collé une liste, les noms des participants, puis les votes une fois révélés.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -138,14 +117,6 @@ Quand je dis que c'est fini, écris dans Linear les estimations retenues par l'�
       graphique de plus de 4&nbsp;Go. Le bouton n'apparaît ni sur téléphone, ni dans Firefox ou Safari.
     </p>
 
-    <h2>Questions fréquentes</h2>
-    <h3>Peut-on faire voter une IA au planning poker&nbsp;?</h3>
-    <p>Oui. Sur PokerAgile, un assistant compatible MCP (Claude, ChatGPT, Cursor, VS Code) rejoint la salle par l'adresse https://salles.pokeragile.com/mcp, lit la story en cours si l'équipe a collé sa liste dans la salle, ou la reçoit dans sa conversation, puis choisit une carte en secret, comme les autres participants. Il apparaît marqué IA et ne peut ni révéler les votes ni lancer un tour.</p>
-    <h3>Une IA estime-t-elle mieux qu'une équipe&nbsp;?</h3>
-    <p>Non. Elle ne connaît ni la vélocité de l'équipe, ni l'état réel du code, ni qui dépend de qui. Elle est utile pour repérer ce que la story oublie&nbsp;: tests, migration de données, cas limites. Son vote sert à ouvrir la discussion quand il s'écarte de celui de l'équipe.</p>
-    <h3>Le texte de la story est-il envoyé à une IA&nbsp;?</h3>
-    <p>Oui, à l'assistant qu'une personne de l'équipe a connecté, et à aucun autre service d'IA&nbsp;: PokerAgile n'en appelle aucun. L'assistant reçoit l'état de la salle&nbsp;: les titres des stories et leurs estimations si l'équipe en a collé une liste, les noms des participants, puis les votes une fois révélés.</p>
-
     <div class="cta">
       <a href="/fr" class="btn">Créer une salle</a>
     </div>
@@ -184,7 +155,6 @@ Quand je dis que c'est fini, écris dans Linear les estimations retenues par l'�
 
   h1 { margin-bottom: 1.5rem; }
   h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
-  h3 { margin-top: 1.25rem; margin-bottom: 0.25rem; font-size: 1rem; }
 
   p, li { line-height: 1.7; }
 
