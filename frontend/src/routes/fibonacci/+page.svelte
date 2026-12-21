@@ -22,16 +22,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Why does planning poker use Fibonacci numbers?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Fibonacci numbers (1, 2, 3, 5, 8, 13, 21) model growing uncertainty: the larger a task, the less precisely it can be estimated. The increasing gap between values forces the team to take a clear position without pretending to false precision.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What does the ? card mean in planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The ? card signals "I cannot estimate this task." It is a healthy indicator that the story lacks clarity, is too large, or has unresolved dependencies. It triggers a clarification discussion before any estimate.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Should I use Fibonacci or modified Fibonacci (0, 0.5, 1, 2, 3, 5, 8, 13, 20, 40, 100)?',
         acceptedAnswer: { '@type': 'Answer', text: 'Both work. Standard Fibonacci (1-21) suits most Scrum teams. Modified Fibonacci with 0, 0.5, and values above 21 is useful when you need to distinguish very small tasks or when your team routinely works on epics. Start with standard and add granularity only if the team asks for it.' },
       },
@@ -56,8 +46,7 @@
     <h1>Fibonacci in planning poker</h1>
 
     <p>
-      The Fibonacci sequence is the backbone of planning poker. Understanding <em>why</em> it works
-      helps teams use it better, avoid common pitfalls, and choose the right scale for their context.
+      The Fibonacci sequence is the backbone of planning poker.
     </p>
 
     <h2>What is the Fibonacci sequence?</h2>
@@ -146,24 +135,6 @@
     </ul>
 
     <h2>Frequently asked questions</h2>
-
-    <details>
-      <summary>Why does planning poker use Fibonacci numbers?</summary>
-      <p>
-        Fibonacci numbers model growing uncertainty: the larger a task, the less precisely it can
-        be estimated. The increasing gap between values forces the team to take a clear position
-        without pretending to false precision.
-      </p>
-    </details>
-
-    <details>
-      <summary>What does the ? card mean in planning poker?</summary>
-      <p>
-        The ? card signals "I cannot estimate this task." It is a healthy indicator that the story
-        lacks clarity, is too large, or has unresolved dependencies. It triggers a clarification
-        discussion before any estimate is locked in.
-      </p>
-    </details>
 
     <details>
       <summary>Should I use standard or modified Fibonacci?</summary>

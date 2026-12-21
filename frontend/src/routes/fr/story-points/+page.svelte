@@ -16,32 +16,6 @@
     author: { '@type': 'Person', name: 'Florian Mousseau', url: 'https://florianmousseau.com' },
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Un story point correspond à combien d\'heures ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'À aucun nombre fixe. Un story point compare la taille d\'une story à celle d\'une story de référence de la même équipe. La durée se lit dans la vélocité : une équipe qui termine 23 points par sprint de deux semaines livrera un lot de 46 points en deux sprints environ, soit quatre semaines.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Pourquoi les story points suivent-ils la suite de Fibonacci ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Parce que l\'écart entre deux cartes grandit avec la taille : 1 point entre 2 et 3, 8 points entre 13 et 21. Plus une story est grosse, moins son estimation est précise, et l\'échelle retire les valeurs intermédiaires qu\'une équipe ne sait pas distinguer.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Comment calculer les story points d\'une user story ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'On ne les calcule pas, on les compare. L\'équipe choisit une story de référence, par exemple à 3 points, puis chacun vote en secret pour dire si la nouvelle story est plus petite, équivalente ou plus grosse. La carte retenue après discussion est l\'estimation.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Peut-on comparer la vélocité de deux équipes ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Non. Chaque équipe a sa propre story de référence, donc son propre point. Une équipe à 60 points par sprint ne livre pas forcément plus qu\'une équipe à 30. La vélocité sert à prévoir les prochains sprints de l\'équipe qui l\'a mesurée.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -124,16 +98,6 @@
     </div>
     <p>Sur la première, la personne qui a voté 2 se range au 1 après une phrase d'explication, sans second tour. Sur la deuxième, la personne qui a voté 3 n'avait pas compté les tests de l'export&nbsp;; au second tour, les quatre cartes affichent 5. Sur la troisième, l'écart va de 5 à 13&nbsp;: les deux 13 viennent de personnes qui savent que l'équipe n'a jamais appelé l'API de ce prestataire. L'équipe retient 13. Le lot vaut 19 points, soit moins d'un sprint pour une équipe dont la vélocité est de 23.</p>
 
-    <h2>Questions fréquentes</h2>
-    <h3>Un story point correspond à combien d'heures&nbsp;?</h3>
-    <p>À aucun nombre fixe. Un story point compare la taille d'une story à celle d'une story de référence de la même équipe. La durée se lit dans la vélocité&nbsp;: une équipe qui termine 23 points par sprint de deux semaines livrera un lot de 46 points en deux sprints environ, soit quatre semaines.</p>
-    <h3>Pourquoi les story points suivent-ils la suite de Fibonacci&nbsp;?</h3>
-    <p>Parce que l'écart entre deux cartes grandit avec la taille&nbsp;: 1 point entre 2 et 3, 8 points entre 13 et 21. Plus une story est grosse, moins son estimation est précise, et l'échelle retire les valeurs intermédiaires qu'une équipe ne sait pas distinguer.</p>
-    <h3>Comment calculer les story points d'une user story&nbsp;?</h3>
-    <p>On ne les calcule pas, on les compare. L'équipe choisit une story de référence, par exemple à 3 points, puis chacun vote en secret pour dire si la nouvelle story est plus petite, équivalente ou plus grosse. La carte retenue après discussion est l'estimation.</p>
-    <h3>Peut-on comparer la vélocité de deux équipes&nbsp;?</h3>
-    <p>Non. Chaque équipe a sa propre story de référence, donc son propre point. Une équipe à 60 points par sprint ne livre pas forcément plus qu'une équipe à 30. La vélocité sert à prévoir les prochains sprints de l'équipe qui l'a mesurée.</p>
-
     <div class="cta">
       <a href="/fr" class="btn">Créer une salle</a>
     </div>
@@ -175,7 +139,6 @@
 
   h1 { margin-bottom: 1.5rem; }
   h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
-  h3 { margin-top: 1.25rem; margin-bottom: 0.25rem; font-size: 1rem; }
 
   p, li { line-height: 1.7; }
 

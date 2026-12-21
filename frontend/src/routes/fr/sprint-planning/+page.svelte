@@ -20,18 +20,8 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Combien de temps dure un sprint planning ?',
-        acceptedAnswer: { '@type': 'Answer', text: '8 heures au plus pour un sprint d\'un mois selon le Guide Scrum 2020, et 2 à 4 heures pour un sprint de 2 semaines dans l\'usage courant.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Qui anime le sprint planning ?',
         acceptedAnswer: { '@type': 'Answer', text: 'Le Guide Scrum ne nomme aucun animateur. Dans l\'usage courant, le Scrum Master facilite, le Product Owner ouvre avec sa proposition et les développeurs mènent la sélection et le plan.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Estime-t-on les stories pendant le sprint planning ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'De préférence avant, pendant l\'affinage du backlog, et le jour du sprint planning seulement pour une story nouvelle ou modifiée.' },
       },
     ],
   })}<\/script>`}
@@ -127,12 +117,8 @@
     </ul>
 
     <h2>Questions fréquentes</h2>
-    <h3>Combien de temps dure un sprint planning&nbsp;?</h3>
-    <p>8 heures au plus pour un sprint d'un mois selon le Guide Scrum 2020, et 2 à 4 heures pour un sprint de 2 semaines dans l'usage courant.</p>
     <h3>Qui anime le sprint planning&nbsp;?</h3>
     <p>Le Guide Scrum ne nomme aucun animateur. Dans l'usage courant, le Scrum Master facilite, le Product Owner ouvre avec sa proposition et les développeurs mènent la sélection et le plan.</p>
-    <h3>Estime-t-on les stories pendant le sprint planning&nbsp;?</h3>
-    <p>De préférence avant, pendant l'affinage du backlog, et le jour du sprint planning seulement pour une story nouvelle ou modifiée.</p>
 
     <div class="cta">
       <a href="/fr" class="btn">Créer une salle</a>

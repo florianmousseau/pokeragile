@@ -250,18 +250,11 @@ describe('the reference pages print what this module computes', () => {
 		expect(body).toContain(`<td>${formatEn(fib(20))} / ${formatEn(fib(19))}</td><td>${rapport(20)}</td>`);
 	});
 
-	it('shows the same FAQ as the one declared to search engines', () => {
+	it('asks no question the page already answers', () => {
 		for (const Page of [ReferenceFr, ReferenceEn]) {
 			const { body, head } = rendre(Page);
-			const declarees = [...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
-				.map((m) => JSON.parse(m[1]))
-				.find((graphe) => graphe['@type'] === 'FAQPage')
-				.mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => [q.name, q.acceptedAnswer.text]);
-			const visibles = [...body.matchAll(/<summary>([^<]*)<\/summary>\s*<p>([^<]*)<\/p>/g)].map((m) =>
-				[m[1], m[2]].map((texte) => texte.replaceAll('\u00A0', ' ').replaceAll('&#39;', "'").replaceAll('&quot;', '"'))
-			);
-			expect(declarees).toHaveLength(4);
-			expect(visibles).toEqual(declarees);
+			expect(head).not.toContain('FAQPage');
+			expect(body).not.toContain('#faq');
 		}
 	});
 });

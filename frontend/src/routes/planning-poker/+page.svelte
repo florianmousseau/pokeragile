@@ -22,38 +22,8 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What is planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Planning poker is an agile estimation technique used in Scrum. Each team member secretly chooses a card representing their estimate for a user story, then all reveal simultaneously. Differences spark a discussion that refines the collective estimate.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Why use the Fibonacci sequence in planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The Fibonacci sequence (1, 2, 3, 5, 8, 13, 21) reflects growing uncertainty: the larger a task, the less precisely it can be estimated. The gap between values increases, forcing the team to take a clear position without artificial over-precision.' },
-      },
-      {
-        '@type': 'Question',
         name: 'What is the difference between story points and days?',
         acceptedAnswer: { '@type': 'Answer', text: 'Story points measure relative effort, not time: the volume of work, the uncertainty and the complexity taken together. The scale is relative, so a 5 is clearly bigger than a 2 without claiming an exact multiple of it. This abstraction lets teams compare tasks without getting blocked on individual durations that vary by person and context.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is T-shirt sizing?',
-        acceptedAnswer: { '@type': 'Answer', text: 'T-shirt sizing (XS, S, M, L, XL, XXL) is an alternative to Fibonacci, useful for rough estimates at the start of a project or for non-technical teams. Less precise than Fibonacci, it is faster for sorting a backlog.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How to handle estimation disagreements?',
-        acceptedAnswer: { '@type': 'Answer', text: 'When estimates diverge (e.g., a 2 and a 13 in the same hand), ask the extremes to explain their vote. The discussion often reveals different assumptions or unidentified risks. Vote again until convergence.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How long does a planning poker session take?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Budget 2 to 5 minutes per user story: a minute of presentation, one round of voting, and discussion only when the cards disagree. A one-hour refinement session covers 12 to 20 stories. Past 90 minutes estimate quality drops, so split it into two sessions.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can planning poker be done asynchronously?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes, but you lose the point of it. Asynchronous voting gives you a number, while the value of the technique lies in the discussion the gaps trigger. A common compromise: vote asynchronously on the stories everyone agrees on, and keep a short synchronous session for the ones where estimates diverge.' },
       },
     ],
   })}<\/script>`}
@@ -67,7 +37,7 @@
 
     <p>
       <strong>Planning poker</strong> is the most widely used estimation technique in
-      <strong>Scrum</strong> and agile. Here is everything you need to know in 5 minutes.
+      <strong>Scrum</strong> and agile.
     </p>
 
     <h2>What is planning poker?</h2>
@@ -207,15 +177,6 @@
     </details>
 
     <details>
-      <summary>How to handle estimation disagreements?</summary>
-      <p>
-        When estimates diverge (e.g., a 2 and a 13 in the same hand), ask the people who voted at
-        the extremes to explain their choice. The discussion often reveals different assumptions or
-        unidentified risks. Vote again until convergence, without forcing consensus.
-      </p>
-    </details>
-
-    <details>
       <summary>Does planning poker work for remote teams?</summary>
       <p>
         Yes, that is precisely why PokerAgile exists. Create a session, share the URL, each
@@ -227,7 +188,7 @@
     <details>
       <summary>What is the maximum number of participants?</summary>
       <p>
-        PokerAgile has no technical limit. In practice, beyond 10 participants, discussions become
+        In practice, beyond 10 participants, discussions become
         difficult to manage. For large teams, prefer parallel sessions or sub-group estimation.
       </p>
     </details>

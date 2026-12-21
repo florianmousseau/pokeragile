@@ -22,23 +22,8 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What is the difference between story points and hours?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Story points measure relative effort, not time. Effort combines the volume of work, the uncertainty and the complexity of a story: a simple but very large task can outweigh a small tricky one. Hours vary by developer and context; relative effort is team-relative and stable.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is velocity in agile?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Velocity is the number of story points a team completes per sprint on average. After 3-5 sprints, velocity stabilizes and becomes a reliable input for release planning and sprint forecasting.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Should the team estimate bugs and technical debt?',
         acceptedAnswer: { '@type': 'Answer', text: 'Yes. If a bug takes significant effort, estimate it. If technical debt work (refactoring, infrastructure) is planned in a sprint, it should be estimated and counted in velocity. Ignoring it produces inflated velocity that misleads planning.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the right team velocity?',
-        acceptedAnswer: { '@type': 'Answer', text: 'There is no universally correct velocity. A team of 4 delivering 30 points per sprint is not better or worse than a team of 6 delivering 60 points. Velocity is an internal team metric used for forecasting, not a performance benchmark.' },
       },
       {
         '@type': 'Question',
@@ -57,8 +42,7 @@
 
     <p>
       Agile estimation is often misunderstood. Teams either over-engineer it with spreadsheets
-      or dismiss it as inaccurate. This guide explains the principles, the tools, and the
-      common mistakes, so your team can estimate with confidence and plan with clarity.
+      or dismiss it as inaccurate.
     </p>
 
     <h2>Why estimate at all?</h2>
@@ -172,37 +156,11 @@
     <h2>Frequently asked questions</h2>
 
     <details>
-      <summary>What is the difference between story points and hours?</summary>
-      <p>
-        Story points measure relative effort, not time. Effort combines the volume of work, the
-        uncertainty and the complexity: a simple but very large task can outweigh a small tricky
-        one. Hours vary by developer and context; relative effort is team-relative and stable.
-      </p>
-    </details>
-
-    <details>
-      <summary>What is velocity in agile?</summary>
-      <p>
-        Velocity is the number of story points a team completes per sprint on average. After 3-5
-        sprints, velocity stabilizes and becomes a reliable input for release planning and sprint
-        forecasting.
-      </p>
-    </details>
-
-    <details>
       <summary>Should the team estimate bugs and technical debt?</summary>
       <p>
         Yes. If a bug takes significant effort, estimate it. If technical debt work is planned in a
         sprint, estimate and count it in velocity. Ignoring it produces inflated velocity that
         misleads planning.
-      </p>
-    </details>
-
-    <details>
-      <summary>What is the right team velocity?</summary>
-      <p>
-        There is no universally correct velocity. Velocity is an internal team metric used for
-        forecasting, not a performance benchmark. Never compare velocities across teams.
       </p>
     </details>
 

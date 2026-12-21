@@ -14,16 +14,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Was ist Planning Poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Planning Poker ist eine agile Schätzungstechnik, die in Scrum verwendet wird. Jedes Teammitglied wählt heimlich eine Karte, die seine Schätzung einer User Story darstellt, dann werden alle gleichzeitig aufgedeckt. Die Unterschiede führen zu einer Diskussion, die die kollektive Schätzung verfeinert.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Warum die Fibonacci-Folge beim Planning Poker verwenden?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Die Fibonacci-Folge (1, 2, 3, 5, 8, 13, 21) spiegelt wachsende Unsicherheit wider: Je größer eine Aufgabe, desto weniger genau kann sie geschätzt werden. Der Abstand zwischen den Werten wächst, was das Team zwingt, sich klar zu positionieren.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Was ist der Unterschied zwischen Story Points und Tagen?',
         acceptedAnswer: { '@type': 'Answer', text: 'Story Points messen relativen Aufwand, nicht Zeit: den Umfang der Arbeit, die Unsicherheit und die Komplexität zusammengenommen. Die Skala ist relativ, eine 5 ist also deutlich größer als eine 2, ohne ein exaktes Vielfaches zu behaupten. Diese Abstraktion ermöglicht den Vergleich von Aufgaben, ohne sich auf individuelle Dauern zu versteifen.' },
       },
@@ -39,7 +29,7 @@
 
     <p>
       <strong>Planning Poker</strong> ist die am weitesten verbreitete Schätzungstechnik in
-      <strong>Scrum</strong> und Agilität. In 5 Minuten alles, was Sie wissen müssen.
+      <strong>Scrum</strong> und Agilität.
     </p>
 
     <h2>Was ist Planning Poker?</h2>
@@ -104,16 +94,6 @@
         eine 5 ist deutlich größer als eine 2, ohne ein exaktes Vielfaches zu behaupten. Diese
         Abstraktion ermöglicht den Vergleich von Aufgaben, ohne sich auf individuelle Dauern zu
         versteifen.
-      </p>
-    </details>
-
-    <details>
-      <summary>Wie geht man mit Schätzungsunterschieden um?</summary>
-      <p>
-        Wenn die Schätzungen divergieren (z.B. eine 2 und eine 13 in derselben Runde), bitte die
-        Personen, die an den Extremen gestimmt haben, ihre Wahl zu erklären. Die Diskussion
-        offenbart oft unterschiedliche Annahmen oder nicht identifizierte Risiken. Stimme
-        erneut ab bis zur Konvergenz.
       </p>
     </details>
 

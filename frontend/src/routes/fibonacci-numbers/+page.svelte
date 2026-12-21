@@ -36,25 +36,6 @@ print(fibonacci(100))
 
 console.log(fibonacci(100));
 // 354224848179261915075n`;
-
-  const FAQ = [
-    {
-      q: 'What is the formula for Fibonacci numbers?',
-      a: 'F(n) = F(n-1) + F(n-2), with F(1) = 1 and F(2) = 1. Binet\'s formula gives a term without the ones before it: F(n) is the integer closest to φ to the power n divided by √5, where φ = (1 + √5) / 2.',
-    },
-    {
-      q: 'What is the 10th Fibonacci number?',
-      a: 'F(10) = 55, counting from F(1) = F(2) = 1. The first ten Fibonacci numbers are 1, 1, 2, 3, 5, 8, 13, 21, 34 and 55.',
-    },
-    {
-      q: 'Does the Fibonacci sequence start with 0 or 1?',
-      a: 'Both conventions are in use. With F(1) = F(2) = 1 the sequence starts 1, 1, 2, 3, 5. With F(0) = 0 it starts 0, 1, 1, 2, 3. The numbers are the same.',
-    },
-    {
-      q: 'What is the 100th Fibonacci number?',
-      a: 'F(100) = 354,224,848,179,261,915,075. It has 21 digits.',
-    },
-  ];
 </script>
 
 <svelte:head>
@@ -81,15 +62,6 @@ console.log(fibonacci(100));
     author: { '@type': 'Person', name: 'Florian Mousseau', url: 'https://florianmousseau.com' },
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(({ q, a }) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -115,7 +87,6 @@ console.log(fibonacci(100));
       <a href="#rabbits">The rabbit problem</a>
       <a href="#nature">In nature</a>
       <a href="#code">Python and JavaScript</a>
-      <a href="#faq">FAQ</a>
     </nav>
 
     <h2 id="calculator">Fibonacci sequence calculator</h2>
@@ -282,14 +253,6 @@ console.log(fibonacci(100));
       and over. For F(30) it makes more than a million calls.
     </p>
 
-    <h2 id="faq">FAQ</h2>
-    {#each FAQ as { q, a } (q)}
-      <details>
-        <summary>{q}</summary>
-        <p>{a}</p>
-      </details>
-    {/each}
-
     <h2>See also</h2>
     <ul>
       <li>
@@ -344,10 +307,6 @@ console.log(fibonacci(100));
   .liste th, .liste td { padding: 0.375rem; }
   .liste td:last-child, .liste th:last-child { text-align: right; }
   pre { overflow-x: auto; padding: 0.75rem min(1rem, 16px); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5; margin-bottom: 0.75rem; }
-  details { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.75rem min(1rem, 16px); margin-bottom: 0.5rem; }
-  details[open] { background: var(--color-surface); }
-  summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; }
-  details p { margin: 0.75rem 0 0; font-size: 0.9rem; }
   .sources { margin-top: 2rem; font-size: 0.85rem; color: var(--color-text-muted); }
   .footer { padding: 1.5rem 0; margin-top: 3rem; border-top: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-text-muted); }
 </style>

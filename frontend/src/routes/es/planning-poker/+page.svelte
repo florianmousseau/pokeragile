@@ -14,16 +14,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: '¿Qué es el planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'El planning poker es una técnica de estimación ágil usada en Scrum. Cada miembro del equipo elige secretamente una carta con su estimación de una historia de usuario, luego todos la revelan simultáneamente. Las diferencias provocan una discusión que afina la estimación colectiva.' },
-      },
-      {
-        '@type': 'Question',
-        name: '¿Por qué usar la serie de Fibonacci en el planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'La serie de Fibonacci (1, 2, 3, 5, 8, 13, 21) refleja la incertidumbre creciente: cuanto más grande es una tarea, menos precisamente se puede estimar. La diferencia entre los valores aumenta, lo que obliga al equipo a posicionarse claramente sin una sobre-precisión artificial.' },
-      },
-      {
-        '@type': 'Question',
         name: '¿Cuál es la diferencia entre puntos de historia y días?',
         acceptedAnswer: { '@type': 'Answer', text: 'Los puntos de historia miden el esfuerzo relativo, no el tiempo: el volumen de trabajo, la incertidumbre y la complejidad tomados juntos. La escala es relativa, así que un 5 es claramente mayor que un 2 sin pretender una proporción exacta. Esta abstracción permite comparar tareas sin quedarse bloqueado en las duraciones individuales.' },
       },
@@ -39,7 +29,7 @@
 
     <p>
       El <strong>planning poker</strong> es la técnica de estimación más utilizada en
-      <strong>Scrum</strong> y en agilidad. En 5 minutos, aquí está todo lo que necesitas saber.
+      <strong>Scrum</strong> y en agilidad.
     </p>
 
     <h2>¿Qué es el planning poker?</h2>
@@ -104,16 +94,6 @@
         relativa - un 5 es claramente mayor que un 2, sin pretender una proporción exacta.
         Esta abstracción permite comparar tareas sin quedarse bloqueado en las duraciones
         individuales.
-      </p>
-    </details>
-
-    <details>
-      <summary>¿Cómo gestionar las divergencias de estimación?</summary>
-      <p>
-        Cuando las estimaciones divergen (por ejemplo, un 2 y un 13 en la misma mano),
-        pide a las personas que votaron en los extremos que expliquen su elección.
-        La discusión a menudo revela diferentes hipótesis o riesgos no identificados.
-        Vuelve a votar hasta la convergencia.
       </p>
     </details>
 

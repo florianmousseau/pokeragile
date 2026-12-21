@@ -13,27 +13,6 @@
     description: 'Les sept critères pour choisir un outil de poker planning en ligne, vérifiables soi-même, et le périmètre exact de PokerAgile, y compris ce qu\'il ne sait pas faire.',
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Quel outil de poker planning gratuit choisir ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Presque tous les outils de poker planning en ligne annoncent la gratuité et l\'absence d\'inscription : ce n\'est donc pas un critère de tri. Ce qui différencie réellement : le moment où le mur de paiement apparaît, ce que devient le contenu des sessions, la présence de scripts tiers, l\'accessibilité au clavier et aux lecteurs d\'écran, et le fait que le code soit vérifiable ou non.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Que ne sait pas faire PokerAgile ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'PokerAgile n\'a pas d\'intégration Jira, Azure DevOps ou Linear, pas d\'import de backlog depuis un outil de tickets, pas d\'historique des sessions passées et pas d\'équipes permanentes. Si l\'une de ces fonctions est indispensable, un outil intégré au gestionnaire de tickets est le bon choix. Les stories se collent dans la salle et leurs estimations repartent en CSV ou en tableau Markdown.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Comment vérifier qu\'un outil de poker planning ne piste pas ses utilisateurs ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Ouvrez les outils de développement du navigateur, onglet Réseau, et rechargez la page : chaque domaine autre que celui du site est un tiers. L\'onglet Application montre les cookies et le stockage local. Cette vérification prend deux minutes et vaut mieux que n\'importe quelle promesse affichée sur une page d\'accueil.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -117,7 +96,7 @@
           <tr><th>Critère</th><th>PokerAgile</th></tr>
         </thead>
         <tbody>
-          <tr><td>Mur de paiement</td><td>Aucun. Pas de version payante, pas de limite de participants, pas de quota de sessions.</td></tr>
+          <tr><td>Mur de paiement</td><td>Aucun. Pas de version payante, pas de quota de sessions.</td></tr>
           <tr><td>Sessions après la réunion</td><td>En mémoire vive, jamais écrites sur disque, supprimées 24 h après la dernière activité.</td></tr>
           <tr><td>Scripts tiers</td><td>Aucun. Deux cookies techniques&nbsp;: langue et thème.</td></tr>
           <tr><td>Accessibilité</td><td>WCAG 2.1 AA, navigation clavier complète, NVDA et VoiceOver, Lighthouse accessibilité 100.</td></tr>

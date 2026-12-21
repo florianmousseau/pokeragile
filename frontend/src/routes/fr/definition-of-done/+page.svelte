@@ -30,11 +30,6 @@
       },
       {
         '@type': 'Question',
-        name: 'Quelle est la différence entre Definition of Done et Definition of Ready ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'La Definition of Done dit quand un travail est terminé, la Definition of Ready dit quand une story peut entrer dans un sprint.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Une story presque finie compte-t-elle dans la vélocité ?',
         acceptedAnswer: { '@type': 'Answer', text: 'Non, selon l\'usage courant. Le Guide Scrum ne parle pas de vélocité : il dit seulement qu\'un élément non conforme retourne au Product Backlog. Les équipes qui comptent des points lui donnent zéro, puis comptent ses points dans le sprint où il est terminé.' },
       },
@@ -135,8 +130,6 @@
     <p>La Scrum Team. Selon le Guide Scrum 2020, si l'organisation impose déjà une Definition of Done, toutes les équipes la suivent comme un minimum. Sinon, la Scrum Team crée celle qui convient à son produit.</p>
     <h3>Comment dit-on Definition of Done en français&nbsp;?</h3>
     <p>Définition de fini, ou définition de terminé. Les équipes françaises gardent le plus souvent le terme anglais et le sigle DoD.</p>
-    <h3>Quelle est la différence entre Definition of Done et Definition of Ready&nbsp;?</h3>
-    <p>La Definition of Done dit quand un travail est terminé, la Definition of Ready dit quand une story peut entrer dans un sprint.</p>
     <h3>Une story presque finie compte-t-elle dans la vélocité&nbsp;?</h3>
     <p>Non, selon l'usage courant. Le Guide Scrum ne parle pas de <a href="/fr/velocite">vélocité</a>&nbsp;: il dit seulement qu'un élément non conforme retourne au Product Backlog. Les équipes qui comptent des points lui donnent zéro, puis comptent ses points dans le sprint où il est terminé.</p>
 

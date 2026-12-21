@@ -16,27 +16,6 @@
     author: { '@type': 'Person', name: 'Florian Mousseau', url: 'https://florianmousseau.com' },
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Can an AI vote in planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes. On PokerAgile, an MCP-compatible assistant (Claude, ChatGPT, Cursor, VS Code) joins the room through https://salles.pokeragile.com/mcp, reads the story on the table if the team pasted its list into the room, or gets it in its own conversation, then picks one card in secret, like the other participants. It is marked as an AI and cannot reveal the votes or start a round.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Does AI estimate better than a team?',
-        acceptedAnswer: { '@type': 'Answer', text: 'No. It does not know the team\'s velocity, the real state of the code or who depends on whom. It is useful for spotting what the story leaves out: tests, data migration, edge cases. Its vote opens the discussion when it differs from the team\'s.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Is the story text sent to an AI?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes, to the assistant a team member connected, and to no other AI service: PokerAgile calls none. The assistant receives the room state: the story titles and their estimates if the team pasted a list, participant names, then the votes once revealed.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -138,14 +117,6 @@ When I say we are done, write the estimates the team kept back to Linear.</code>
       does not show on phones, or in Firefox or Safari.
     </p>
 
-    <h2>FAQ</h2>
-    <h3>Can an AI vote in planning poker?</h3>
-    <p>Yes. On PokerAgile, an MCP-compatible assistant (Claude, ChatGPT, Cursor, VS Code) joins the room through https://salles.pokeragile.com/mcp, reads the story on the table if the team pasted its list into the room, or gets it in its own conversation, then picks one card in secret, like the other participants. It is marked as an AI and cannot reveal the votes or start a round.</p>
-    <h3>Does AI estimate better than a team?</h3>
-    <p>No. It does not know the team's velocity, the real state of the code or who depends on whom. It is useful for spotting what the story leaves out: tests, data migration, edge cases. Its vote opens the discussion when it differs from the team's.</p>
-    <h3>Is the story text sent to an AI?</h3>
-    <p>Yes, to the assistant a team member connected, and to no other AI service: PokerAgile calls none. The assistant receives the room state: the story titles and their estimates if the team pasted a list, participant names, then the votes once revealed.</p>
-
     <div class="cta">
       <a href="/" class="btn">Create a room</a>
     </div>
@@ -184,7 +155,6 @@ When I say we are done, write the estimates the team kept back to Linear.</code>
 
   h1 { margin-bottom: 1.5rem; }
   h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
-  h3 { margin-top: 1.25rem; margin-bottom: 0.25rem; font-size: 1rem; }
 
   p, li { line-height: 1.7; }
 

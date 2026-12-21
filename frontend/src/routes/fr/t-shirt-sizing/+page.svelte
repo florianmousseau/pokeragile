@@ -28,21 +28,6 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Quelles sont les tailles de T-shirt en estimation agile ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Six tailles : XS, S, M, L, XL et XXL. Elles classent les éléments du backlog par taille relative. Chaque équipe les définit avec un élément de référence par taille, et aucune taille ne vaut un nombre fixe de jours.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Comment convertir des tailles de T-shirt en story points ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Il n\'existe pas de conversion standard. Une équipe peut adopter sa propre table, par exemple XS = 1, S = 2, M = 3, L = 5, XL = 8 et XXL = 13, et l\'appliquer quand un élément entre dans un sprint. Un élément en XXL est découpé avant d\'être converti.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Peut-on mesurer la vélocité avec des tailles de T-shirt ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Non. La vélocité est la somme des points terminés par sprint, et les tailles ne s\'additionnent pas. Une équipe qui a besoin de la vélocité convertit ses tailles en points, ou estime directement en points les stories de ses sprints.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Le T-shirt sizing est-il la même chose que le planning poker ?',
         acceptedAnswer: { '@type': 'Answer', text: 'Non. Le T-shirt sizing est une échelle, et le planning poker est une façon de voter. Une équipe qui vote ses tailles en secret et les révèle ensemble joue au planning poker avec un jeu T-shirt. C\'est ce que fait le jeu « T-shirt » de PokerAgile.' },
       },
@@ -153,12 +138,6 @@
     </div>
 
     <h2>Questions fréquentes</h2>
-    <h3>Quelles sont les tailles de T-shirt en estimation agile&nbsp;?</h3>
-    <p>Six tailles&nbsp;: XS, S, M, L, XL et XXL. Elles classent les éléments du backlog par taille relative. Chaque équipe les définit avec un élément de référence par taille, et aucune taille ne vaut un nombre fixe de jours.</p>
-    <h3>Comment convertir des tailles de T-shirt en story points&nbsp;?</h3>
-    <p>Il n'existe pas de conversion standard. Une équipe peut adopter sa propre table, par exemple XS = 1, S = 2, M = 3, L = 5, XL = 8 et XXL = 13, et l'appliquer quand un élément entre dans un sprint. Un élément en XXL est découpé avant d'être converti.</p>
-    <h3>Peut-on mesurer la vélocité avec des tailles de T-shirt&nbsp;?</h3>
-    <p>Non. La vélocité est la somme des points terminés par sprint, et les tailles ne s'additionnent pas. Une équipe qui a besoin de la vélocité convertit ses tailles en points, ou estime directement en points les stories de ses sprints.</p>
     <h3>Le T-shirt sizing est-il la même chose que le planning poker&nbsp;?</h3>
     <p>Non. Le T-shirt sizing est une échelle, et le planning poker est une façon de voter. Une équipe qui vote ses tailles en secret et les révèle ensemble joue au planning poker avec un jeu T-shirt. C'est ce que fait le jeu «&nbsp;T-shirt&nbsp;» de PokerAgile.</p>
 
