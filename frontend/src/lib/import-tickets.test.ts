@@ -65,6 +65,18 @@ describe('importFromFragment', () => {
     expect(sent.join('\n').split('\n')).toHaveLength(100);
   });
 
+  // Codex review of PR 550: past the frames one connection sends, tickets were announced and awaited.
+  it('counts and awaits only the tickets the frames it may send carry', () => {
+    const heavy = Array.from({ length: 100 }, (_, i) => ({ key: `PAY-${i}`, title: '"'.repeat(255) }));
+    const { location, history } = page(fragmentOf(heavy));
+    const sent: string[] = [];
+    const count = importFromFragment(location, (_type, payload) => { sent.push(payload); return true; });
+    expect(count).toBeLessThan(100);
+    expect(sent.join('\n').split('\n')).toHaveLength(count);
+    const listed = heavy.slice(0, count).map(({ key }) => ({ key, title: 'x' }));
+    expect(clearImported(location, history, listed)).toBe(true);
+  });
+
   it('says nothing was sent when the room did not take it', () => {
     expect(importFromFragment(page(fragmentOf(sprint)).location, () => false)).toBe(0);
   });
@@ -80,6 +92,13 @@ describe('clearImported', () => {
     const all = [{ key: 'PAY-12', title: 'x' }, { key: '#34', title: 'Search' }, { title: 'No ticket' }];
     expect(clearImported(location, history, all)).toBe(true);
     expect(replaced).toEqual(['/team42?cards=1,2,3']);
+  });
+
+  // Codex review of PR 550: one story could stand for two tickets of the same title without a key.
+  it('waits for as many stories without a key as the tickets carry under one title', () => {
+    const { location, history } = page(fragmentOf([{ title: 'Same' }, { title: 'Same' }]));
+    expect(clearImported(location, history, [{ title: 'Same' }])).toBe(false);
+    expect(clearImported(location, history, [{ title: 'Same' }, { title: 'Same' }])).toBe(true);
   });
 });
 

@@ -59,17 +59,34 @@ export function importFromFragment(
   location: Pick<Location, 'hash'>,
   send: (type: string, payload: string) => boolean,
 ): number {
-  const tickets = ticketsOf(location.hash);
-  // A frame holds 4 KB once serialized: one ticket per line, in frames of whole lines.
-  const frames = chunkLines(tickets.map((t) => JSON.stringify(t)).join('\n'), 3000, jsonLength).slice(0, MAX_FRAMES);
+  const { tickets, frames } = sendable(location.hash);
   return frames.every((frame) => send('importStories', frame)) ? tickets.length : 0;
 }
 
-/** Whether the room's list holds this ticket: by its key, or by its title when it has none. */
-function holds(stories: readonly Pick<Ticket, 'key' | 'title'>[], ticket: Ticket): boolean {
-  if (ticket.key) return stories.some((s) => s.key === ticket.key);
-  const title = ticket.title.trim();
-  return stories.some((s) => !s.key && s.title === title);
+/**
+ * The frames of the fragment, and the tickets they carry: past the frames one
+ * connection may send, a ticket is neither announced as sent nor awaited.
+ */
+function sendable(hash: string): { tickets: Ticket[]; frames: string[] } {
+  const all = ticketsOf(hash);
+  // A frame holds 4 KB once serialized: one ticket per line, in frames of whole lines.
+  const frames = chunkLines(all.map((t) => JSON.stringify(t)).join('\n'), 3000, jsonLength).slice(0, MAX_FRAMES);
+  const lines = frames.reduce((count, frame) => count + frame.split('\n').length, 0);
+  return { tickets: all.slice(0, lines), frames };
+}
+
+type Listed = Pick<Ticket, 'key' | 'title'>;
+
+/** Whether the room's list holds every ticket with a key, by that key. */
+function holdsKeyed(stories: readonly Listed[], tickets: Ticket[]): boolean {
+  return tickets.every((t) => !t.key || stories.some((s) => s.key === t.key));
+}
+
+/** Whether the room's list holds, under each title, as many stories without a key as the tickets carry. */
+function holdsKeyless(stories: readonly Listed[], tickets: Ticket[]): boolean {
+  const wanted = new Map<string, number>();
+  for (const t of tickets) if (!t.key) wanted.set(t.title.trim(), (wanted.get(t.title.trim()) ?? 0) + 1);
+  return [...wanted].every(([title, count]) => stories.filter((s) => !s.key && s.title === title).length >= count);
 }
 
 /**
@@ -80,10 +97,11 @@ function holds(stories: readonly Pick<Ticket, 'key' | 'title'>[], ticket: Ticket
 export function clearImported(
   location: Pick<Location, 'hash' | 'pathname' | 'search'>,
   history: Pick<History, 'replaceState' | 'state'>,
-  stories: readonly Pick<Ticket, 'key' | 'title'>[],
+  stories: readonly Listed[],
 ): boolean {
-  const tickets = ticketsOf(location.hash);
-  if (tickets.length === 0 || !tickets.every((t) => holds(stories, t))) return false;
+  const { tickets } = sendable(location.hash);
+  if (tickets.length === 0) return false;
+  if (!holdsKeyed(stories, tickets) || !holdsKeyless(stories, tickets)) return false;
   history.replaceState(history.state, '', location.pathname + location.search);
   return true;
 }
