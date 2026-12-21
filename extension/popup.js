@@ -64,37 +64,49 @@ async function showWrite(request, board, pending) {
     lines.set(key, item.lastChild);
   }
   const choice = `field:${board.origin}:${board.id}`;
-  const fields = await pointsFields(request, board);
+  const { fields, identified } = await pointsFields(request, board);
   if (fields.length === 0) {
     add('p', words.noField);
     return;
   }
-  let field = fields[0];
-  if (fields.length > 1) {
+  // A field the board does not name is written only once the user chose it.
+  let field = identified ? fields[0] : null;
+  let confirm = null;
+  if (fields.length > 1 || !identified) {
     const chosen = await recall(choice);
     field = fields.find(({ id }) => id === chosen) ?? field;
     const label = add('label', `${words.field} `);
     const select = add('select', '', label);
+    if (!field) {
+      const none = add('option', words.chooseField, select);
+      none.value = '';
+      none.disabled = true;
+      none.selected = true;
+    }
     for (const { id, name } of fields) {
       const option = add('option', name, select);
       option.value = id;
-      option.selected = id === field.id;
+      option.selected = id === field?.id;
     }
     select.addEventListener('change', () => {
       field = fields.find(({ id }) => id === select.value) ?? field;
+      if (!field) return;
       void remember({ [choice]: field.id });
+      if (confirm) confirm.disabled = false;
     });
   } else {
     add('p', `${words.field} ${field.name}`);
   }
   if (estimates.length > 0) {
-    button(counted(words.confirm, estimates.length), async () => {
+    confirm = button(counted(words.confirm, estimates.length), async () => {
+      if (!field) return;
       const written = await writePoints(request, field, estimates.map(({ key, points }) => ({ key, points })));
       for (const { key, status } of written) {
         lines.get(key).textContent = status === 204 ? words.written : counted(words.notWritten, status);
       }
       if (written.every(({ status }) => status === 204)) await forget(PENDING);
     });
+    confirm.disabled = !field;
   }
   button(words.forget, async () => {
     await forget(PENDING);

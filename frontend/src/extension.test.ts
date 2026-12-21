@@ -4,7 +4,7 @@ import { boardOf, pointsFields, readBoard, writePoints, type Answer, type Reques
 import { historyKey as extensionHistoryKey, keptEstimates, newRoomId, pointsOf, roomAddress, roomOf } from '../../extension/src/room.js';
 import { WORDS, counted, wordsOf } from '../../extension/src/words.js';
 import { mergeHistory } from '#lib/history.ts';
-import { importFromFragment } from '#lib/import-tickets.ts';
+import { clearImported, importFromFragment } from '#lib/import-tickets.ts';
 import { historyKey } from '#lib/seat.ts';
 import type { Story } from '#lib/useRoom.svelte.ts';
 
@@ -76,7 +76,8 @@ function roomReceives(address: string): { stories: Story[]; left: string } {
     return true;
   };
   const history = { state: null, replaceState: (_: unknown, __: string, to?: string | URL | null) => { left = `${url.origin}${to}`; } };
-  importFromFragment(url, history, send);
+  importFromFragment(url, send);
+  clearImported(url, history, stories);
   return { stories, left };
 }
 
@@ -103,8 +104,9 @@ describe('the sprint goes to a room and its points come back', () => {
 
     const kept = keptEstimates(stored, board.origin);
     expect(kept.map(({ key, estimate, points }) => [key, estimate, points])).toEqual([['PAY-12', '5', 5], ['PAY-13', '½', 0.5], ['PAY-14', '?', null]]);
-    const [field] = await pointsFields(jira.request, board);
+    const { fields: [field], identified } = await pointsFields(jira.request, board);
     expect(field).toEqual({ id: 'customfield_10002', name: 'Story Points' });
+    expect(identified).toBe(true);
 
     // Until the confirmation, Jira has only been read.
     expect(jira.calls.every(({ method }) => method === 'GET')).toBe(true);
@@ -174,6 +176,16 @@ describe('the board on screen', () => {
     expect(starts).toEqual([0, 50]);
   });
 
+  it('fails rather than widen the import when the sprints or the tickets cannot be read (Codex audit of 2026-12-20)', async () => {
+    const jira = simulatedJira();
+    const down: Request = async (path, init) => (path.includes('/sprint?') ? { status: 503, body: null } : jira.request(path, init));
+    expect(await readBoard(down, { origin: ORIGIN, id: '84', backlog: false })).toBeNull();
+    expect(jira.calls).toHaveLength(0);
+    const garbled: Request = async () => ({ status: 200, body: { unexpected: true } });
+    expect(await readBoard(garbled, { origin: ORIGIN, id: '84', backlog: true })).toBeNull();
+    expect(await readBoard(garbled, { origin: ORIGIN, id: '84', backlog: false })).toBeNull();
+  });
+
   it('says so when Jira refuses the read', async () => {
     const signedOut: Request = async () => ({ status: 401, body: null });
     expect(await readBoard(signedOut, { origin: ORIGIN, id: '84', backlog: true })).toBeNull();
@@ -186,15 +198,18 @@ describe('the points field', () => {
 
   it('is the one field named after story points when the board names none', async () => {
     const jira = simulatedJira({ estimation: false, fields: [numberField('customfield_10016', 'Story point estimate'), numberField('customfield_10020', 'Rank weight')] });
-    expect(await pointsFields(jira.request, board)).toEqual([{ id: 'customfield_10016', name: 'Story point estimate' }]);
+    expect(await pointsFields(jira.request, board)).toEqual({ fields: [{ id: 'customfield_10016', name: 'Story point estimate' }], identified: true });
   });
 
   it('is left to choose among the number fields when two are named after story points, or none', async () => {
     const two = simulatedJira({ estimation: false, fields: [numberField('customfield_10016', 'Story point estimate'), numberField('customfield_10002', 'Story Points')] });
-    expect((await pointsFields(two.request, board)).map(({ id }) => id)).toEqual(['customfield_10016', 'customfield_10002']);
+    const both = await pointsFields(two.request, board);
+    expect(both.fields.map(({ id }) => id)).toEqual(['customfield_10016', 'customfield_10002']);
+    expect(both.identified).toBe(false);
+    // Codex audit of 2026-12-20: a lone number field is not the points field; the user names it.
     const none = simulatedJira({ estimation: false, fields: [numberField('customfield_10020', 'Effort')] });
-    expect(await pointsFields(none.request, board)).toEqual([{ id: 'customfield_10020', name: 'Effort' }]);
-    expect(await pointsFields(simulatedJira({ estimation: false }).request, board)).toEqual([]);
+    expect(await pointsFields(none.request, board)).toEqual({ fields: [{ id: 'customfield_10020', name: 'Effort' }], identified: false });
+    expect((await pointsFields(simulatedJira({ estimation: false }).request, board)).fields).toEqual([]);
   });
 });
 
