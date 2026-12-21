@@ -15,11 +15,14 @@ const en = {
   toWrite: 'Estimates to write in Jira:',
   field: 'Points field:',
   noField: 'This Jira site has no number field to hold the points.',
+  chooseField: 'Choose the field that holds the points',
   confirm: 'Write {n} estimates',
   forget: 'Forget these estimates',
   leftOut: 'not a number, left out',
   written: 'written',
   notWritten: 'refused by Jira ({n})',
+  otherBoard: 'This room was opened from another Jira board. Open that board to write its estimates.',
+  unreadable: 'The room page could not be read. Reload it, then click again.',
 };
 
 /** @type {Words} */
@@ -35,11 +38,14 @@ const fr = {
   toWrite: 'Estimations à écrire dans Jira :',
   field: 'Champ des points :',
   noField: 'Ce site Jira n’a aucun champ numérique pour les points.',
+  chooseField: 'Choisissez le champ qui porte les points',
   confirm: 'Écrire {n} estimations',
   forget: 'Oublier ces estimations',
   leftOut: 'pas un nombre, laissée de côté',
   written: 'écrite',
   notWritten: 'refusée par Jira ({n})',
+  otherBoard: 'Cette salle a été ouverte depuis un autre tableau Jira. Ouvrez ce tableau pour y écrire ses estimations.',
+  unreadable: 'La page de la salle n’a pas pu être lue. Rechargez-la, puis cliquez de nouveau.',
 };
 
 /** @type {Words} */
@@ -55,11 +61,14 @@ const es = {
   toWrite: 'Estimaciones por escribir en Jira:',
   field: 'Campo de puntos:',
   noField: 'Este sitio de Jira no tiene ningún campo numérico para los puntos.',
+  chooseField: 'Elija el campo que guarda los puntos',
   confirm: 'Escribir {n} estimaciones',
   forget: 'Olvidar estas estimaciones',
   leftOut: 'no es un número, se deja fuera',
   written: 'escrita',
   notWritten: 'rechazada por Jira ({n})',
+  otherBoard: 'Esta sala se abrió desde otro tablero de Jira. Abra ese tablero para escribir sus estimaciones.',
+  unreadable: 'No se pudo leer la página de la sala. Recárguela y haga clic de nuevo.',
 };
 
 /** @type {Words} */
@@ -75,11 +84,14 @@ const de = {
   toWrite: 'Schätzungen für Jira:',
   field: 'Punktefeld:',
   noField: 'Diese Jira-Site hat kein Zahlenfeld für die Punkte.',
+  chooseField: 'Wählen Sie das Feld für die Punkte',
   confirm: '{n} Schätzungen schreiben',
   forget: 'Diese Schätzungen vergessen',
   leftOut: 'keine Zahl, ausgelassen',
   written: 'geschrieben',
   notWritten: 'von Jira abgelehnt ({n})',
+  otherBoard: 'Dieser Raum wurde von einem anderen Jira-Board geöffnet. Öffnen Sie dieses Board, um seine Schätzungen zu schreiben.',
+  unreadable: 'Die Seite des Raums konnte nicht gelesen werden. Laden Sie sie neu und klicken Sie erneut.',
 };
 
 /** @type {Words} */
@@ -95,11 +107,14 @@ const pt = {
   toWrite: 'Estimativas a escrever no Jira:',
   field: 'Campo dos pontos:',
   noField: 'Este site do Jira não tem nenhum campo numérico para os pontos.',
+  chooseField: 'Escolha o campo que guarda os pontos',
   confirm: 'Escrever {n} estimativas',
   forget: 'Esquecer estas estimativas',
   leftOut: 'não é um número, fica de fora',
   written: 'escrita',
   notWritten: 'recusada pelo Jira ({n})',
+  otherBoard: 'Esta sala foi aberta a partir de outro quadro do Jira. Abra esse quadro para escrever as suas estimativas.',
+  unreadable: 'Não foi possível ler a página da sala. Recarregue-a e clique de novo.',
 };
 
 export const WORDS = { en, fr, es, de, pt };

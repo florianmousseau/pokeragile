@@ -29,6 +29,11 @@ const (
 // vote included, and the room never reads a departure that did not happen.
 const DepartureGrace = 30 * time.Second
 
+// MaxSeats bounds the seats of one room, people and assistants together: every
+// seat rides in each broadcast state, and an assistant's seat has no
+// connection to lose, so it stays until the room itself expires.
+const MaxSeats = 50
+
 type Player struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
@@ -371,6 +376,22 @@ func (r *Room) JoinSeat(p Player, token string) {
 	})
 }
 
+// Admits reports whether this token takes a seat back, or a new seat fits
+// under MaxSeats.
+func (r *Room) Admits(token string) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if len(r.players) < MaxSeats {
+		return true
+	}
+	for _, p := range r.players {
+		if token != "" && subtle.ConstantTimeCompare([]byte(p.token), []byte(token)) == 1 {
+			return true
+		}
+	}
+	return false
+}
+
 // Rejoin hands a returning client the seat its token opens, with the vote it
 // holds, and counts one more connection on it. It does not broadcast, so the
 // caller can subscribe first and then Refresh. It reports false when no seat
@@ -604,11 +625,13 @@ func (r *Room) record(p *Player, vote, reason string) {
 	r.logActivity(p.Name, "voted")
 }
 
-func (r *Room) Show(initiatorID string) {
+// Show reveals the votes. round is the round the initiator saw: a reveal sent
+// just before a new round started must not reveal the new one.
+func (r *Room) Show(initiatorID string, round int) {
 	r.mutate(func() {
 		// A second reveal of the same round would recompute the results on
 		// whoever is seated now, after departures and role changes.
-		if !r.allowed(initiatorID) || r.state == StateRevealed {
+		if !r.allowed(initiatorID) || !r.current(round) || r.state == StateRevealed {
 			return
 		}
 		r.reveal(r.nameOf(initiatorID))

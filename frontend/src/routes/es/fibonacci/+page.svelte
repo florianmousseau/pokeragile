@@ -22,28 +22,8 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: '¿Por qué el planning poker usa números de Fibonacci?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Los números de Fibonacci (1, 2, 3, 5, 8, 13, 21) modelan la incertidumbre creciente: cuanto mayor es una tarea, menos precisamente puede estimarse. La brecha creciente entre valores obliga al equipo a tomar una posición clara sin pretender una falsa precisión.' },
-      },
-      {
-        '@type': 'Question',
-        name: '¿Qué significa la carta ? en planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'La carta ? señala "no puedo estimar esta tarea". Es un indicador saludable de que la historia no está clara, es demasiado grande o tiene dependencias no resueltas. Desencadena una discusión de aclaración antes de cualquier estimación.' },
-      },
-      {
-        '@type': 'Question',
-        name: '¿Usar Fibonacci estándar o modificado?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Ambos funcionan. El Fibonacci estándar (1-21) es adecuado para la mayoría de los equipos Scrum. El Fibonacci modificado con 0, 0,5 y valores superiores a 21 es útil cuando necesitas distinguir tareas muy pequeñas o trabajar con épicas en el mismo backlog.' },
-      },
-      {
-        '@type': 'Question',
         name: '¿Hay un valor Fibonacci correcto para una tarea dada?',
         acceptedAnswer: { '@type': 'Answer', text: 'No. Los story points son relativos, no absolutos. Lo que importa es la consistencia dentro del marco de referencia compartido del equipo: un 5 hoy debe sentirse como un 5 en seis meses. El objetivo es la consistencia a lo largo del tiempo para que la velocidad sea una herramienta de planificación confiable.' },
-      },
-      {
-        '@type': 'Question',
-        name: '¿Cuándo debería un equipo cambiar de Fibonacci a tallas de camiseta?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Las tallas de camiseta (XS a XXL) son mejores para el refinamiento grueso del backlog al inicio de un proyecto o para interesados no técnicos. Una vez que el equipo necesita seguimiento de velocidad, cambiar a story points de Fibonacci para seguimiento numérico.' },
       },
     ],
   })}<\/script>`}
@@ -56,8 +36,7 @@
     <h1>Fibonacci en planning poker</h1>
 
     <p>
-      La secuencia de Fibonacci es la base del planning poker. Entender <em>por qué</em>
-      funciona ayuda a los equipos a usarla mejor y elegir la escala correcta.
+      La secuencia de Fibonacci es la base del planning poker.
     </p>
 
     <h2>¿Qué es la secuencia de Fibonacci?</h2>
@@ -102,15 +81,6 @@
     </div>
 
     <h2>Preguntas frecuentes</h2>
-
-    <details>
-      <summary>¿Por qué el planning poker usa números de Fibonacci?</summary>
-      <p>
-        Modelan la incertidumbre creciente: cuanto más grande es una tarea, menos precisamente
-        se puede estimar. La brecha creciente entre valores obliga al equipo a posicionarse
-        claramente sin pretender una falsa precisión.
-      </p>
-    </details>
 
     <details>
       <summary>¿Existe un valor Fibonacci correcto para una tarea dada?</summary>

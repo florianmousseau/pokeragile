@@ -16,37 +16,6 @@
     description: 'Comparison of the main alternatives to planning poker for agile estimation: T-shirt sizing, affinity mapping, dot voting, and bucket system.',
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What are the main alternatives to planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The main alternatives to planning poker are: T-shirt sizing (XS to XXL), affinity mapping (grouping stories by size), dot voting (budget allocation), and the bucket system (sorting stories into predefined size buckets). Each trades precision for speed.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'When should you use T-shirt sizing instead of planning poker?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Use T-shirt sizing when you need rough estimates quickly, when estimating with non-technical stakeholders, or when grooming a large backlog at the start of a project. Switch to planning poker (Fibonacci) when you need velocity tracking over sprints.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is affinity mapping in agile?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Affinity mapping is a silent, collaborative technique where team members simultaneously place stories into size buckets (XS to XL). Disagreements are discussed only for outliers. It is faster than planning poker for large backlogs.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the bucket system in agile estimation?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The bucket system uses predefined numeric buckets (e.g., 1, 2, 3, 5, 8, 13, 20, 40, 100). Stories are sorted into buckets by comparison with a reference story. It is much faster than planning poker for large backlogs (50+ stories).' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Is planning poker always the best agile estimation technique?',
-        acceptedAnswer: { '@type': 'Answer', text: 'No. Planning poker is best for sprint-level estimation of well-defined stories in established teams. For large backlogs, early-stage projects, or non-technical audiences, affinity mapping or T-shirt sizing are faster and equally accurate.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -58,7 +27,6 @@
     <p>
       Planning poker is not the only way to estimate. Depending on your team's size,
       backlog depth, and session goals, another technique may be faster and equally effective.
-      Here is an honest comparison.
     </p>
 
     <h2>Quick comparison</h2>
@@ -176,53 +144,6 @@
       no setup, no account, and no behavioural tracking.
     </p>
 
-    <h2>Frequently asked questions</h2>
-
-    <details>
-      <summary>What are the main alternatives to planning poker?</summary>
-      <p>
-        The main alternatives are: T-shirt sizing (XS to XXL), affinity mapping (grouping
-        stories by size), dot voting (budget allocation), and the bucket system (sorting stories
-        into predefined size buckets). Each trades some precision for speed.
-      </p>
-    </details>
-
-    <details>
-      <summary>When should you use T-shirt sizing instead of planning poker?</summary>
-      <p>
-        Use T-shirt sizing when you need rough estimates quickly, when estimating with
-        non-technical stakeholders, or when grooming a large backlog at the start of a project.
-        Switch to Fibonacci planning poker when you need velocity tracking over sprints.
-      </p>
-    </details>
-
-    <details>
-      <summary>What is affinity mapping in agile?</summary>
-      <p>
-        Affinity mapping is a silent, collaborative technique where team members simultaneously
-        place stories into size buckets. Disagreements are only discussed for outliers.
-        It is faster than planning poker for large backlogs.
-      </p>
-    </details>
-
-    <details>
-      <summary>What is the bucket system in agile estimation?</summary>
-      <p>
-        The bucket system uses predefined numeric buckets. Stories are sorted into buckets by
-        comparison with a reference story. It is much faster than planning poker for very
-        large backlogs (50+ stories).
-      </p>
-    </details>
-
-    <details>
-      <summary>Is planning poker always the best agile estimation technique?</summary>
-      <p>
-        No. Planning poker is best for sprint-level estimation of well-defined stories in
-        established teams. For large backlogs, early-stage projects, or non-technical audiences,
-        affinity mapping or T-shirt sizing are faster and equally accurate.
-      </p>
-    </details>
-
     <div class="cta">
       <a href="/" class="btn">Try planning poker with PokerAgile</a>
     </div>
@@ -249,10 +170,6 @@
   th, td { padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); text-align: left; }
   th { background: var(--color-surface); font-weight: 700; }
   tr:nth-child(even) td { background: var(--color-surface); }
-  details { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.75rem min(1rem, 16px); margin-bottom: 0.5rem; }
-  details[open] { background: var(--color-surface); }
-  summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; }
-  details p { margin: 0.75rem 0 0; font-size: 0.9rem; }
   .cta { margin-top: 2.5rem; text-align: center; }
   .btn { display: inline-block; padding: 0.875rem min(2rem, 32px); background: var(--color-primary); color: #fff; border-radius: var(--radius-lg); text-decoration: none; font-weight: 700; font-size: 1rem; transition: opacity 0.15s; }
   .btn:hover { opacity: 0.85; }

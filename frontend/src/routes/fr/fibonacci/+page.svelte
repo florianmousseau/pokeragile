@@ -22,16 +22,6 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Pourquoi le planning poker utilise-t-il les nombres de Fibonacci ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Les nombres de Fibonacci (1, 2, 3, 5, 8, 13, 21) modélisent incertitude croissante : plus une tâche est grande, moins on peut estimer précisément. écart croissant entre valeurs force équipe à prendre position sans fausse précision." },
-      },
-      {
-        "@type": "Question",
-        "name": "Que signifie la carte ? en planning poker ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "La carte ? signale que je ne peux pas estimer cette tâche. Indicateur sain que la story manque de clarté, est trop grande ou comporte des dépendances non résolues. Elle déclenche une discussion de clarification." },
-      },
-      {
-        "@type": "Question",
         "name": "Fibonacci standard ou modifié : lequel choisir ?",
         "acceptedAnswer": { "@type": "Answer", "text": "Fibonacci standard (1, 2, 3, 5, 8, 13, 21) convient à la plupart des équipes Scrum. Fibonacci modifié avec 0, 0,5 et valeurs au-delà de 21 est utile si équipe mélange très petites tâches et épopées. Commencer par le standard." },
       },
@@ -51,9 +41,7 @@
     <h1>Fibonacci en planning poker</h1>
 
     <p>
-      La suite de Fibonacci est le socle du planning poker. Comprendre <em>pourquoi</em> elle
-      fonctionne aide les équipes à mieux l'utiliser, éviter les pièges courants et choisir
-      la bonne échelle selon leur contexte.
+      La suite de Fibonacci est le socle du planning poker.
     </p>
 
     <h2>Qu'est-ce que la suite de Fibonacci&nbsp;?</h2>
@@ -130,24 +118,6 @@
     </p>
 
     <h2>Questions fréquentes</h2>
-
-    <details>
-      <summary>Pourquoi le planning poker utilise-t-il les nombres de Fibonacci&nbsp;?</summary>
-      <p>
-        Les nombres de Fibonacci modélisent l'incertitude croissante&nbsp;: plus une tâche est
-        grande, moins on peut l'estimer précisément. L'écart croissant entre les valeurs force
-        l'équipe à prendre position sans prétendre à une fausse précision.
-      </p>
-    </details>
-
-    <details>
-      <summary>Que signifie la carte&nbsp;? en planning poker&nbsp;?</summary>
-      <p>
-        La carte&nbsp;? signale "je ne peux pas estimer cette tâche". C'est un indicateur sain que
-        la story manque de clarté, est trop grande, ou comporte des dépendances non résolues.
-        Elle déclenche une discussion de clarification avant tout chiffrage.
-      </p>
-    </details>
 
     <details>
       <summary>Faut-il utiliser Fibonacci standard ou modifié&nbsp;?</summary>

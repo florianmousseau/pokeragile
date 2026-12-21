@@ -72,7 +72,7 @@ func TestLocked_GuestsCannotRunTheRound(t *testing.T) {
 	r.Join("p2", "Bob", false)
 	r.SetLocked("p1", true)
 	r.CastVote("p2", "5", AnyRound)
-	r.Show("p2")
+	r.Show("p2", AnyRound)
 	r.Kick("p2", "p1")
 	r.ToggleObserver("p2", "p1")
 	s := snap(r)
@@ -87,7 +87,7 @@ func TestLocked_GuestsCannotRunTheRound(t *testing.T) {
 			t.Fatal("a guest moved the host to observer")
 		}
 	}
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	if snap(r).State != StateRevealed {
 		t.Fatal("the host could not reveal")
 	}
@@ -117,7 +117,7 @@ func TestStartTimer_SetsADeadlineThatARevealClears(t *testing.T) {
 	if end.Before(before.Add(59*time.Second)) || end.After(before.Add(61*time.Second)) {
 		t.Fatalf("unexpected deadline %v", end)
 	}
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	if snap(r).TimerEnd != 0 {
 		t.Fatal("the reveal left the timer running")
 	}

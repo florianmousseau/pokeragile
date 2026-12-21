@@ -13,32 +13,6 @@
     description: 'Ce qu\'un outil de poker planning en ligne traite comme données personnelles, comment le vérifier soi-même, et la position de PokerAgile : aucun compte, aucun cookie, aucune session conservée.',
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Un outil de poker planning traite-t-il des données personnelles ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Presque toujours oui, même sans le vouloir. Le pseudo saisi par un participant est souvent son prénom et son nom, le titre de la story peut nommer un client, et l\'adresse IP est une donnée personnelle au sens du RGPD. La vraie question n\'est donc pas si l\'outil traite des données, mais combien de temps il les conserve et qui d\'autre y accède.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Faut-il un accord de sous-traitance pour un outil de poker planning ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Dès qu\'un prestataire traite des données personnelles pour le compte de l\'entreprise, l\'article 28 du RGPD impose un contrat de sous-traitance. Beaucoup d\'équipes utilisent un outil gratuit sans en signer aucun, ce qui est précisément le point que relève un DPO lors d\'un audit. Un outil qui ne conserve rien réduit la question sans la supprimer.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Comment vérifier soi-même ce qu\'un outil envoie ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Ouvrez les outils de développement du navigateur, onglet Réseau, et rechargez la page : chaque domaine autre que celui du site est un tiers. Onglet Application, section Cookies et stockage local : ce qui y est écrit survit à la session. Ces deux vérifications prennent deux minutes et ne demandent aucune compétence particulière.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Où sont hébergées les sessions PokerAgile ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le serveur temps réel tourne exclusivement à Gravelines, en France. Les sessions vivent en mémoire vive, ne sont jamais écrites sur disque, et sont supprimées 24 heures après la dernière activité. Il n\'y a ni compte, ni adresse e-mail collectée, ni cookie publicitaire, et le seul script tiers est la vérification Cloudflare Turnstile du signal de lecture : les deux seuls cookies retiennent la langue et le thème choisis, et restent sur l\'appareil.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">

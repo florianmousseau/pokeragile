@@ -22,43 +22,8 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Qu\'est-ce que le poker planning ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le poker planning est une technique d\'estimation agile utilisée en Scrum. Chaque membre de l\'équipe choisit secrètement une carte représentant son estimation d\'une user story, puis tous révèlent simultanément. Les divergences provoquent une discussion qui affine l\'estimation collective.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Pourquoi utiliser la suite de Fibonacci en poker planning ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'La suite de Fibonacci (1, 2, 3, 5, 8, 13, 21) reflète l\'incertitude croissante : plus une tâche est grande, moins on peut l\'estimer précisément. L\'écart entre les valeurs augmente, ce qui force l\'équipe à se positionner clairement sans sur-précision artificielle.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Quelle est la différence entre points de story et jours ?',
         acceptedAnswer: { '@type': 'Answer', text: 'Les points de story mesurent l\'effort relatif, pas le temps : le volume de travail, l\'incertitude et la complexité pris ensemble. L\'échelle est relative, donc un 5 est nettement plus gros qu\'un 2 sans prétendre à un rapport exact. Cette abstraction permet de comparer des tâches sans se bloquer sur les durées individuelles.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Qu\'est-ce que le T-shirt sizing ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le T-shirt sizing (XS, S, M, L, XL, XXL) est une alternative à Fibonacci, utile pour des estimations grossières en début de projet ou pour des équipes non techniques. Moins précis que Fibonacci, il est plus rapide pour trier un backlog.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Comment gérer les divergences dans le poker planning ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Quand les estimations divergent (ex. : un 2 et un 13 dans la même main), demandez aux extrêmes d\'expliquer leur vote. La discussion révèle souvent des hypothèses différentes ou des risques non identifiés. Revotez ensuite jusqu\'à convergence.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Combien de temps dure une session de poker planning ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Comptez 2 à 5 minutes par user story : une minute de présentation, un tour de vote, et la discussion seulement en cas de divergence. Une séance d\'affinage d\'une heure couvre donc 12 à 20 stories. Au-delà de 90 minutes, la qualité des estimations chute et il vaut mieux couper en deux séances.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Dit-on poker planning ou planning poker ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Les deux désignent la même technique. « Planning poker » est la forme d\'origine, employée par James Grenning en 2002 puis popularisée par Mike Cohn. « Poker planning » est l\'inversion passée dans l\'usage courant en France, au point d\'être la forme la plus tapée dans les moteurs de recherche par les équipes francophones. Aucune des deux n\'est fautive.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Peut-on faire du poker planning en asynchrone ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Oui, mais on y perd l\'essentiel. Le vote asynchrone donne un chiffre, alors que la valeur de la technique tient dans la discussion déclenchée par les écarts. Un compromis courant : vote asynchrone sur les stories consensuelles, séance synchrone courte réservée aux seules stories où les estimations divergent.' },
       },
     ],
   })}<\/script>`}
@@ -72,7 +37,7 @@
 
     <p>
       Le <strong>poker planning</strong> est la technique d'estimation la plus utilisée en
-      <strong>Scrum</strong> et en agilité. En 5 minutes, voici tout ce qu'il faut savoir.
+      <strong>Scrum</strong> et en agilité.
     </p>
 
     <h2>Qu'est-ce que le poker planning&nbsp;?</h2>
@@ -223,16 +188,6 @@
     </details>
 
     <details>
-      <summary>Comment gérer les divergences d'estimation&nbsp;?</summary>
-      <p>
-        Quand les estimations divergent (par exemple un 2 et un 13 dans la même main),
-        demandez aux personnes ayant voté aux extrêmes d'expliquer leur choix.
-        La discussion révèle souvent des hypothèses différentes ou des risques non identifiés.
-        Revotez ensuite jusqu'à convergence, sans forcer le consensus.
-      </p>
-    </details>
-
-    <details>
       <summary>Le poker planning fonctionne-t-il pour les équipes distantes&nbsp;?</summary>
       <p>
         Oui, c'est précisément pour ça que PokerAgile existe. Créez une session, partagez l'URL,
@@ -244,7 +199,7 @@
     <details>
       <summary>Combien de participants maximum&nbsp;?</summary>
       <p>
-        PokerAgile ne pose aucune limite technique. En pratique, au-delà de 10 participants,
+        En pratique, au-delà de 10 participants,
         les discussions deviennent difficiles à gérer. Pour les grandes équipes, préférez
         plusieurs sessions parallèles ou une estimation en sous-groupes.
       </p>

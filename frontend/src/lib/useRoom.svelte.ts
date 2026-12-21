@@ -64,9 +64,12 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
     const replay = arriving;
     arriving = false;
     // The tickets a tracker extension handed over in the address fragment,
-    // which no server sees, join the list at the first state.
-    if (replay && globalThis.location?.hash.startsWith('#import=')) {
-      void import('#lib/import-tickets.ts').then((m) => m.importFromFragment(globalThis.location, globalThis.history, send), () => {});
+    // which no server sees, are sent at each arrival until the list holds them.
+    if (globalThis.location?.hash.startsWith('#import=')) {
+      void import('#lib/import-tickets.ts').then((m) => {
+        if (replay) m.importFromFragment(globalThis.location, send);
+        m.clearImported(globalThis.location, globalThis.history, state.stories ?? []);
+      }, () => {});
     }
     const storage = deviceStorage();
     if (!storage || !(state.stories?.length || storage.getItem(historyKey(roomId)))) return;

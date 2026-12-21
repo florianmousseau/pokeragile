@@ -43,18 +43,6 @@
 
   const FAQ = [
     {
-      q: 'What does RACI stand for?',
-      r: 'Responsible, Accountable, Consulted, Informed. The R does the task, the A answers for the result, the C gives an opinion before the decision, the I is told after it.',
-    },
-    {
-      q: 'What is the difference between R and A?',
-      r: 'The R does the work. The A answers for the result and signs it off. A task can have several R and has one A. When the same person does the work and answers for it, the cell reads A/R.',
-    },
-    {
-      q: 'Can a task have more than one A?',
-      r: 'No. A task has one A. With two, nobody knows who decides when they disagree. If two people sign off the work, keep as A the one who answers for the result and make the other a C.',
-    },
-    {
       q: 'RACI or RASCI?',
       r: 'RASCI adds one letter, S for Support: someone who helps the R do the task without answering for it. If nobody plays that part in your project, the four letters of RACI are enough.',
     },
@@ -213,7 +201,6 @@
       <h3>{q}</h3>
       <p>{r}</p>
     {/each}
-
     <p class="related">
       See also:
       <a href="/guides">all the guides</a>,

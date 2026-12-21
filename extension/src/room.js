@@ -79,3 +79,45 @@ export function keptEstimates(stored, origin) {
   }
   return kept;
 }
+
+/**
+ * What the room kept once the estimates of one tracker are written: the
+ * stories of every other tracker, or null when none is left.
+ * @param {string | null} stored what the room page wrote under `historyKey`
+ * @param {string} origin the tracker just written
+ * @returns {string | null}
+ */
+export function storedWithout(stored, origin) {
+  let parsed;
+  try {
+    parsed = JSON.parse(stored ?? '[]');
+  } catch {
+    return null;
+  }
+  const others = (Array.isArray(parsed) ? parsed : []).filter(
+    (story) => keptEstimates(JSON.stringify([story]), null).length === 1 && !String(story.url).startsWith(`${origin}/`),
+  );
+  return others.length > 0 ? JSON.stringify(others) : null;
+}
+
+/**
+ * What the extension keeps of a room until the click on the tracker: the key,
+ * link and estimate of each ticket it imported itself, nothing else. A story
+ * another participant added, even a link to the same tracker, is left out.
+ * @param {string | null} stored what the room page wrote under `historyKey`
+ * @param {string[] | null} imported the keys the extension opened the room with, null for a room opened before it kept them
+ * @returns {string}
+ */
+export function pendingOf(stored, imported) {
+  let parsed;
+  try {
+    parsed = JSON.parse(stored ?? '[]');
+  } catch {
+    return '[]';
+  }
+  const kept = (Array.isArray(parsed) ? parsed : [])
+    .filter((story) => keptEstimates(JSON.stringify([story]), null).length === 1)
+    .filter((story) => imported === null || imported.includes(story.key))
+    .map(({ key, url, estimate }) => ({ key, url, estimate }));
+  return JSON.stringify(kept);
+}

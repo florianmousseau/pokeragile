@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { fragmentOf, importFromFragment, ticketsOf } from './import-tickets.ts';
+import { clearImported, fragmentOf, importFromFragment, ticketsOf } from './import-tickets.ts';
 
 const sprint = [
   { key: 'PAY-12', url: 'https://acme.atlassian.net/browse/PAY-12', title: 'Remboursement par carte, \u00E0 l\u2019unit\u00E9' },
@@ -44,14 +44,14 @@ describe('ticketsOf', () => {
 });
 
 describe('importFromFragment', () => {
-  it('sends one ticket per line and takes the fragment out of the address', () => {
-    const { location, history, replaced } = page(fragmentOf(sprint));
+  it('sends one ticket per line and leaves the address alone', () => {
+    const { location, replaced } = page(fragmentOf(sprint));
     const sent: [string, string][] = [];
-    const count = importFromFragment(location, history, (type, payload) => { sent.push([type, payload]); return true; });
+    const count = importFromFragment(location, (type, payload) => { sent.push([type, payload]); return true; });
     expect(count).toBe(3);
     expect(sent.map(([type]) => type)).toEqual(['importStories']);
     expect(sent[0][1].split('\n').map((line) => JSON.parse(line))).toEqual(sprint);
-    expect(replaced).toEqual(['/team42?cards=1,2,3']);
+    expect(replaced).toEqual([]);
   });
 
   it('keeps every frame under the 4 KB a socket frame holds', () => {
@@ -59,16 +59,46 @@ describe('importFromFragment', () => {
       key: `PAY-${i}`, url: `https://acme.atlassian.net/browse/PAY-${i}`, title: 'é'.repeat(200),
     }));
     const sent: string[] = [];
-    importFromFragment(page(fragmentOf(many)).location, page('').history, (_type, payload) => { sent.push(payload); return true; });
+    importFromFragment(page(fragmentOf(many)).location, (_type, payload) => { sent.push(payload); return true; });
     expect(sent.length).toBeGreaterThan(1);
     for (const payload of sent) expect(JSON.stringify({ type: 'importStories', payload, round: 0 }).length).toBeLessThan(4096);
     expect(sent.join('\n').split('\n')).toHaveLength(100);
   });
 
-  it('leaves the fragment in place when the room did not take it', () => {
+  // Codex review of PR 550: past the frames one connection sends, tickets were announced and awaited.
+  it('counts and awaits only the tickets the frames it may send carry', () => {
+    const heavy = Array.from({ length: 100 }, (_, i) => ({ key: `PAY-${i}`, title: '"'.repeat(255) }));
+    const { location, history } = page(fragmentOf(heavy));
+    const sent: string[] = [];
+    const count = importFromFragment(location, (_type, payload) => { sent.push(payload); return true; });
+    expect(count).toBeLessThan(100);
+    expect(sent.join('\n').split('\n')).toHaveLength(count);
+    const listed = heavy.slice(0, count).map(({ key }) => ({ key, title: 'x' }));
+    expect(clearImported(location, history, listed)).toBe(true);
+  });
+
+  it('says nothing was sent when the room did not take it', () => {
+    expect(importFromFragment(page(fragmentOf(sprint)).location, () => false)).toBe(0);
+  });
+});
+
+describe('clearImported', () => {
+  // Codex audit of 2026-12-20: the fragment went at the send, before the room had the list.
+  it('keeps the fragment until the room holds every ticket, then takes it out', () => {
     const { location, history, replaced } = page(fragmentOf(sprint));
-    expect(importFromFragment(location, history, () => false)).toBe(0);
+    expect(clearImported(location, history, [])).toBe(false);
+    expect(clearImported(location, history, [{ key: 'PAY-12', title: 'x' }, { key: '#34', title: 'Search' }])).toBe(false);
     expect(replaced).toEqual([]);
+    const all = [{ key: 'PAY-12', title: 'x' }, { key: '#34', title: 'Search' }, { title: 'No ticket' }];
+    expect(clearImported(location, history, all)).toBe(true);
+    expect(replaced).toEqual(['/team42?cards=1,2,3']);
+  });
+
+  // Codex review of PR 550: one story could stand for two tickets of the same title without a key.
+  it('waits for as many stories without a key as the tickets carry under one title', () => {
+    const { location, history } = page(fragmentOf([{ title: 'Same' }, { title: 'Same' }]));
+    expect(clearImported(location, history, [{ title: 'Same' }])).toBe(false);
+    expect(clearImported(location, history, [{ title: 'Same' }, { title: 'Same' }])).toBe(true);
   });
 });
 

@@ -20,18 +20,8 @@
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Un point de complexité vaut combien de jours ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Aucun nombre fixe. Le rapport entre points et temps se mesure sur chaque équipe. Celle qui termine 21 à 26 points par sprint de 2 semaines livre 120 points en 5 à 6 sprints, soit 10 à 12 semaines.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Points de complexité et story points, est-ce la même chose ?',
         acceptedAnswer: { '@type': 'Answer', text: 'Oui. En France, on dit surtout points de complexité, et story points est le nom d\'origine. Les deux désignent la taille relative d\'une user story, et la page sur les story points explique comment calibrer l\'échelle.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Quand faut-il estimer en jours-homme ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Pour un devis au forfait, une tâche isolée confiée à une personne connue, ou une équipe qui ne travaille pas en sprints.' },
       },
     ],
   })}<\/script>`}
@@ -114,12 +104,8 @@
     </div>
 
     <h2>Questions fréquentes</h2>
-    <h3>Un point de complexité vaut combien de jours&nbsp;?</h3>
-    <p>Aucun nombre fixe. Le rapport entre points et temps se mesure sur chaque équipe. Celle qui termine 21 à 26 points par sprint de 2 semaines livre 120 points en 5 à 6 sprints, soit 10 à 12 semaines.</p>
     <h3>Points de complexité et story points, est-ce la même chose&nbsp;?</h3>
     <p>Oui. En France, on dit surtout points de complexité, et story points est le nom d'origine. Les deux désignent la taille relative d'une user story, et la <a href="/fr/story-points">page sur les story points</a> explique comment calibrer l'échelle.</p>
-    <h3>Quand faut-il estimer en jours-homme&nbsp;?</h3>
-    <p>Pour un devis au forfait, une tâche isolée confiée à une personne connue, ou une équipe qui ne travaille pas en sprints.</p>
 
     <div class="cta">
       <a href="/fr" class="btn">Estimer en points avec votre équipe</a>

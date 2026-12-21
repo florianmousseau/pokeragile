@@ -128,6 +128,17 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 			http.Error(w, "too many rooms", http.StatusServiceUnavailable)
 			return
 		}
+		// A room opened by its address is a creation like POST /rooms and
+		// passes the same admission; joining a room that exists does not.
+		if _, open := s.Get(roomID); !open && !isProbe(r) && !admit.allow(sourceOf(r)) {
+			w.Header().Set("Retry-After", "600")
+			http.Error(w, "too many rooms from this address", http.StatusTooManyRequests)
+			return
+		}
+		if rm, open := s.Get(roomID); open && !rm.Admits(token) {
+			http.Error(w, "room full", http.StatusServiceUnavailable)
+			return
+		}
 		recordJoin := s.RecordJoin
 		open := s.GetOrCreate
 		if isProbe(r) {
@@ -353,7 +364,7 @@ type command func(rm *room.Room, seatID, payload string, round int)
 
 var commands = map[string]command{
 	"vote":           func(rm *room.Room, id, p string, round int) { rm.CastVote(id, p, round) },
-	"show":           func(rm *room.Room, id, _ string, _ int) { rm.Show(id) },
+	"show":           func(rm *room.Room, id, _ string, round int) { rm.Show(id, round) },
 	"clear":          func(rm *room.Room, id, _ string, round int) { rm.Clear(id, round) },
 	"kick":           func(rm *room.Room, id, p string, _ int) { rm.Kick(id, p) },
 	"toggleObserver": func(rm *room.Room, id, p string, _ int) { rm.ToggleObserver(id, p) },

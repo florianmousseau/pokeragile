@@ -115,7 +115,7 @@
 
     <h2>What PokerAgile is</h2>
     <ul>
-    <li><strong>Price</strong>: free. There is no paid tier and no cap on the number of participants in a room.</li>
+    <li><strong>Price</strong>: free. There is no paid tier. A room holds up to 50 seats.</li>
     <li><strong>Account</strong>: none. A name is enough to join a room.</li>
     <li><strong>Advertising</strong>: none.</li>
     <li><strong>Timer</strong>: a countdown shown to the whole room.</li>

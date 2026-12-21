@@ -101,7 +101,7 @@
 
     <h2>O que é o PokerAgile</h2>
     <ul>
-    <li><strong>Preço</strong>: gratuito. Não existe plano pago nem limite de participantes por sala.</li>
+    <li><strong>Preço</strong>: gratuito. Não existe plano pago. Uma sala admite até 50 lugares.</li>
     <li><strong>Conta</strong>: nenhuma. Para entrar numa sala basta um nome.</li>
     <li><strong>Código-fonte</strong>: publicado no <a href="https://github.com/florianmousseau/pokeragile" rel="noopener noreferrer">GitHub</a> sob a licença MIT.</li>
     <li><strong>Dados</strong>: as salas ficam na memória de um servidor em Gravelines, em França, e são apagadas 24 horas após a última atividade.</li>

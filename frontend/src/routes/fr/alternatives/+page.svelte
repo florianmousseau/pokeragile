@@ -16,27 +16,6 @@
     "description": "Comparatif des principales alternatives au planning poker : tailles de T-shirt, affinity mapping, dot voting et bucket system.",
     "isPartOf": { "@type": "WebApplication", "name": "PokerAgile", "url": "https://pokeragile.com" },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Quelles sont les principales alternatives au planning poker ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Les principales alternatives sont : tailles de T-shirt (XS à XXL), affinity mapping, dot voting et bucket system. Chacune sacrifie un peu de précision pour gagner en vitesse." },
-      },
-      {
-        "@type": "Question",
-        "name": "Quand utiliser les tailles de T-shirt plutôt que le planning poker ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Utiliser les tailles de T-shirt pour estimations rapides, parties prenantes non techniques, ou affinage grand backlog en début de projet. Passer au planning poker Fibonacci pour le suivi de vélocité." },
-      },
-      {
-        "@type": "Question",
-        "name": "Le planning poker est-il toujours la meilleure technique ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Non. Le planning poker est idéal pour estimation au sprint de stories bien définies en équipes établies. Pour grands backlogs ou parties prenantes non techniques, affinity mapping ou tailles de T-shirt sont plus adaptés." },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -48,7 +27,7 @@
     <p>
       Le planning poker n'est pas la seule façon d'estimer. Selon la taille de votre équipe,
       la profondeur du backlog et vos objectifs de session, une autre technique peut être
-      plus rapide et tout aussi efficace. Voici une comparaison honnête.
+      plus rapide et tout aussi efficace.
     </p>
 
     <h2>Comparaison rapide</h2>
@@ -116,35 +95,6 @@
       suivants. Calibrez soigneusement les stories de référence.
     </p>
 
-    <h2>Questions fréquentes</h2>
-
-    <details>
-      <summary>Quelles sont les principales alternatives au planning poker&nbsp;?</summary>
-      <p>
-        Les principales alternatives sont&nbsp;: les tailles de T-shirt (XS à XXL), l'affinity
-        mapping, le dot voting et le bucket system. Chacune sacrifie un peu de précision
-        pour gagner en vitesse.
-      </p>
-    </details>
-
-    <details>
-      <summary>Quand utiliser les tailles de T-shirt plutôt que le planning poker&nbsp;?</summary>
-      <p>
-        Utilisez les tailles de T-shirt pour des estimations rapides, avec des parties
-        prenantes non techniques, ou pour affiner un grand backlog en début de projet.
-        Passez au planning poker Fibonacci quand vous avez besoin de suivi de vélocité.
-      </p>
-    </details>
-
-    <details>
-      <summary>Le planning poker est-il toujours la meilleure technique&nbsp;?</summary>
-      <p>
-        Non. Le planning poker est idéal pour l'estimation au sprint de stories bien définies
-        dans des équipes établies. Pour les grands backlogs ou les parties prenantes non
-        techniques, l'affinity mapping ou les tailles de T-shirt sont plus adaptés.
-      </p>
-    </details>
-
     <div class="cta">
       <a href="/fr" class="btn">Essayer le planning poker avec PokerAgile</a>
     </div>
@@ -171,10 +121,6 @@
   th, td { padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); text-align: left; }
   th { background: var(--color-surface); font-weight: 700; }
   tr:nth-child(even) td { background: var(--color-surface); }
-  details { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.75rem min(1rem, 16px); margin-bottom: 0.5rem; }
-  details[open] { background: var(--color-surface); }
-  summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; }
-  details p { margin: 0.75rem 0 0; font-size: 0.9rem; }
   .cta { margin-top: 2.5rem; text-align: center; }
   .btn { display: inline-block; padding: 0.875rem min(2rem, 32px); background: var(--color-primary); color: #fff; border-radius: var(--radius-lg); text-decoration: none; font-weight: 700; font-size: 1rem; transition: opacity 0.15s; }
   .btn:hover { opacity: 0.85; }

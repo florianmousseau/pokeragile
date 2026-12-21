@@ -41,7 +41,7 @@ func TestSelectStory_StartsAFreshRound(t *testing.T) {
 	r.Join("p1", "Alice", false)
 	r.AddStories("p1", "A\nB")
 	r.CastVote("p1", "5", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	round := snap(r).Round
 	r.SelectStory("p1", 1, AnyRound)
 	s := snap(r)
@@ -64,7 +64,7 @@ func TestEstimate_KeepsACardOnlyAfterTheReveal(t *testing.T) {
 		t.Fatal("an estimate was kept before the reveal")
 	}
 	r.CastVote("p1", "5", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.Estimate("p1", "XL", AnyRound)
 	if snap(r).Stories[0].Estimate != "" {
 		t.Fatal("a card outside the deck was kept")
@@ -143,12 +143,12 @@ func TestCastVoteWithReason_HiddenUntilTheRevealThenClearedByANewRound(t *testin
 	if reasonOf() != "" {
 		t.Fatal("the reason showed before the reveal")
 	}
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	if got := reasonOf(); got != "Migration and tests are missing." {
 		t.Fatalf("unexpected reason after the reveal: %q", got)
 	}
 	r.Clear("p1", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	if reasonOf() != "" {
 		t.Fatal("a new round kept the reason")
 	}
@@ -186,7 +186,7 @@ func TestAddStories_ARevealedRoundIsNotTheNewStorysResult(t *testing.T) {
 	defer r.Stop()
 	r.Join("p1", "Alice", false)
 	r.CastVote("p1", "5", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	round := snap(r).Round
 	r.AddStories("p1", "Login page")
 	s := snap(r)
@@ -228,7 +228,7 @@ func TestEstimateAndSelect_RefuseARoundThatHasGone(t *testing.T) {
 	stale := snap(r).Round
 	r.SelectStory("p1", 1, stale)
 	r.CastVote("p1", "5", AnyRound)
-	r.Show("p1")
+	r.Show("p1", AnyRound)
 	r.Estimate("p1", "8", stale)
 	if got := snap(r).Stories[1].Estimate; got != "" {
 		t.Fatalf("an estimate from a screen that missed the round landed on story 1: %q", got)

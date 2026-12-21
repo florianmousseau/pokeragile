@@ -16,32 +16,6 @@
     author: { '@type': 'Person', name: 'Florian Mousseau', url: 'https://florianmousseau.com' },
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'How many hours is one story point?',
-        acceptedAnswer: { '@type': 'Answer', text: 'No fixed number. A story point compares the size of a story with a reference story from the same team. Duration comes from velocity: a team that finishes 23 points per two-week sprint will deliver a 46-point batch in about two sprints, or four weeks.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Why do story points use the Fibonacci sequence?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Because the gap between two cards grows with size: 1 point between 2 and 3, 8 points between 13 and 21. The larger a story, the less precise its estimate, and the scale removes the in-between values a team cannot tell apart.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How do you calculate story points for a user story?',
-        acceptedAnswer: { '@type': 'Answer', text: 'You compare rather than calculate. The team picks a reference story, at 3 points for example, then everyone votes in secret on whether the new story is smaller, the same size or larger. The card the team settles on after discussion is the estimate.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can you compare the velocity of two teams?',
-        acceptedAnswer: { '@type': 'Answer', text: 'No. Each team has its own reference story, so its own point. A team at 60 points per sprint does not necessarily deliver more than a team at 30. Velocity forecasts the next sprints of the team that measured it.' },
-      },
-    ],
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -123,16 +97,6 @@
     </div>
     <p>On the first story, the person who voted 2 moves to 1 after a one-sentence explanation, with no second round. On the second, the person who voted 3 had not counted the tests for the export; in the second round, all four cards show 5. On the third, the votes run from 5 to 13: both 13s come from people who know the team has never called that provider's API. The team keeps 13. The batch is worth 19 points, less than one sprint for a team with a velocity of 23.</p>
 
-    <h2>FAQ</h2>
-    <h3>How many hours is one story point?</h3>
-    <p>No fixed number. A story point compares the size of a story with a reference story from the same team. Duration comes from velocity: a team that finishes 23 points per two-week sprint will deliver a 46-point batch in about two sprints, or four weeks.</p>
-    <h3>Why do story points use the Fibonacci sequence?</h3>
-    <p>Because the gap between two cards grows with size: 1 point between 2 and 3, 8 points between 13 and 21. The larger a story, the less precise its estimate, and the scale removes the in-between values a team cannot tell apart.</p>
-    <h3>How do you calculate story points for a user story?</h3>
-    <p>You compare rather than calculate. The team picks a reference story, at 3 points for example, then everyone votes in secret on whether the new story is smaller, the same size or larger. The card the team settles on after discussion is the estimate.</p>
-    <h3>Can you compare the velocity of two teams?</h3>
-    <p>No. Each team has its own reference story, so its own point. A team at 60 points per sprint does not necessarily deliver more than a team at 30. Velocity forecasts the next sprints of the team that measured it.</p>
-
     <div class="cta">
       <a href="/" class="btn">Create a room</a>
     </div>
@@ -174,7 +138,6 @@
 
   h1 { margin-bottom: 1.5rem; }
   h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
-  h3 { margin-top: 1.25rem; margin-bottom: 0.25rem; font-size: 1rem; }
 
   p, li { line-height: 1.7; }
 

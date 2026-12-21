@@ -37,25 +37,6 @@ print(fibonacci(100))
 console.log(fibonacci(100));
 // 354224848179261915075n`;
 
-  const FAQ = [
-    {
-      q: 'Quelle est la formule de la suite de Fibonacci\u00A0?',
-      r: "F(n) = F(n-1) + F(n-2), avec F(1) = 1 et F(2) = 1. La formule de Binet donne un terme sans calculer les précédents\u00A0: F(n) est l'entier le plus proche de φ puissance n divisé par √5, où φ = (1 + √5) / 2.",
-    },
-    {
-      q: "Quel est le lien entre la suite de Fibonacci et le nombre d'or\u00A0?",
-      r: "Le rapport entre deux termes qui se suivent se rapproche du nombre d'or, φ = (1 + √5) / 2, soit environ 1,6180339887. Au rang 20, 6765 / 4181 vaut 1,6180339632.",
-    },
-    {
-      q: 'La suite de Fibonacci commence-t-elle par 0 ou par 1\u00A0?',
-      r: 'Les deux conventions existent. Avec F(1) = F(2) = 1, la suite commence par 1, 1, 2, 3, 5. Avec F(0) = 0, elle commence par 0, 1, 1, 2, 3. Les nombres sont les mêmes.',
-    },
-    {
-      q: 'Quel est le 100e nombre de Fibonacci\u00A0?',
-      r: "F(100) = 354224848179261915075. C'est un nombre de 21 chiffres.",
-    },
-  ];
-
   const sansSoudure = (texte: string) => texte.replaceAll('\u00A0', ' ');
 </script>
 
@@ -83,15 +64,6 @@ console.log(fibonacci(100));
     author: { '@type': 'Person', name: 'Florian Mousseau', url: 'https://florianmousseau.com' },
     isPartOf: { '@type': 'WebApplication', name: 'PokerAgile', url: 'https://pokeragile.com' },
   })}<\/script>`}
-  {@html `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(({ q, r }) => ({
-      '@type': 'Question',
-      name: sansSoudure(q),
-      acceptedAnswer: { '@type': 'Answer', text: sansSoudure(r) },
-    })),
-  })}<\/script>`}
 </svelte:head>
 
 <div class="page container">
@@ -118,7 +90,6 @@ console.log(fibonacci(100));
       <a href="#lapins">Le problème des lapins</a>
       <a href="#nature">Dans la nature</a>
       <a href="#algorithme">Python et JavaScript</a>
-      <a href="#faq">Questions fréquentes</a>
     </nav>
 
     <h2 id="calcul">Calculer un terme de la suite</h2>
@@ -289,14 +260,6 @@ console.log(fibonacci(100));
       mêmes calculs. Pour F(30), elle fait plus d'un million d'appels.
     </p>
 
-    <h2 id="faq">Questions fréquentes</h2>
-    {#each FAQ as { q, r } (q)}
-      <details>
-        <summary>{q}</summary>
-        <p>{r}</p>
-      </details>
-    {/each}
-
     <h2>À lire aussi</h2>
     <ul>
       <li>
@@ -338,7 +301,7 @@ console.log(fibonacci(100));
   p { margin-bottom: 0.75rem; }
   ul { padding-left: min(1.5rem, 24px); margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 0.375rem; }
   .sommaire { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1.25rem 0; font-size: 0.9rem; }
-  .formule { font-family: var(--font-mono); font-weight: 700; padding: 0.75rem min(1rem, 16px); border-left: 3px solid var(--color-primary); background: var(--color-surface); overflow-wrap: anywhere; }
+  .formule { font-family: var(--font-mono); font-weight: 700; padding: 0.75rem min(1rem, 16px); border: 1px solid var(--color-border); background: var(--color-surface); overflow-wrap: anywhere; }
   .calcul { display: flex; flex-direction: column; gap: 0.5rem; }
   .calcul label { font-weight: 600; }
   .calcul input { max-width: 10rem; padding: 0.5rem 0.75rem; font: inherit; color: inherit; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
@@ -351,10 +314,6 @@ console.log(fibonacci(100));
   .liste th, .liste td { padding: 0.375rem; }
   .liste td:last-child, .liste th:last-child { text-align: right; }
   pre { overflow-x: auto; padding: 0.75rem min(1rem, 16px); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5; margin-bottom: 0.75rem; }
-  details { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.75rem min(1rem, 16px); margin-bottom: 0.5rem; }
-  details[open] { background: var(--color-surface); }
-  summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; }
-  details p { margin: 0.75rem 0 0; font-size: 0.9rem; }
   .sources { margin-top: 2rem; font-size: 0.85rem; color: var(--color-text-muted); }
   .footer { padding: 1.5rem 0; margin-top: 3rem; border-top: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-text-muted); }
 </style>

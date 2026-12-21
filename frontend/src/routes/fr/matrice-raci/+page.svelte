@@ -43,18 +43,6 @@
 
   const FAQ = [
     {
-      q: 'Que veut dire RACI\u00A0?',
-      r: 'RACI est un sigle anglais\u00A0: Responsible, Accountable, Consulted, Informed. En français\u00A0: Réalisateur, Approbateur, Consulté, Informé. Le R fait la tâche, le A répond du résultat, le C donne son avis avant la décision, le I est prévenu après.',
-    },
-    {
-      q: 'Quelle différence entre R et A\u00A0?',
-      r: 'Le R fait le travail. Le A répond du résultat et le valide. Une tâche peut avoir plusieurs R, elle a un seul A. Quand la même personne fait le travail et en répond, sa case porte A/R.',
-    },
-    {
-      q: 'Peut-on avoir plusieurs A\u00A0?',
-      r: 'Non. Une tâche a un seul A. Avec deux A, personne ne sait qui tranche en cas de désaccord. Si deux personnes valident le travail, gardez en A celle qui répond du résultat et passez l\'autre en C.',
-    },
-    {
       q: 'RACI ou RASCI\u00A0?',
       r: 'RASCI ajoute une lettre, S pour Support\u00A0: une personne qui aide le R à faire la tâche sans en répondre. Si personne ne tient ce rôle dans votre projet, les quatre lettres de RACI suffisent.',
     },
@@ -215,7 +203,6 @@
       <h3>{q}</h3>
       <p>{r}</p>
     {/each}
-
     <p class="related">
       À lire aussi&nbsp;:
       <a href="/fr/guides">tous les guides</a>,
