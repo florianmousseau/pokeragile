@@ -106,11 +106,15 @@ export async function readBoard(request, board) {
   if (sprints.status === 200 && !Array.isArray(values)) return null;
   if (sprints.status !== 200 && sprints.status !== 400) return null;
   const active = record(list(values)[0]).id;
+  if (sprints.status === 200 && list(values).length > 0 && typeof active !== 'number') return null;
   if (sprints.status === 200 && typeof active === 'number') {
     return issues(request, `/rest/agile/1.0/sprint/${active}/issue`, board.origin);
   }
   return issues(request, `${base}/issue`, board.origin);
 }
+
+/** The names Jira gives the points field: "Story Points", "Story point estimate", nothing longer. */
+const STORY_POINTS = /^story.?points?(?:.?estimate)?$/i;
 
 /** @param {unknown} value @returns {Field | null} */
 function numberField(value) {
@@ -139,7 +143,7 @@ export async function pointsFields(request, board) {
   }
   const all = await request('/rest/api/3/field');
   const numbers = list(all.body).map(numberField).filter((field) => field !== null);
-  const named = numbers.filter((field) => /story.?points?/i.test(field.name));
+  const named = numbers.filter((field) => STORY_POINTS.test(field.name.trim()));
   return named.length === 1 ? { fields: named, identified: true } : { fields: numbers, identified: false };
 }
 

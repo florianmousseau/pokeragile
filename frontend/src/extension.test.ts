@@ -184,6 +184,9 @@ describe('the board on screen', () => {
     const garbled: Request = async () => ({ status: 200, body: { unexpected: true } });
     expect(await readBoard(garbled, { origin: ORIGIN, id: '84', backlog: true })).toBeNull();
     expect(await readBoard(garbled, { origin: ORIGIN, id: '84', backlog: false })).toBeNull();
+    // Codex review of PR 550: an active sprint without an id is not a board without sprints.
+    const nameless: Request = async (path, init) => (path.includes('/sprint?') ? { status: 200, body: { values: [{}] } } : jira.request(path, init));
+    expect(await readBoard(nameless, { origin: ORIGIN, id: '84', backlog: false })).toBeNull();
   });
 
   it('says so when Jira refuses the read', async () => {
@@ -210,6 +213,9 @@ describe('the points field', () => {
     const none = simulatedJira({ estimation: false, fields: [numberField('customfield_10020', 'Effort')] });
     expect(await pointsFields(none.request, board)).toEqual({ fields: [{ id: 'customfield_10020', name: 'Effort' }], identified: false });
     expect((await pointsFields(simulatedJira({ estimation: false }).request, board)).fields).toEqual([]);
+    // Codex review of PR 550: a field that only starts with the words is another field.
+    const kept = simulatedJira({ estimation: false, fields: [numberField('customfield_10030', 'Story Points historiques')] });
+    expect((await pointsFields(kept.request, board)).identified).toBe(false);
   });
 });
 
