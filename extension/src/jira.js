@@ -105,12 +105,18 @@ export async function readBoard(request, board) {
   const values = record(sprints.body).values;
   if (sprints.status === 200 && !Array.isArray(values)) return null;
   if (sprints.status !== 200 && sprints.status !== 400) return null;
-  const active = record(list(values)[0]).id;
-  if (sprints.status === 200 && list(values).length > 0 && typeof active !== 'number') return null;
-  if (sprints.status === 200 && typeof active === 'number') {
-    return issues(request, `/rest/agile/1.0/sprint/${active}/issue`, board.origin);
+  const active = list(values).map((sprint) => record(sprint).id);
+  if (active.some((id) => typeof id !== 'number')) return null;
+  if (active.length === 0) return issues(request, `${base}/issue`, board.origin);
+  // Parallel sprints: the room takes every active one, never the first alone.
+  /** @type {Ticket[]} */
+  const tickets = [];
+  for (const id of active) {
+    const read = await issues(request, `/rest/agile/1.0/sprint/${id}/issue`, board.origin);
+    if (read === null) return null;
+    tickets.push(...read);
   }
-  return issues(request, `${base}/issue`, board.origin);
+  return tickets.slice(0, MAX_TICKETS);
 }
 
 /** The names Jira gives the points field: "Story Points", "Story point estimate", nothing longer. */

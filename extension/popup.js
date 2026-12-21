@@ -1,5 +1,5 @@
 import { boardOf, pointsFields, readBoard, writePoints } from './src/jira.js';
-import { historyKey, keptEstimates, newRoomId, roomAddress, roomOf } from './src/room.js';
+import { historyKey, keptEstimates, newRoomId, roomAddress, roomOf, storedWithout } from './src/room.js';
 import { activeTab, forget, openTab, recall, remember, requestIn, storedIn } from './src/tab.js';
 import { counted, wordsOf } from './src/words.js';
 
@@ -38,6 +38,10 @@ function line(parent, left, right, out = false) {
 /** In a room: keep what it estimated for the click on the tracker. */
 async function showRoom(tab, roomId) {
   const stored = await storedIn(tab.id, historyKey(roomId));
+  if (stored === undefined) {
+    add('p', words.unreadable);
+    return;
+  }
   const kept = keptEstimates(stored, null);
   if (kept.length === 0) {
     add('p', words.noKept);
@@ -51,10 +55,24 @@ async function showRoom(tab, roomId) {
   if (board) button(words.backToBoard, () => openTab(board));
 }
 
+/** Drops the estimates of the tracker just written, keeps those of any other. */
+async function keepOthers(pending, origin) {
+  const rest = storedWithout(pending.stored, origin);
+  if (rest === null) await forget(PENDING);
+  else await remember({ [PENDING]: { ...pending, stored: rest } });
+}
+
 /** On a board, with estimates waiting: list them, and write on confirmation only. */
 async function showWrite(request, board, pending) {
   const kept = keptEstimates(pending.stored, board.origin);
   if (kept.length === 0) return;
+  // A field belongs to a board: estimates from another board of the same site wait for it.
+  const from = typeof pending.board === 'string' ? boardOf(pending.board) : null;
+  if (from && (from.origin !== board.origin || from.id !== board.id)) {
+    add('p', words.otherBoard);
+    button(words.backToBoard, () => openTab(pending.board));
+    return;
+  }
   const estimates = kept.filter((story) => story.points !== null);
   add('p', words.toWrite);
   const listing = add('ul', '');
@@ -104,7 +122,7 @@ async function showWrite(request, board, pending) {
       for (const { key, status } of written) {
         lines.get(key).textContent = status === 204 ? words.written : counted(words.notWritten, status);
       }
-      if (written.every(({ status }) => status === 204)) await forget(PENDING);
+      if (written.every(({ status }) => status === 204)) await keepOthers(pending, board.origin);
     });
     confirm.disabled = !field;
   }

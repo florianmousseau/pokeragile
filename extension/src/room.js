@@ -79,3 +79,23 @@ export function keptEstimates(stored, origin) {
   }
   return kept;
 }
+
+/**
+ * What the room kept once the estimates of one tracker are written: the
+ * stories of every other tracker, or null when none is left.
+ * @param {string | null} stored what the room page wrote under `historyKey`
+ * @param {string} origin the tracker just written
+ * @returns {string | null}
+ */
+export function storedWithout(stored, origin) {
+  let parsed;
+  try {
+    parsed = JSON.parse(stored ?? '[]');
+  } catch {
+    return null;
+  }
+  const others = (Array.isArray(parsed) ? parsed : []).filter(
+    (story) => keptEstimates(JSON.stringify([story]), null).length === 1 && !String(story.url).startsWith(`${origin}/`),
+  );
+  return others.length > 0 ? JSON.stringify(others) : null;
+}

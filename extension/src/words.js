@@ -21,6 +21,8 @@ const en = {
   leftOut: 'not a number, left out',
   written: 'written',
   notWritten: 'refused by Jira ({n})',
+  otherBoard: 'This room was opened from another Jira board. Open that board to write its estimates.',
+  unreadable: 'The room page could not be read. Reload it, then click again.',
 };
 
 /** @type {Words} */
@@ -42,6 +44,8 @@ const fr = {
   leftOut: 'pas un nombre, laissée de côté',
   written: 'écrite',
   notWritten: 'refusée par Jira ({n})',
+  otherBoard: 'Cette salle a été ouverte depuis un autre tableau Jira. Ouvrez ce tableau pour y écrire ses estimations.',
+  unreadable: 'La page de la salle n’a pas pu être lue. Rechargez-la, puis cliquez de nouveau.',
 };
 
 /** @type {Words} */
@@ -63,6 +67,8 @@ const es = {
   leftOut: 'no es un número, se deja fuera',
   written: 'escrita',
   notWritten: 'rechazada por Jira ({n})',
+  otherBoard: 'Esta sala se abrió desde otro tablero de Jira. Abra ese tablero para escribir sus estimaciones.',
+  unreadable: 'No se pudo leer la página de la sala. Recárguela y haga clic de nuevo.',
 };
 
 /** @type {Words} */
@@ -84,6 +90,8 @@ const de = {
   leftOut: 'keine Zahl, ausgelassen',
   written: 'geschrieben',
   notWritten: 'von Jira abgelehnt ({n})',
+  otherBoard: 'Dieser Raum wurde von einem anderen Jira-Board geöffnet. Öffnen Sie dieses Board, um seine Schätzungen zu schreiben.',
+  unreadable: 'Die Seite des Raums konnte nicht gelesen werden. Laden Sie sie neu und klicken Sie erneut.',
 };
 
 /** @type {Words} */
@@ -105,6 +113,8 @@ const pt = {
   leftOut: 'não é um número, fica de fora',
   written: 'escrita',
   notWritten: 'recusada pelo Jira ({n})',
+  otherBoard: 'Esta sala foi aberta a partir de outro quadro do Jira. Abra esse quadro para escrever as suas estimativas.',
+  unreadable: 'Não foi possível ler a página da sala. Recarregue-a e clique de novo.',
 };
 
 export const WORDS = { en, fr, es, de, pt };
