@@ -78,7 +78,8 @@ async function issues(request, path, origin = '') {
   while (tickets.length < MAX_TICKETS) {
     const query = `?fields=summary&maxResults=${MAX_TICKETS}&jql=${encodeURIComponent(TO_ESTIMATE)}&startAt=${read}`;
     const { status, body } = await request(path + query);
-    if (status !== 200) return null;
+    // An answer without its list is not an empty backlog.
+    if (status !== 200 || !Array.isArray(record(body).issues)) return null;
     const page = list(record(body).issues);
     tickets.push(...ticketsOf(page, origin));
     read += page.length;
@@ -90,7 +91,9 @@ async function issues(request, path, origin = '') {
 
 /**
  * The tickets the board shows: its backlog, or its active sprint. A board
- * without sprints (Kanban) gives its own tickets.
+ * without sprints (Kanban, which Jira answers with a 400) or without an
+ * active one gives its own tickets. Any other failure to read the sprints is
+ * a failure: falling back would import the whole board in its place.
  * @param {Request} request
  * @param {Board} board
  * @returns {Promise<Ticket[] | null>} null when Jira refused the read
@@ -99,7 +102,10 @@ export async function readBoard(request, board) {
   const base = `/rest/agile/1.0/board/${board.id}`;
   if (board.backlog) return issues(request, `${base}/backlog`, board.origin);
   const sprints = await request(`${base}/sprint?state=active`);
-  const active = record(list(record(sprints.body).values)[0]).id;
+  const values = record(sprints.body).values;
+  if (sprints.status === 200 && !Array.isArray(values)) return null;
+  if (sprints.status !== 200 && sprints.status !== 400) return null;
+  const active = record(list(values)[0]).id;
   if (sprints.status === 200 && typeof active === 'number') {
     return issues(request, `/rest/agile/1.0/sprint/${active}/issue`, board.origin);
   }
@@ -116,22 +122,25 @@ function numberField(value) {
 /**
  * The fields that may hold the points. The board says which one it estimates
  * with; when it does not, the number fields named after story points; when
- * that is not exactly one, every number field, for the user to choose once.
+ * that is not exactly one, every number field, for the user to choose.
+ * `identified` is false in that last case: no field may then be written
+ * before the user names one, since a number field picked by default can hold
+ * anything else.
  * @param {Request} request
  * @param {Board} board
- * @returns {Promise<Field[]>}
+ * @returns {Promise<{ fields: Field[], identified: boolean }>}
  */
 export async function pointsFields(request, board) {
   const configuration = await request(`/rest/agile/1.0/board/${board.id}/configuration`);
   const estimation = record(record(configuration.body).estimation);
   const { fieldId, displayName } = record(estimation.field);
   if (configuration.status === 200 && estimation.type === 'field' && typeof fieldId === 'string') {
-    return [{ id: fieldId, name: typeof displayName === 'string' ? displayName : fieldId }];
+    return { fields: [{ id: fieldId, name: typeof displayName === 'string' ? displayName : fieldId }], identified: true };
   }
   const all = await request('/rest/api/3/field');
   const numbers = list(all.body).map(numberField).filter((field) => field !== null);
   const named = numbers.filter((field) => /story.?points?/i.test(field.name));
-  return named.length === 1 ? named : numbers;
+  return named.length === 1 ? { fields: named, identified: true } : { fields: numbers, identified: false };
 }
 
 /**
