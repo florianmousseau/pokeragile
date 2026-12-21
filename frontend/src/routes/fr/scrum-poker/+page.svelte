@@ -101,7 +101,7 @@
 
     <h2>PokerAgile en bref</h2>
     <ul>
-    <li><strong>Prix</strong>&nbsp;: gratuit. Il n'existe pas d'offre payante ni de limite de participants par salle.</li>
+    <li><strong>Prix</strong>&nbsp;: gratuit. Il n'existe pas d'offre payante. Une salle compte jusqu'à 50&nbsp;places.</li>
     <li><strong>Compte</strong>&nbsp;: aucun. Un nom suffit pour rejoindre une salle.</li>
     <li><strong>Code source</strong>&nbsp;: publié sur <a href="https://github.com/florianmousseau/pokeragile" rel="noopener noreferrer">GitHub</a> sous licence MIT.</li>
     <li><strong>Données</strong>&nbsp;: les salles vivent en mémoire sur un serveur à Gravelines, en France, et sont supprimées 24 heures après la dernière activité.</li>

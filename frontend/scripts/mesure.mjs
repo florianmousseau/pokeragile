@@ -388,6 +388,8 @@ const NIENT_LA_BALISE = [
   "nenhum script mede a sua visita",
   "nenhum script de terceiros",
   "sem um único script",
+  "sin scripts de terceros",
+  "sem scripts de terceiros",
 ];
 for (const chemin of livres.filter((c) => !/\.test\.ts$/.test(c))) {
   const texte = flat(lire(chemin)).toLowerCase();
