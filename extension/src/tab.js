@@ -4,14 +4,17 @@
  * session of the page, and a read of what the room page kept.
  */
 
+import { LINEAR_API } from './linear.js';
+
 const api = globalThis.browser ?? globalThis.chrome;
 
 /** Runs in the tracker tab. Self-contained: the browser serializes it. */
 async function call(path, init) {
+  const jira = path.startsWith('/');
   const response = await fetch(path, {
     ...init,
-    credentials: 'same-origin',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Atlassian-Token': 'no-check' },
+    credentials: jira ? 'same-origin' : 'include',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(jira && { 'X-Atlassian-Token': 'no-check' }) },
   });
   const text = await response.text();
   try {
@@ -21,9 +24,9 @@ async function call(path, init) {
   }
 }
 
-/** The `request` of `jira.js`, run in this tab. Only the REST API of the tab's own site is reachable. */
+/** The `request` of a tracker, run in this tab. Only the REST API of the tab's own site and the API of Linear are reachable. */
 export const requestIn = (tabId) => async (path, init) => {
-  if (!path.startsWith('/rest/')) throw new Error('not a REST path');
+  if (!path.startsWith('/rest/') && path !== LINEAR_API) throw new Error('not a tracker API');
   try {
     const [{ result }] = await api.scripting.executeScript({ target: { tabId }, func: call, args: [path, init ?? {}] });
     return result ?? { status: 0, body: null };
