@@ -299,11 +299,12 @@ describe('the package', () => {
       const source = read(file);
       expect(source, file).not.toMatch(/<script(?![^>]*src="popup\.js")|import\s*\(|eval\(|new Function|XMLHttpRequest|WebSocket|sendBeacon/);
       const addresses = source.match(/https?:\/\/[^\s'"`<>)]+/g) ?? [];
-      expect(addresses.filter((address) => address !== 'https://pokeragile.com'), file).toEqual([]);
+      const known = ['https://pokeragile.com', 'https://linear.app', 'https://linear.app/', 'https://client-api.linear.app/graphql'];
+      expect(addresses.filter((address) => !known.includes(address)), file).toEqual([]);
     }
-    // The one `fetch` of the package runs in the clicked tab, on a path of that tab's own site.
+    // The one `fetch` of the package runs in the clicked tab, on that tab's own site or on the API of Linear.
     expect(files.filter((file) => read(file).includes('fetch('))).toEqual(['src/tab.js']);
-    expect(read('src/tab.js')).toContain("if (!path.startsWith('/rest/')) throw");
+    expect(read('src/tab.js')).toContain("if (!path.startsWith('/rest/') && path !== LINEAR_API) throw");
   });
 });
 
