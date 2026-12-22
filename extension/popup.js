@@ -1,7 +1,7 @@
-import { boardAddressOf, boardOf, pointsFields, readBoard, writePoints } from './src/jira.js';
 import { historyKey, keptEstimates, newRoomId, pendingOf, roomAddress, roomOf, storedWithout } from './src/room.js';
 import { activeTab, forget, forgetOlder, openTab, recall, remember, requestIn, storedIn } from './src/tab.js';
-import { counted, wordsOf } from './src/words.js';
+import { trackerName, trackerOf } from './src/trackers.js';
+import { counted, named, wordsOf } from './src/words.js';
 
 /** The estimates read in a room, waiting for the click on the tracker. */
 const PENDING = 'pending';
@@ -54,10 +54,11 @@ async function showRoom(tab, roomId) {
     return;
   }
   await remember({ [PENDING]: { stored: pending, board, kept: Date.now() } });
-  add('p', counted(words.kept, kept.length));
+  const site = trackerName(kept[0].url);
+  add('p', named(counted(words.kept, kept.length), site));
   const listing = add('ul', '');
   for (const { key, estimate } of kept) line(listing, key, estimate);
-  if (board) button(words.backToBoard, () => openTab(board));
+  if (board) button(named(words.backToBoard, site), () => openTab(board));
 }
 
 /** Drops the estimates of the tracker just written, keeps those of any other. */
@@ -68,7 +69,7 @@ async function keepOthers(pending, origin) {
 }
 
 /** On a board, with estimates waiting: list them, and write on confirmation only. */
-async function showWrite(request, board, pending) {
+async function showWrite(request, { tracker, board }, pending) {
   if (typeof pending.kept === 'number' && Date.now() - pending.kept > PENDING_DAYS * 86_400_000) {
     await forget(PENDING);
     return;
@@ -76,24 +77,26 @@ async function showWrite(request, board, pending) {
   const kept = keptEstimates(pending.stored, board.origin);
   if (kept.length === 0) return;
   // A field belongs to a board: estimates from another board of the same site wait for it.
-  const from = typeof pending.board === 'string' ? boardOf(pending.board) : null;
+  const from = typeof pending.board === 'string' ? tracker.boardOf(pending.board) : null;
   if (from && (from.origin !== board.origin || from.id !== board.id)) {
-    add('p', words.otherBoard);
-    button(words.backToBoard, () => openTab(pending.board));
+    add('p', named(words.otherBoard, tracker.name));
+    button(named(words.backToBoard, tracker.name), () => openTab(pending.board));
     return;
   }
-  const estimates = kept.filter((story) => story.points !== null);
-  add('p', words.toWrite);
+  const fits = (points) => points !== null && tracker.accepts(points);
+  const estimates = kept.filter(({ points }) => fits(points));
+  add('p', named(words.toWrite, tracker.name));
   const listing = add('ul', '');
   const lines = new Map();
   for (const { key, estimate, points } of kept) {
-    const item = line(listing, key, points === null ? `${estimate} (${words.leftOut})` : estimate, points === null);
+    const item = line(listing, key, fits(points) ? estimate : `${estimate} (${points === null ? words.leftOut : words.notHeld})`, !fits(points));
     lines.set(key, item.lastChild);
   }
   const choice = `field:${board.origin}:${board.id}`;
-  const { fields, identified } = await pointsFields(request, board);
+  const { fields, identified, refused } = await tracker.pointsFields(request, board);
   if (fields.length === 0) {
-    add('p', words.noField);
+    const none = tracker.name === 'Linear' ? words.estimatesOff : words.noField;
+    add('p', refused ? named(words.refused, tracker.name) : none);
     return;
   }
   // A field the board does not name is written only once the user chose it.
@@ -127,9 +130,12 @@ async function showWrite(request, board, pending) {
   if (estimates.length > 0) {
     confirm = button(counted(words.confirm, estimates.length), async () => {
       if (!field) return;
-      const written = await writePoints(request, field, estimates.map(({ key, points }) => ({ key, points })));
-      for (const { key, status } of written) {
-        lines.get(key).textContent = status === 204 ? words.written : counted(words.notWritten, status);
+      const written = await tracker.writePoints(request, field, estimates.map(({ key, points }) => ({ key, points })));
+      const asked = new Map(estimates.map(({ key, points }) => [key, points]));
+      for (const { key, status, points } of written) {
+        const moved = points !== undefined && points !== asked.get(key);
+        const done = moved ? counted(words.rounded, points) : words.written;
+        lines.get(key).textContent = status === 204 ? done : named(counted(words.notWritten, status), tracker.name);
       }
       if (written.every(({ status }) => status === 204)) await keepOthers(pending, board.origin);
     });
@@ -142,17 +148,17 @@ async function showWrite(request, board, pending) {
 }
 
 /** On a board: open a room with its tickets. */
-async function showOpen(request, board, address) {
+async function showOpen(request, { tracker, board }, address) {
   const status = add('p', words.reading);
-  const tickets = await readBoard(request, board);
+  const tickets = await tracker.readBoard(request, board);
   if (tickets === null || tickets.length === 0) {
-    status.textContent = tickets === null ? words.refused : words.noTicket;
+    status.textContent = tickets === null ? named(words.refused, tracker.name) : words.noTicket;
     return;
   }
   status.remove();
   button(counted(words.open, tickets.length), async () => {
     const roomId = newRoomId();
-    await remember({ [`board:${roomId}`]: { address: boardAddressOf(address), keys: tickets.map(({ key }) => key), le: Date.now() } });
+    await remember({ [`board:${roomId}`]: { address: tracker.boardAddressOf(address), keys: tickets.map(({ key }) => key), le: Date.now() } });
     await openTab(roomAddress(roomId, tickets));
     globalThis.close();
   });
@@ -164,12 +170,12 @@ async function show() {
   const address = tab?.url ?? '';
   const roomId = roomOf(address);
   if (roomId) return showRoom(tab, roomId);
-  const board = boardOf(address);
-  if (!board) return void add('p', words.elsewhere);
+  const shown = trackerOf(address);
+  if (!shown) return void add('p', words.elsewhere);
   const request = requestIn(tab.id);
   const pending = await recall(PENDING);
-  if (pending) await showWrite(request, board, pending);
-  await showOpen(request, board, address);
+  if (pending) await showWrite(request, shown, pending);
+  await showOpen(request, shown, address);
 }
 
 void show();

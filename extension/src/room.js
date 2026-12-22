@@ -4,7 +4,7 @@
  * are the ones the room page keeps in the browser.
  *
  * @typedef {{ key?: string, url?: string, title: string }} Ticket
- * @typedef {{ key: string, title: string, estimate: string, points: number | null }} Kept
+ * @typedef {{ key: string, url: string, title: string, estimate: string, points: number | null }} Kept
  */
 
 export const SITE = 'https://pokeragile.com';
@@ -45,6 +45,9 @@ export function roomOf(address) {
 
 const HALF = '½';
 
+/** What comes before the key in the address of a ticket: Jira, then Linear. */
+const TICKET_PATHS = ['/browse/', '/issue/'];
+
 /**
  * The number a card stands for, or null when it is not one (a size, a question mark).
  * @param {string} card
@@ -73,9 +76,9 @@ export function keptEstimates(stored, origin) {
   for (const story of Array.isArray(parsed) ? parsed : []) {
     const { key, url, title, estimate } = story ?? {};
     if (typeof key !== 'string' || typeof estimate !== 'string' || !estimate) continue;
-    if (typeof url !== 'string' || !url.endsWith(`/browse/${key}`)) continue;
-    if (origin !== null && url !== `${origin}/browse/${key}`) continue;
-    kept.push({ key, title: typeof title === 'string' ? title : '', estimate, points: pointsOf(estimate) });
+    if (typeof url !== 'string' || !TICKET_PATHS.some((path) => url.endsWith(path + key))) continue;
+    if (origin !== null && !TICKET_PATHS.some((path) => url === origin + path + key)) continue;
+    kept.push({ key, url, title: typeof title === 'string' ? title : '', estimate, points: pointsOf(estimate) });
   }
   return kept;
 }
