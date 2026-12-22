@@ -23,7 +23,7 @@ repository.
 | Jira tab | `GET /rest/agile/1.0/board/{id}/sprint?state=active`, `/sprint/{id}/issue`, `/board/{id}/backlog`, `/board/{id}/issue` | key and title of the tickets to estimate |
 | Jira tab | `GET /rest/agile/1.0/board/{id}/configuration`, `GET /rest/api/3/field` | the field that holds the points |
 | Jira tab | `PUT /rest/api/3/issue/{key}` with the points field alone | after confirmation, one per ticket |
-| Linear tab | `POST https://client-api.linear.app/graphql`, queries `issues` and `teams` | identifier and title of the open issues, and whether the team estimates |
+| Linear tab | `POST https://client-api.linear.app/graphql`, queries `issues` and `teams` | identifier and title of the open issues, the workspace, and whether the team estimates |
 | Linear tab | the same address, mutation `issueUpdate` with `estimate` alone | after confirmation, one per issue |
 | Room tab | the room's entry in the page's `localStorage` | key and estimate of each story |
 
@@ -34,8 +34,9 @@ own. The tickets reach the room in the address fragment, which browsers do not
 send.
 
 Linear holds whole estimates and moves each one to the nearest value of the
-team's scale. The extension reads back what Linear kept and shows it when it
-differs from the card.
+team's scale. The extension says so before the write, then shows the value Linear
+kept when it differs from the card. It reads and writes nothing when the session
+answers for another workspace than the one on screen.
 
 Jira and Linear have been tested against simulated answers, not yet on a live
 workspace. The Linear queries were checked against its public schema on

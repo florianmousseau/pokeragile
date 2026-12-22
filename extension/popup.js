@@ -96,7 +96,7 @@ async function showWrite(request, { tracker, board }, pending) {
   const { fields, identified, refused } = await tracker.pointsFields(request, board);
   if (fields.length === 0) {
     const none = tracker.name === 'Linear' ? words.estimatesOff : words.noField;
-    add('p', refused ? named(words.refused, tracker.name) : none);
+    add('p', refused ? words.refusedLinear : none);
     return;
   }
   // A field the board does not name is written only once the user chose it.
@@ -128,9 +128,10 @@ async function showWrite(request, { tracker, board }, pending) {
     add('p', `${words.field} ${field.name}`);
   }
   if (estimates.length > 0) {
+    if (tracker.name === 'Linear') add('p', words.scale);
     confirm = button(counted(words.confirm, estimates.length), async () => {
       if (!field) return;
-      const written = await tracker.writePoints(request, field, estimates.map(({ key, points }) => ({ key, points })));
+      const written = await tracker.writePoints(request, field, estimates.map(({ key, points }) => ({ key, points })), board);
       const asked = new Map(estimates.map(({ key, points }) => [key, points]));
       for (const { key, status, points } of written) {
         const moved = points !== undefined && points !== asked.get(key);
@@ -152,7 +153,8 @@ async function showOpen(request, { tracker, board }, address) {
   const status = add('p', words.reading);
   const tickets = await tracker.readBoard(request, board);
   if (tickets === null || tickets.length === 0) {
-    status.textContent = tickets === null ? named(words.refused, tracker.name) : words.noTicket;
+    const refused = tracker.name === 'Linear' ? words.refusedLinear : words.refused;
+    status.textContent = tickets === null ? refused : words.noTicket;
     return;
   }
   status.remove();

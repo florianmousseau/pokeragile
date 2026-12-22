@@ -66,10 +66,22 @@ function dataOf({ status, body }) {
   return status === 200 && errors === undefined && data ? record(data) : null;
 }
 
+/**
+ * Whether an answer comes from the workspace on screen. Someone signed in to
+ * two of them may be answered by the other, where the same key names another issue.
+ * @param {Record<string, unknown> | null} data
+ * @param {Board} board
+ */
+function fromWorkspace(data, { origin }) {
+  const { urlKey } = record(data?.organization);
+  return typeof urlKey === 'string' && origin.toLowerCase() === `${SITE}/${urlKey.toLowerCase()}`;
+}
+
 /** @param {Request} request @param {string} query @param {object} variables */
 const ask = (request, query, variables) => request(LINEAR_API, { method: 'POST', body: JSON.stringify({ query, variables }) });
 
 const ISSUES = `query PokerAgileIssues($filter: IssueFilter, $first: Int, $after: String) {
+  organization { urlKey }
   issues(filter: $filter, first: $first, after: $after) {
     nodes { identifier title }
     pageInfo { hasNextPage endCursor }
@@ -96,6 +108,7 @@ export async function readBoard(request, board) {
   let after = null;
   while (tickets.length < MAX_TICKETS) {
     const data = dataOf(await ask(request, ISSUES, { filter: filterOf(board), first: PAGE, after }));
+    if (!fromWorkspace(data, board)) return null;
     const { nodes, pageInfo } = record(data?.issues);
     // An answer without its list is not an empty view.
     if (!Array.isArray(nodes)) return null;
@@ -113,6 +126,7 @@ export async function readBoard(request, board) {
 }
 
 const TEAM = `query PokerAgileTeam($key: String!) {
+  organization { urlKey }
   teams(filter: { key: { eq: $key } }, first: 1) { nodes { issueEstimationType } }
 }`;
 
@@ -124,6 +138,7 @@ const TEAM = `query PokerAgileTeam($key: String!) {
  */
 export async function pointsFields(request, board) {
   const data = dataOf(await ask(request, TEAM, { key: board.id }));
+  if (!fromWorkspace(data, board)) return { fields: [], identified: false, refused: true };
   const { nodes } = record(data?.teams);
   const type = record(Array.isArray(nodes) ? nodes[0] : null).issueEstimationType;
   if (typeof type !== 'string') return { fields: [], identified: false, refused: true };
@@ -145,9 +160,12 @@ const WRITE = `mutation PokerAgileEstimate($id: String!, $estimate: Int!) {
  * @param {Request} request
  * @param {Field} _field
  * @param {Estimate[]} estimates
+ * @param {Board} board its workspace is checked again before the first write
  * @returns {Promise<Written[]>}
  */
-export async function writePoints(request, _field, estimates) {
+export async function writePoints(request, _field, estimates, board) {
+  const { refused } = await pointsFields(request, board);
+  if (refused) return estimates.map(({ key }) => ({ key, status: 403 }));
   /** @type {Written[]} */
   const written = [];
   for (const { key, points } of estimates) {
