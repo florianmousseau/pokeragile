@@ -119,6 +119,32 @@
       stay hidden until the reveal, the integration costs more than it returns.
     </p>
 
+    <h2>Scrum Poker Online, line by line</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Scrum Poker Online</th><th>PokerAgile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Room without an account</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Your own card values</td><td>With a free account</td><td>Yes, no account</td></tr>
+          <tr><td>Voting timer</td><td>Premium, 40 USD a year</td><td>Yes</td></tr>
+          <tr><td>Average and median</td><td>Premium</td><td>Yes</td></tr>
+          <tr><td>Room without ads</td><td>Premium of the room owner</td><td>Yes</td></tr>
+          <tr><td>Same room for every meeting</td><td>Premium</td><td>Yes, from its saved link</td></tr>
+          <tr><td>Estimates exported as CSV</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Languages</td><td>6, Italian included</td><td>5, no Italian</td></tr>
+          <tr><td>Built-in Jira integration</td><td>No</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">
+      Read on December 22, 2026 on the
+      <a href="https://www.scrumpoker-online.org/en/pricing/" rel="noopener noreferrer nofollow">pricing</a>
+      and <a href="https://www.scrumpoker-online.org/en/features/" rel="noopener noreferrer nofollow">features</a>
+      pages of Scrum Poker Online.
+    </p>
+
     <h2>The tools people compare us with</h2>
     <p>
       To compare for yourself, the most common alternatives are Planning Poker Online, PlanITpoker,
@@ -208,6 +234,8 @@
     border-radius: 4px;
     background: var(--color-surface);
   }
+
+  .source { font-size: 0.875rem; color: var(--color-text-muted); }
 
   .cta {
     margin-top: 2.5rem;
