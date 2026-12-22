@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.91] - 2026-12-22
+
+- feat(extension): read a Linear cycle or backlog and write the estimates back (#559)
+
 ## [0.0.90] - 2026-12-21
 
 - fix(content): state the 50 seat limit and the Turnstile script (#556)
