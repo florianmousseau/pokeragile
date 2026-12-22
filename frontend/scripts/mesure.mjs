@@ -377,6 +377,7 @@ const NIENT_LA_BALISE = [
   "without a single script",
   "aucun script ne mesure votre visite",
   "aucun script tiers",
+  "vous n'en trouverez aucun",
   "pas de script de mesure",
   "sans le moindre script",
   "kein skript misst hier",

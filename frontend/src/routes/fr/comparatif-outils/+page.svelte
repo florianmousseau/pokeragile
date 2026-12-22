@@ -50,7 +50,8 @@
       Une régie publicitaire, un outil d'analyse ou une police distante voient chaque visite, et
       pour un employeur européen, chacun est un transfert à documenter.
       <strong>À vérifier</strong>&nbsp;: outils de développement du navigateur, onglet Réseau, rechargez.
-      Chaque domaine qui n'est pas celui du site est un tiers. Faites-le ici et vous n'en trouverez aucun.
+      Chaque domaine qui n'est pas celui du site est un tiers. Faites-le ici et le seul est
+      challenges.cloudflare.com, la vérification Cloudflare Turnstile, chargée après un geste.
     </p>
 
     <h2>4. L'accessibilité réelle, pas la mention</h2>
