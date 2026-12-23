@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -351,7 +352,7 @@ func TestGetEstimates_ListsKeptEstimatesAndAMarkdownTable(t *testing.T) {
 		t.Fatalf("expected %d stories, got %+v", len(want), out.Stories)
 	}
 	for i, w := range want {
-		if out.Stories[i] != w {
+		if !reflect.DeepEqual(out.Stories[i], w) {
 			t.Errorf("story %d: got %+v, want %+v", i, out.Stories[i], w)
 		}
 	}
@@ -374,7 +375,7 @@ func TestGetEstimates_ReturnsTheKeyAndTheLinkOfATicket(t *testing.T) {
 	var out estimatesOut
 	call(t, cs, "get_estimates", map[string]any{"room": "team42"}, &out)
 	want := estimate{Key: "PAY-12", URL: "https://acme.atlassian.net/browse/PAY-12", Title: "Refund by card", Estimate: "5", OnTable: true}
-	if len(out.Stories) != 2 || out.Stories[0] != want {
+	if len(out.Stories) != 2 || !reflect.DeepEqual(out.Stories[0], want) {
 		t.Fatalf("unexpected stories: %+v", out.Stories)
 	}
 	table := "| # | Key | Story | Estimate |\n| --- | --- | --- | --- |\n| 1 | PAY-12 | Refund by card | 5 |\n| 2 |  | No ticket |  |\n"
@@ -632,6 +633,82 @@ func TestInstructions_WriteBackOnlyKeptAndUnambiguousEstimates(t *testing.T) {
 	for _, want := range []string{"only a story whose estimate is not empty", "none whose title\ntwo stories share"} {
 		if !strings.Contains(instructions, want) {
 			t.Errorf("the instructions no longer say %q", want)
+		}
+	}
+}
+
+func TestVote_DeclaresAReadinessShownAtTheReveal(t *testing.T) {
+	rm, cs, seat := seatIn42(t)
+	var voted stateOut
+	res := call(t, cs, "vote", map[string]any{"room": "team42", "seat": seat, "card": "8",
+		"reason": "No access to the billing sandbox.", "readiness": "missing"}, &voted)
+	if res.IsError {
+		t.Fatalf("unexpected refusal: %s", errorText(res))
+	}
+	for _, p := range voted.State.Players {
+		if p.Readiness != "" {
+			t.Fatalf("%s shows %q before the reveal", p.Name, p.Readiness)
+		}
+	}
+	rm.Show("p1", room.AnyRound)
+	var read stateOut
+	call(t, cs, "get_room", map[string]any{"room": "team42"}, &read)
+	for _, p := range read.State.Players {
+		if p.AI && p.Readiness != room.ReadinessMissing {
+			t.Fatalf("expected the readiness after the reveal, got %q", p.Readiness)
+		}
+	}
+}
+
+func TestVote_AnUnknownReadinessIsAnError(t *testing.T) {
+	rm, cs, seat := seatIn42(t)
+	res := call(t, cs, "vote", map[string]any{"room": "team42", "seat": seat, "card": "8", "readiness": "probably"}, nil)
+	if got := errorText(res); !strings.Contains(got, `"ready" or "missing"`) {
+		t.Fatalf("expected an error naming the two values, got %q", got)
+	}
+	for _, p := range rm.Snapshot().Players {
+		if p.AI && p.Vote != "" {
+			t.Fatal("the refused vote was recorded")
+		}
+	}
+}
+
+func TestGetEstimates_ReturnsTheAssigneeAndWhatAssistantsDeclared(t *testing.T) {
+	rm, cs, seat := seatIn42(t)
+	rm.AddStories("p1", "CSV export\nLogin")
+	call(t, cs, "vote", map[string]any{"room": "team42", "seat": seat, "card": "5", "readiness": "ready"}, nil)
+	rm.Show("p1", room.AnyRound)
+	rm.Estimate("p1", "5", room.AnyRound)
+
+	var before estimatesOut
+	call(t, cs, "get_estimates", map[string]any{"room": "team42"}, &before)
+	if before.Stories[0].Assignee != "" || strings.Contains(before.Markdown, "Assignee") {
+		t.Fatalf("assigned before the host said so: %+v", before.Stories[0])
+	}
+	if err := rm.Assign("p1", 0, room.AssigneeAgent); err != nil {
+		t.Fatal(err)
+	}
+
+	var out estimatesOut
+	call(t, cs, "get_estimates", map[string]any{"room": "team42"}, &out)
+	want := estimate{Title: "CSV export", Estimate: "5", OnTable: true, Assignee: "agent",
+		Declared: []room.Declared{{Name: "Claude", Readiness: "ready"}}}
+	if !reflect.DeepEqual(out.Stories[0], want) {
+		t.Fatalf("got %+v, want %+v", out.Stories[0], want)
+	}
+	if out.Stories[1].Assignee != "" || out.Stories[1].Declared != nil {
+		t.Fatalf("the other story carries a mark: %+v", out.Stories[1])
+	}
+	table := "| # | Story | Estimate | Assignee |\n| --- | --- | --- | --- |\n| 1 | CSV export | 5 | agent |\n| 2 | Login |  |  |\n"
+	if out.Markdown != table {
+		t.Fatalf("unexpected table:\n%s", out.Markdown)
+	}
+}
+
+func TestInstructions_TellTheAssistantToDeclareAndToReadTheAssignee(t *testing.T) {
+	for _, word := range []string{`"readiness"`, `"ready"`, `"missing"`, `"assignee"`, "host alone"} {
+		if !strings.Contains(instructions, word) {
+			t.Errorf("the instructions do not say %s", word)
 		}
 	}
 }

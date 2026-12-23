@@ -9,11 +9,13 @@ import { chunkLines, jsonLength } from '#lib/export.ts';
 const MAX_STORY_LENGTH = 200;
 import { deviceStorage, forgetSeat, historyKey, loadSeat, saveSeat, tabStorage } from '#lib/seat.ts';
 
-export type Player = { id: string; name: string; vote: string; observer: boolean; ai?: boolean; reason?: string };
+export type Player = { id: string; name: string; vote: string; observer: boolean; ai?: boolean; reason?: string; readiness?: string };
 /** What a delivered story cost: numbers only. */
 export type Actual = { files: number; added: number; removed: number; tests: number; minutes: number };
 export type Reference = { card: string; title: string };
-export type Story = { key?: string; url?: string; title: string; estimate: string; actual?: Actual; looksLike?: string };
+/** What one assistant said of a story at its reveal. */
+export type Declared = { name: string; readiness: string };
+export type Story = { key?: string; url?: string; title: string; estimate: string; actual?: Actual; looksLike?: string; assignee?: string; declared?: Declared[] };
 /** One card the results were computed on, frozen at the reveal. */
 export type RevealedVote = { id: string; name: string; vote: string };
 // votes: absent from a server not yet updated.
