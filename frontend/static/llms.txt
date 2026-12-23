@@ -53,6 +53,13 @@ The Fibonacci sequence (1, 2, 3, 5, 8, 13, 21) models growing uncertainty: the l
 - [Velocite Scrum (FR)](https://pokeragile.com/fr/velocite) - French article: definition and calculation
 - [Definition of Done (FR)](https://pokeragile.com/fr/definition-of-done) - French article: definition and example
 - [Sprint planning (FR)](https://pokeragile.com/fr/sprint-planning) - French article: agenda, timebox, sprint goal
+- [Scrum (FR)](https://pokeragile.com/fr/scrum) - French article: definition, the team, the five events and the three artifacts
+- [Methode agile (FR)](https://pokeragile.com/fr/methode-agile) - French article: the 2001 Manifesto, its values and principles, Scrum, Kanban and XP
+- [Kanban vs Scrum (FR)](https://pokeragile.com/fr/kanban-vs-scrum) - French article: differences, comparison table, how to choose
+- [Product Owner (FR)](https://pokeragile.com/fr/product-owner) - French article: accountabilities, backlog ordering, product owner and product manager
+- [Scrum Master (FR)](https://pokeragile.com/fr/scrum-master) - French article: services to the team, the Product Owner and the organisation
+- [Daily Scrum (FR)](https://pokeragile.com/fr/daily-scrum) - French article: purpose, 15 minutes, who attends, common drifts
+- [Backlog refinement (FR)](https://pokeragile.com/fr/backlog-refinement) - French article: what refinement is, a one-hour session, splitting a story
 - [RACI matrix](https://pokeragile.com/raci-matrix) - The four letters, the rules, three filled examples (software project, Scrum sprint, product launch), the RASCI, RACI-VS, DACI and RAPID variants, and a matrix to fill in on the page with CSV and Markdown export
 - [Matrice RACI (FR)](https://pokeragile.com/fr/matrice-raci) - French version
 - [Scrum poker online](https://pokeragile.com/scrum-poker) - Scrum poker, planning poker and pointing poker as one technique, how a round goes, the card decks, what the room shows at the reveal

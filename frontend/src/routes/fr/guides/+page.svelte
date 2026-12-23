@@ -40,9 +40,16 @@
     </ul>
     <h2>Scrum</h2>
     <ul>
+      <li><a href="/fr/scrum">Scrum&nbsp;: définition, équipe, événements et artefacts</a></li>
+      <li><a href="/fr/methode-agile">Méthode agile&nbsp;: le Manifeste, ses valeurs et ses principes</a></li>
+      <li><a href="/fr/kanban-vs-scrum">Kanban ou Scrum&nbsp;: les différences et comment choisir</a></li>
       <li><a href="/fr/user-story">User story&nbsp;: définition, format et exemples</a></li>
       <li><a href="/fr/sprint-planning">Sprint planning&nbsp;: déroulé, durée et objectif</a></li>
       <li><a href="/fr/definition-of-done">Definition of Done&nbsp;: définition et exemple</a></li>
+      <li><a href="/fr/product-owner">Product Owner&nbsp;: rôle et responsabilités</a></li>
+      <li><a href="/fr/scrum-master">Scrum Master&nbsp;: rôle et responsabilités</a></li>
+      <li><a href="/fr/daily-scrum">Daily Scrum&nbsp;: but, durée et déroulé</a></li>
+      <li><a href="/fr/backlog-refinement">Backlog refinement&nbsp;: l'affinement du Product Backlog</a></li>
     </ul>
     <h2>Avec un assistant IA</h2>
     <ul>
