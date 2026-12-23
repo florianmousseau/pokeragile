@@ -41,8 +41,8 @@ Then ask the assistant to join the room the team shares and estimate the story, 
 | `join_room` | Takes a seat marked as an AI and returns a seat token. An AI never holds the host role. |
 | `get_room` | Reads the deck, the round, the story list and the one on the table, who voted, and the results once a person reveals them. |
 | `add_stories` | Appends story titles to the room's list, 100 stories of 200 characters at most. Refused when the host locked the room, as for any participant. |
-| `vote` | Votes one card of the deck with a short reason, both hidden until the reveal. |
-| `get_estimates` | Reads the story list with the estimate the team kept for each, as data and as a Markdown table. A story that came from a ticket carries its `key` and its `url`. |
+| `vote` | Votes one card of the deck with a short reason, both hidden until the reveal. May declare `readiness`: `ready` when the assistant could take the story, `missing` when it lacks something its reason names. No other value is accepted. |
+| `get_estimates` | Reads the story list with the estimate the team kept for each, as data and as a Markdown table. A story that came from a ticket carries its `key` and its `url`. A story the host marked carries its `assignee`, `agent` or `person`, and `declared` lists what each assistant said at its reveal. |
 | `report_actual` | Reports what a story the team estimated cost once delivered: files touched, lines added and removed, tests added, working time. Numbers only. The room then shows which card the delivered story looks like. |
 | `leave_room` | Gives the seat up. |
 
@@ -54,7 +54,7 @@ Vote on each one when it is on the table, with a one or two sentence reason.
 When I say we are done, write the estimates the team kept back to Linear.
 ```
 
-An assistant cannot reveal, start a round, choose the story on the table, keep an estimate, clear the list or remove anyone, and it sees nobody's vote before the reveal. Its reason shows under its name at the reveal. Nothing changes in a room nobody connects an assistant to. The endpoint is public, like the rooms, and asks for no account or key. PokerAgile calls no AI service. The assistant reads the room only because its user connected it.
+An assistant cannot reveal, start a round, choose the story on the table, keep an estimate, clear the list or remove anyone, and it sees nobody's vote before the reveal. Its reason shows under its name at the reveal, with what it declared. The host alone says who takes a kept story, an agent or a person: an assistant declares, it never assigns. Nothing changes in a room nobody connects an assistant to. The endpoint is public, like the rooms, and asks for no account or key. PokerAgile calls no AI service. The assistant reads the room only because its user connected it.
 
 ## The browser's built-in AI
 
