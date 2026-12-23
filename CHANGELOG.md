@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.93] - 2026-12-23
+
+- feat(extension): read a GitHub Project view and write the estimates back (#569)
+
 ## [0.0.92] - 2026-12-23
 
 - fix(room): name the two assignees AI agent and Human in the five languages (#566)
