@@ -71,3 +71,29 @@ func TestSweep_LeavesNoCommandToAClosedRoom(t *testing.T) {
 		t.Fatal("a swept room still handed a seat back")
 	}
 }
+
+func TestCreate_AFullServerReplacesTheRoomLeftForTheLongest(t *testing.T) {
+	s := NewWithLimit(3)
+	s.evictAfter = 0
+	busy, _ := s.GetOrCreate("busy", nil)
+	busy.Join("p1", "Alice", false)
+	for _, id := range []string{"older", "newer"} {
+		r, _ := s.GetOrCreate(id, nil)
+		r.Join("p1", "Bob", false)
+		r.Disconnect("p1")
+	}
+	if !s.CanHold("next") {
+		t.Fatal("a server with a room left behind says it is full")
+	}
+	if _, err := s.GetOrCreate("next", nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := s.Get("older"); ok {
+		t.Fatal("the room left for the longest was kept")
+	}
+	for _, id := range []string{"busy", "newer", "next"} {
+		if _, ok := s.Get(id); !ok {
+			t.Fatalf("room %q was closed", id)
+		}
+	}
+}

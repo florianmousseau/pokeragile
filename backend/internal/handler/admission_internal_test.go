@@ -72,12 +72,29 @@ func TestTheSourceIsTheTunnelHeaderOrTheRemoteHost(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 	r.Header.Set("CF-Connecting-IP", "2001:db8::1")
-	if got := sourceOf(r); got != "2001:db8::1" {
+	if got := sourceOf(r); got != "2001:db8::/64" {
 		t.Fatalf("got %q", got)
 	}
 	r.Header.Del("CF-Connecting-IP")
 	r.RemoteAddr = "pipe"
 	if got := sourceOf(r); got != "pipe" {
 		t.Fatalf("got %q", got)
+	}
+}
+
+func TestTheSourceOfAnIPv6CallerIsItsNetwork(t *testing.T) {
+	source := func(ip string) string {
+		r := httptest.NewRequest(http.MethodPost, "/rooms", nil)
+		r.Header.Set("CF-Connecting-IP", ip)
+		return sourceOf(r)
+	}
+	if source("2001:db8:1:2::1") != source("2001:db8:1:2:ffff::9") {
+		t.Fatal("two addresses of one /64 are two sources")
+	}
+	if source("2001:db8:1:2::1") == source("2001:db8:1:3::1") {
+		t.Fatal("two networks are one source")
+	}
+	if source("::ffff:203.0.113.7") != source("203.0.113.7") {
+		t.Fatal("one IPv4 address is two sources")
 	}
 }

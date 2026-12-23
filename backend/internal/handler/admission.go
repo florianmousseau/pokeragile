@@ -3,6 +3,7 @@ package handler
 import (
 	"net"
 	"net/http"
+	"net/netip"
 	"sync"
 	"time"
 )
@@ -19,6 +20,9 @@ const (
 	// it, and a full table refuses new sources rather than growing.
 	maxSources = 10_000
 )
+
+// tunnelHeader carries the address of the visitor.
+const tunnelHeader = "CF-Connecting-IP"
 
 type window struct {
 	start time.Time
@@ -73,13 +77,62 @@ func (a *admission) forgetExpired(now time.Time) {
 // Cloudflare tunnel, which sets CF-Connecting-IP on every request it carries
 // and overwrites one a client sends; a request without it comes from this
 // machine, the health walk included.
+//
+// An IPv6 caller is named by its /64: one subscriber holds the whole of it.
 func sourceOf(r *http.Request) string {
-	if ip := r.Header.Get("CF-Connecting-IP"); ip != "" {
-		return ip
+	if ip := r.Header.Get(tunnelHeader); ip != "" {
+		return networkOf(ip)
 	}
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
 		return r.RemoteAddr
 	}
-	return host
+	return networkOf(host)
+}
+
+func networkOf(ip string) string {
+	addr, err := netip.ParseAddr(ip)
+	if err != nil {
+		return ip
+	}
+	addr = addr.Unmap()
+	if addr.Is4() {
+		return addr.String()
+	}
+	return netip.PrefixFrom(addr.WithZone(""), 64).Masked().String()
+}
+
+// maxSocketsPerSource bounds the connections one address keeps open: a whole
+// company behind one address fits, a script holding thousands does not.
+const maxSocketsPerSource = 300
+
+// sockets counts the open connections of each source.
+type sockets struct {
+	mu   sync.Mutex
+	open map[string]int
+}
+
+func newSockets() *sockets {
+	return &sockets{open: make(map[string]int)}
+}
+
+// enter counts one more connection for source, or refuses it. leave gives it
+// back.
+func (s *sockets) enter(source string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.open[source] >= maxSocketsPerSource {
+		return false
+	}
+	s.open[source]++
+	return true
+}
+
+func (s *sockets) leave(source string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.open[source]--
+	if s.open[source] == 0 {
+		delete(s.open, source)
+	}
 }

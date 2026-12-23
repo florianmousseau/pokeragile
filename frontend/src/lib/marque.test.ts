@@ -26,6 +26,15 @@ describe('couleurCss', () => {
 });
 
 describe('marqueDe', () => {
+  it('reads a tag up to a bounded length', () => {
+    const tag = (n: number) => `<meta name="theme-color" ${' '.repeat(n)}content="#e30613">`;
+    expect(marqueDe(tag(1000), 'acme.fr').couleur).toBe('#e30613');
+    expect(marqueDe(tag(3000), 'acme.fr').couleur).toBeNull();
+    const link = (n: number) => `<link rel="manifest" ${' '.repeat(n)}href="/m.json">`;
+    expect(manifesteDe(link(1000), new URL('https://acme.fr'))).not.toBeNull();
+    expect(manifesteDe(link(3000), new URL('https://acme.fr'))).toBeNull();
+  });
+
   it('reads the declared colour and the site name', () => {
     const html = `<head><meta name="theme-color" content="#E30613"><meta property="og:site_name" content="Acme &amp; Fils"><title>Accueil | Acme</title></head>`;
     expect(marqueDe(html, 'www.acme.fr')).toEqual({ nom: 'Acme & Fils', couleur: '#e30613', site: 'www.acme.fr' });
