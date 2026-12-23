@@ -4,9 +4,9 @@
  */
 
 const en = {
-  elsewhere: 'Open a Jira sprint or backlog, or a Linear cycle or backlog, then click here.',
+  elsewhere: 'Open a Jira sprint or backlog, a view of a GitHub Project, or a Linear cycle or backlog, then click here.',
   reading: 'Reading the board',
-  refused: 'Jira did not give the tickets. Sign in to Jira, then click again.',
+  refused: '{site} did not give the tickets. Sign in to {site}, then click again.',
   refusedLinear: 'Linear did not give the issues of this workspace. Sign in to this workspace, then click again.',
   scale: 'Linear moves a number outside the scale of the team to the nearest one.',
   noTicket: 'No ticket to estimate on this board.',
@@ -17,6 +17,7 @@ const en = {
   toWrite: 'Estimates to write in {site}:',
   field: 'Points field:',
   noField: 'This Jira site has no number field to hold the points.',
+  noFieldGitHub: 'This GitHub Project has no number field to hold the points. Add one, then click again.',
   estimatesOff: 'This Linear team does not use estimates. Turn them on in the team settings, then click again.',
   chooseField: 'Choose the field that holds the points',
   confirm: 'Write {n} estimates',
@@ -32,9 +33,9 @@ const en = {
 
 /** @type {Words} */
 const fr = {
-  elsewhere: 'Ouvrez un sprint ou un backlog Jira, ou un cycle ou un backlog Linear, puis cliquez ici.',
+  elsewhere: 'Ouvrez un sprint ou un backlog Jira, une vue d’un Project GitHub, ou un cycle ou un backlog Linear, puis cliquez ici.',
   reading: 'Lecture du tableau',
-  refused: 'Jira n’a pas donné les tickets. Connectez-vous à Jira, puis cliquez de nouveau.',
+  refused: '{site} n’a pas donné les tickets. Connectez-vous à {site}, puis cliquez de nouveau.',
   refusedLinear: 'Linear n’a pas donné les tickets de cet espace. Connectez-vous à cet espace, puis cliquez de nouveau.',
   scale: 'Linear ramène un nombre hors de l’échelle de l’équipe au plus proche.',
   noTicket: 'Aucun ticket à estimer sur ce tableau.',
@@ -45,6 +46,7 @@ const fr = {
   toWrite: 'Estimations à écrire dans {site} :',
   field: 'Champ des points :',
   noField: 'Ce site Jira n’a aucun champ numérique pour les points.',
+  noFieldGitHub: 'Ce Project GitHub n’a aucun champ numérique pour les points. Ajoutez-en un, puis cliquez de nouveau.',
   estimatesOff: 'Cette équipe Linear n’utilise pas les estimations. Activez-les dans les réglages de l’équipe, puis cliquez de nouveau.',
   chooseField: 'Choisissez le champ qui porte les points',
   confirm: 'Écrire {n} estimations',
@@ -60,9 +62,9 @@ const fr = {
 
 /** @type {Words} */
 const es = {
-  elsewhere: 'Abra un sprint o un backlog de Jira, o un ciclo o un backlog de Linear, y haga clic aquí.',
+  elsewhere: 'Abra un sprint o un backlog de Jira, una vista de un Project de GitHub, o un ciclo o un backlog de Linear, y haga clic aquí.',
   reading: 'Leyendo el tablero',
-  refused: 'Jira no ha dado los tickets. Inicie sesión en Jira y haga clic de nuevo.',
+  refused: '{site} no ha dado los tickets. Inicie sesión en {site} y haga clic de nuevo.',
   refusedLinear: 'Linear no ha dado los tickets de este espacio. Inicie sesión en este espacio y haga clic de nuevo.',
   scale: 'Linear lleva un número fuera de la escala del equipo al más cercano.',
   noTicket: 'Ningún ticket por estimar en este tablero.',
@@ -73,6 +75,7 @@ const es = {
   toWrite: 'Estimaciones por escribir en {site}:',
   field: 'Campo de puntos:',
   noField: 'Este sitio de Jira no tiene ningún campo numérico para los puntos.',
+  noFieldGitHub: 'Este Project de GitHub no tiene ningún campo numérico para los puntos. Añada uno y haga clic de nuevo.',
   estimatesOff: 'Este equipo de Linear no usa estimaciones. Actívelas en los ajustes del equipo y haga clic de nuevo.',
   chooseField: 'Elija el campo que guarda los puntos',
   confirm: 'Escribir {n} estimaciones',
@@ -88,9 +91,9 @@ const es = {
 
 /** @type {Words} */
 const de = {
-  elsewhere: 'Öffnen Sie einen Jira-Sprint, einen Linear-Zyklus oder ein Backlog und klicken Sie dann hier.',
+  elsewhere: 'Öffnen Sie einen Jira-Sprint, einen Linear-Zyklus, ein Backlog oder eine Ansicht eines GitHub Projects und klicken Sie dann hier.',
   reading: 'Board wird gelesen',
-  refused: 'Jira hat die Tickets nicht geliefert. Melden Sie sich bei Jira an und klicken Sie erneut.',
+  refused: '{site} hat die Tickets nicht geliefert. Melden Sie sich bei {site} an und klicken Sie erneut.',
   refusedLinear: 'Linear hat die Tickets dieses Workspace nicht geliefert. Melden Sie sich bei diesem Workspace an und klicken Sie erneut.',
   scale: 'Linear setzt eine Zahl außerhalb der Skala des Teams auf den nächsten Wert.',
   noTicket: 'Kein Ticket zu schätzen auf diesem Board.',
@@ -101,6 +104,7 @@ const de = {
   toWrite: 'Schätzungen für {site}:',
   field: 'Punktefeld:',
   noField: 'Diese Jira-Site hat kein Zahlenfeld für die Punkte.',
+  noFieldGitHub: 'Dieses GitHub Project hat kein Zahlenfeld für die Punkte. Legen Sie eines an und klicken Sie erneut.',
   estimatesOff: 'Dieses Linear-Team nutzt keine Schätzungen. Schalten Sie sie in den Team-Einstellungen ein und klicken Sie erneut.',
   chooseField: 'Wählen Sie das Feld für die Punkte',
   confirm: '{n} Schätzungen schreiben',
@@ -116,9 +120,9 @@ const de = {
 
 /** @type {Words} */
 const pt = {
-  elsewhere: 'Abra um sprint ou um backlog do Jira, ou um ciclo ou um backlog do Linear, e clique aqui.',
+  elsewhere: 'Abra um sprint ou um backlog do Jira, uma vista de um Project do GitHub, ou um ciclo ou um backlog do Linear, e clique aqui.',
   reading: 'A ler o quadro',
-  refused: 'O Jira não deu os tickets. Inicie sessão no Jira e clique de novo.',
+  refused: 'O {site} não deu os tickets. Inicie sessão no {site} e clique de novo.',
   refusedLinear: 'O Linear não deu os tickets deste espaço. Inicie sessão neste espaço e clique de novo.',
   scale: 'O Linear leva um número fora da escala da equipa para o mais próximo.',
   noTicket: 'Nenhum ticket por estimar neste quadro.',
@@ -129,6 +133,7 @@ const pt = {
   toWrite: 'Estimativas a escrever no {site}:',
   field: 'Campo dos pontos:',
   noField: 'Este site do Jira não tem nenhum campo numérico para os pontos.',
+  noFieldGitHub: 'Este Project do GitHub não tem nenhum campo numérico para os pontos. Adicione um e clique de novo.',
   estimatesOff: 'Esta equipa do Linear não usa estimativas. Ative-as nas definições da equipa e clique de novo.',
   chooseField: 'Escolha o campo que guarda os pontos',
   confirm: 'Escrever {n} estimativas',

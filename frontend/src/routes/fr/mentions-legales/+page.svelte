@@ -127,6 +127,9 @@
       Le navigateur garde aussi, dans son stockage local, le nom saisi pour rejoindre une salle et le dernier habillage d'équipe (nom, couleur, site). Ces données ne quittent pas votre appareil&nbsp;; vider les données du site les efface. Il garde aussi, par adresse de salle, les stories que l'équipe a estimées, avec leur estimation, leur mesure, à qui l'équipe les a confiées (un agent ou une personne) et, quand une story vient d'un ticket, la clé et le lien de ce ticket, et les renvoie à la salle quand cette adresse est rouverte&nbsp;; vider la liste des stories les efface.
     </p>
     <p>
+      L'extension de navigateur est facultative et séparée du site. Dans l'onglet où vous cliquez dessus, elle lit les tickets de GitHub, Jira ou Linear avec la session déjà ouverte, et n'écrit les estimations qu'après votre confirmation. La clé, le lien et le titre de chaque ticket partent alors dans la salle. L'extension garde dans votre navigateur l'adresse du tableau, les clés et les liens des tickets envoyés, le titre d'un brouillon GitHub et les estimations à écrire, et les efface au premier clic après sept jours&nbsp;; le champ des points choisi reste jusqu'au retrait de l'extension. Elle n'envoie rien à un autre serveur.
+    </p>
+    <p>
       Cloudflare peut déposer des cookies techniques de sécurité (<code>__cf_bm</code>) strictement
       nécessaires au bon fonctionnement du service (protection anti-DDoS). Ces cookies sont exemptés
       de consentement.
@@ -152,7 +155,7 @@
     <p>Les présentes mentions sont soumises au droit français. Tout litige relève de la compétence
     des juridictions françaises.</p>
 
-    <p class="updated">Dernière mise à jour&nbsp;: juin 2026</p>
+    <p class="updated">Dernière mise à jour&nbsp;: décembre 2026</p>
   </main>
 
   <footer class="footer">

@@ -4,17 +4,27 @@
  * session of the page, and a read of what the room page kept.
  */
 
+import { GITHUB_API } from './github.js';
 import { LINEAR_API } from './linear.js';
 
 const api = globalThis.browser ?? globalThis.chrome;
 
+/** A tracker page may go on loading for long after it shows: none of the two waits for its end. */
+const inTab = (tabId) => ({ target: { tabId }, injectImmediately: true });
+
 /** Runs in the tracker tab. Self-contained: the browser serializes it. */
 async function call(path, init) {
-  const jira = path.startsWith('/');
+  const jira = path.startsWith('/rest/');
+  const github = !jira && path.startsWith('/');
   const response = await fetch(path, {
     ...init,
-    credentials: jira ? 'same-origin' : 'include',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(jira && { 'X-Atlassian-Token': 'no-check' }) },
+    credentials: jira || github ? 'same-origin' : 'include',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      ...(jira && { 'X-Atlassian-Token': 'no-check' }),
+      ...(github && { 'X-Requested-With': 'XMLHttpRequest', 'GitHub-Verified-Fetch': 'true' }),
+    },
   });
   const text = await response.text();
   try {
@@ -24,11 +34,11 @@ async function call(path, init) {
   }
 }
 
-/** The `request` of a tracker, run in this tab. Only the REST API of the tab's own site and the API of Linear are reachable. */
+/** The `request` of a tracker, run in this tab. Only the REST API of Jira, the items of a GitHub Project and the API of Linear are reachable. */
 export const requestIn = (tabId) => async (path, init) => {
-  if (!path.startsWith('/rest/') && path !== LINEAR_API) throw new Error('not a tracker API');
+  if (!path.startsWith('/rest/') && !GITHUB_API.test(path) && path !== LINEAR_API) throw new Error('not a tracker API');
   try {
-    const [{ result }] = await api.scripting.executeScript({ target: { tabId }, func: call, args: [path, init ?? {}] });
+    const [{ result }] = await api.scripting.executeScript({ ...inTab(tabId), func: call, args: [path, init ?? {}] });
     return result ?? { status: 0, body: null };
   } catch {
     return { status: 0, body: null };
@@ -38,7 +48,7 @@ export const requestIn = (tabId) => async (path, init) => {
 /** What the room page wrote under a key of its own storage; undefined when the page could not be read. */
 export async function storedIn(tabId, key) {
   try {
-    const [{ result }] = await api.scripting.executeScript({ target: { tabId }, func: (k) => localStorage.getItem(k), args: [key] });
+    const [{ result }] = await api.scripting.executeScript({ ...inTab(tabId), func: (k) => localStorage.getItem(k), args: [key] });
     return result ?? null;
   } catch {
     return undefined;

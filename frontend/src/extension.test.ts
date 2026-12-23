@@ -296,15 +296,19 @@ describe('the package', () => {
 
   it('loads no remote script and calls no server of its own', () => {
     for (const file of files) {
-      const source = read(file);
+      // The one header a Project page of GitHub answers to names the old API; nothing here calls it.
+      const source = file === 'src/tab.js' ? read(file).replace("'X-Requested-With': 'XMLHttpRequest'", '') : read(file);
       expect(source, file).not.toMatch(/<script(?![^>]*src="popup\.js")|import\s*\(|eval\(|new Function|XMLHttpRequest|WebSocket|sendBeacon/);
       const addresses = source.match(/https?:\/\/[^\s'"`<>)]+/g) ?? [];
-      const known = ['https://pokeragile.com', 'https://linear.app', 'https://linear.app/', 'https://client-api.linear.app/graphql'];
+      const known = ['https://pokeragile.com', 'https://github.com', 'https://github.com/', 'https://linear.app', 'https://linear.app/', 'https://client-api.linear.app/graphql'];
       expect(addresses.filter((address) => !known.includes(address)), file).toEqual([]);
     }
+    // Seen on a GitHub Project on 2026-12-23: without it the popup reads nothing until the page has finished loading.
+    expect(read('src/tab.js').match(/executeScript\(\{ \.\.\.inTab\(tabId\)/g)).toHaveLength(2);
+    expect(read('src/tab.js')).toContain('injectImmediately: true');
     // The one `fetch` of the package runs in the clicked tab, on that tab's own site or on the API of Linear.
     expect(files.filter((file) => read(file).includes('fetch('))).toEqual(['src/tab.js']);
-    expect(read('src/tab.js')).toContain("if (!path.startsWith('/rest/') && path !== LINEAR_API) throw");
+    expect(read('src/tab.js')).toContain("if (!path.startsWith('/rest/') && !GITHUB_API.test(path) && path !== LINEAR_API) throw");
   });
 });
 

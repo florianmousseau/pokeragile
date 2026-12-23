@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PokerAgile",
-  "description": "Open a planning poker room with the tickets of a Jira sprint or a Linear cycle, then write the estimates back.",
+  "description": "Open a planning poker room with the tickets of a Jira sprint, a GitHub Project or a Linear cycle, then write the estimates back.",
   "version": "0.1.0",
   "homepage_url": "https://pokeragile.com",
   "icons": { "192": "icons/icon-192.png" },
