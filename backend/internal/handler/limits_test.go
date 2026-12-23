@@ -79,3 +79,30 @@ func TestWebSocket_UnknownActionIsLoggedOnOneShortLine(t *testing.T) {
 		t.Fatalf("logged %d bytes on %d lines", len(got), strings.Count(got, "\n"))
 	}
 }
+
+// A browser hides the status of a refused handshake from the page: the reason
+// has to travel as a message, or the page can only say it is reconnecting.
+func TestWebSocket_APageIsToldTheRoomIsFull(t *testing.T) {
+	srv, s := newTestServerWithStore(t)
+	rm, err := s.GetOrCreate("team42", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range room.MaxSeats {
+		rm.Join("p"+strconv.Itoa(i), "Player", false)
+	}
+	conn := wsConnect(t, srv, "team42", "Zoe")
+	if got := recv(t, conn).Type; got != "full" {
+		t.Fatalf("the page of a refused person got %q, want full", got)
+	}
+	if n := s.Usage().ParticipantsJoined; n != 0 {
+		t.Fatalf("a refused person counted as %d arrivals", n)
+	}
+	if got := handshakeStatus(t, srv, "/rooms/team42/ws?name=Zoe&ai=true"); got != http.StatusServiceUnavailable {
+		t.Fatalf("a client that reads the status got %d, want 503", got)
+	}
+	rm.Leave("p0")
+	if got := recv(t, wsConnect(t, srv, "team42", "Zoe")).Type; got != "welcome" {
+		t.Fatalf("a freed seat gave %q, want welcome", got)
+	}
+}
