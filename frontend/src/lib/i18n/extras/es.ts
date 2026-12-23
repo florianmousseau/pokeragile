@@ -87,8 +87,8 @@ export const ES: Extras = {
   assign: {
     col: 'Para',
     label: (t: string) => `Quién toma «${t}»`,
-    agent: 'Agente',
-    person: 'Persona',
+    agent: 'Agente de IA',
+    person: 'Humano',
   },
   readiness: {
     ready: 'puede tomarla',
