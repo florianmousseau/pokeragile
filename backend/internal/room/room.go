@@ -96,6 +96,9 @@ type RevealedVote struct {
 	Vote string `json:"vote"`
 }
 
+// stateMessage is the type of the message that carries the whole room.
+const stateMessage = "state"
+
 type Message struct {
 	Type    string `json:"type"`
 	Payload any    `json:"payload"`
@@ -379,7 +382,7 @@ func (r *Room) mutate(fn func()) {
 	}
 	fn()
 	r.lastActivity = time.Now()
-	r.publish(Message{Type: "state", Payload: r.snapshot()})
+	r.publish(Message{Type: stateMessage, Payload: r.snapshot()})
 }
 
 // Join seats a player that no client can take back.
@@ -950,16 +953,50 @@ func (r *Room) run() {
 	}
 }
 
-// deliverOrDrop queues msg for one subscriber. A subscriber whose queue is full
-// is cut off rather than skipped: a skipped reveal or kick left its screen on a
-// false state for good, while a closed channel closes its socket and the client
-// reconnects to the current one.
+// deliverOrDrop queues msg for one subscriber. A state is the whole room, so a
+// subscriber that lags keeps the latest one alone: twenty people voting at once
+// used to cut everybody off, each vote being one more state in every queue. The
+// other messages are said once and none is skipped: a queue full of them closes
+// the socket, and the client reconnects to the current state.
 func deliverOrDrop(subs map[string]subscription, id string, msg Message) {
 	s := subs[id]
 	select {
 	case s.ch <- msg:
+		return
+	default:
+	}
+	keepLatestState(s.ch, msg)
+	select {
+	case s.ch <- msg:
 	default:
 		closeSubscription(subs, id)
+	}
+}
+
+// keepLatestState takes out of a queue every state a later one replaces, next
+// included, and leaves the rest in order. The room loop is the only sender, so
+// what it puts back always fits.
+func keepLatestState(ch chan Message, next Message) {
+	var queued []Message
+	for len(ch) > 0 {
+		select {
+		case msg := <-ch:
+			queued = append(queued, msg)
+		default:
+		}
+	}
+	latest := -1
+	if next.Type != stateMessage {
+		for i, msg := range queued {
+			if msg.Type == stateMessage {
+				latest = i
+			}
+		}
+	}
+	for i, msg := range queued {
+		if msg.Type != stateMessage || i == latest {
+			ch <- msg
+		}
 	}
 }
 
