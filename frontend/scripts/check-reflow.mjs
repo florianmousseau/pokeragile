@@ -325,7 +325,8 @@ function tablesOutsideAScroller() {
  */
 const TYPED_TEXT_BOXES = [
 	['lib/HomepageTemplate.svelte', '.card-chip', 'prints what someone typed'],
-	['routes/[id]/+page.svelte', '.poker-card', 'prints what someone typed'],
+	['lib/Cards.svelte', '.poker-card', 'prints what someone typed'],
+	['lib/Cards.svelte', '.reference', 'prints what someone typed'],
 	['lib/HomepageTemplate.svelte', '.hero h1', 'centres a heading translated into five languages']
 ];
 
