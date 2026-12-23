@@ -136,6 +136,7 @@
   const canRun = $derived(room.roomState === null || peutMener(room.roomState, room.myId));
   // Role and removal buttons show only with the options: the list stays a list of who voted.
   let optionsOpen = $state(false);
+  const waiting = $derived(room.full ? T.connection.full : room.isReconnecting ? T.connection.reconnecting : T.connection.connecting);
 
   // One tick a second while a timer runs; the deadline comes from the server.
   let now = $state(Date.now());
@@ -273,13 +274,13 @@
       </section>
 
     {:else if !room.roomState}
-      <p aria-live="polite">{room.isReconnecting ? T.connection.reconnecting : T.connection.connecting}</p>
+      <p aria-live="polite">{waiting}</p>
 
     {:else}
       <h1 class="sr-only">{T.salleLabel} {roomId}</h1>
 
-      {#if room.isReconnecting}
-        <div class="reconnecting-banner" role="status">{T.connection.reconnecting}</div>
+      {#if room.isReconnecting || room.full}
+        <div class="reconnecting-banner" role="status">{waiting}</div>
       {/if}
 
       {#if isSolo}

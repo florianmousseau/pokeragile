@@ -24,6 +24,7 @@ export const DE: Translation = {
   connection: {
     connecting: 'Verbinde...',
     reconnecting: 'Verbinde neu...',
+    full: 'Der Raum ist voll, alle 50 Plätze sind belegt. Du kommst hinein, sobald einer frei wird.',
   },
 
   solo: {
