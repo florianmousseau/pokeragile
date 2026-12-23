@@ -98,3 +98,25 @@ func TestTheSourceOfAnIPv6CallerIsItsNetwork(t *testing.T) {
 		t.Fatal("one IPv4 address is two sources")
 	}
 }
+
+func TestTheWalkIsRecognizedOnThisMachineOnly(t *testing.T) {
+	for _, tc := range []struct {
+		remote, visitor string
+		want            bool
+	}{
+		{"127.0.0.1:5555", "", true},
+		{"[::1]:5555", "", true},
+		{"127.0.0.1:5555", "203.0.113.7", false},
+		{"203.0.113.7:5555", "", false},
+	} {
+		r := httptest.NewRequest(http.MethodPost, "/rooms", nil)
+		r.RemoteAddr = tc.remote
+		r.Header.Set(health.ProbeHeader, "1")
+		if tc.visitor != "" {
+			r.Header.Set("CF-Connecting-IP", tc.visitor)
+		}
+		if got := isProbe(r); got != tc.want {
+			t.Errorf("%+v: got %v", tc, got)
+		}
+	}
+}
