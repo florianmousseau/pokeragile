@@ -24,6 +24,7 @@ export const EN: Translation = {
   connection: {
     connecting: 'Connecting...',
     reconnecting: 'Reconnecting...',
+    full: 'This room is full, all 50 seats are taken. You join as soon as one is free.',
   },
 
   solo: {

@@ -28,6 +28,13 @@ it("states the seat limit of a room on every scrum-poker page", () => {
     );
 });
 
+it("says how many seats a full room has, in the five languages", () => {
+  for (const lang of ["en", "fr", "de", "es", "pt"]) {
+    const words = readFileSync(`src/lib/i18n/${lang}.ts`, "utf8");
+    expect(/ full: '([^']+)'/.exec(words)?.[1], lang).toContain(` ${maxSeats} `);
+  }
+});
+
 it("claims no unlimited room anywhere", () => {
   const unlimited =
     /no cap on the number of participants|keine Obergrenze für Teilnehmende|ni de limite de participants|ni límite de participantes|nem limite de participantes|pas de limite de participants|aucune limite technique/;

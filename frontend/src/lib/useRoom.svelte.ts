@@ -40,6 +40,8 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
   let joined = $state(false);
   let isReconnecting = $state(false);
   let kicked = $state(false);
+  // Every seat is taken: the page says so and goes on trying, until a welcome.
+  let full = $state(false);
   let liveAnnouncement = $state('');
   let ws: WebSocket | null = null;
   let reconnectDelay = 1000;
@@ -126,6 +128,7 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
         // Only a welcome proves the room is back: a server that accepts and
         // then closes would otherwise hold every visitor at one try a second.
         reconnectDelay = 1000;
+        full = false;
         myId = msg.payload.id;
         arriving = true;
         myVote = msg.payload.vote ?? '';
@@ -136,6 +139,8 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
         // The vote the room holds: a refused one does not stay on screen.
         votesInFlight = Math.max(0, votesInFlight - 1);
         if (votesInFlight === 0) myVote = msg.payload ?? '';
+      } else if (msg.type === 'full') {
+        full = true;
       } else if (msg.type === 'kicked') {
         kicked = true;
         token = '';
@@ -258,6 +263,7 @@ export function useRoom(getRoomId: () => string, getT: () => Translation) {
     get joined() { return joined; },
     get isReconnecting() { return isReconnecting; },
     get kicked() { return kicked; },
+    get full() { return full; },
     get liveAnnouncement() { return liveAnnouncement; },
     join, resume, send, castVote, show, clear, kick, toggleObserver, setLocked, startTimer,
     addStories, clearStories, selectStory, estimate, setAutoReveal,

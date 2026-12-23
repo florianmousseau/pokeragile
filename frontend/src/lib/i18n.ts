@@ -7,7 +7,7 @@ export interface Translation {
   copyFailed: string;
   kicked: { title: string; back: string };
   join: { title: string; label: string; placeholder: string; observer: string; btn: string };
-  connection: { connecting: string; reconnecting: string };
+  connection: { connecting: string; reconnecting: string; full: string };
   solo: { hint: string; invite: string };
   share: { ogTitle: string; ogDesc: string; inviteMessage: (url: string) => string };
   promo: { lead: string; cta: string; close: string };

@@ -56,6 +56,21 @@ describe('useRoom', () => {
     vi.unstubAllGlobals();
   });
 
+  it('says the room is full, keeps trying, and forgets it once seated', async () => {
+    const room = await joined();
+    const refused = FakeSocket.last;
+    refused.open();
+    refused.receive('full', null);
+    refused.onclose?.();
+    expect(room.full).toBe(true);
+    vi.advanceTimersByTime(1000);
+    expect(FakeSocket.last).not.toBe(refused);
+    FakeSocket.last.open();
+    expect(room.full).toBe(true);
+    FakeSocket.last.receive('welcome', { id: 'me', token: 't', vote: '' });
+    expect(room.full).toBe(false);
+  });
+
   it('drops its own vote when the room turns it into an observer', async () => {
     const room = await joined();
     FakeSocket.last.open();
