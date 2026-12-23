@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absentVoters, shownVote } from './revealed.ts';
+import { absentVoters, declaredReadiness, readinessLabel, shownVote } from './revealed.ts';
 import type { Player, RoomState } from '#lib/useRoom.svelte.ts';
 
 const alice: Player = { id: 'p1', name: 'Alice', vote: '3', observer: false };
@@ -29,5 +29,31 @@ describe('revealed votes', () => {
     expect(absentVoters(room('voting'), [alice])).toEqual([]);
     expect(absentVoters(room('revealed'), [alice])).toEqual([]);
     expect(shownVote(room('revealed'), alice)).toBe('3');
+  });
+});
+
+describe('what an assistant declared', () => {
+  const words = { ready: 'can take it', missing: 'is missing something' };
+  const claude = (readiness?: string): Player => ({ id: 'ai', name: 'Claude', vote: '8', observer: false, ai: true, readiness });
+
+  it('shows at the reveal, in words', () => {
+    expect(declaredReadiness(room('revealed'), claude('ready'))).toBe('ready');
+    expect(readinessLabel(room('revealed'), claude('ready'), words)).toBe('can take it');
+    expect(readinessLabel(room('revealed'), claude('missing'), words)).toBe('is missing something');
+  });
+
+  it('shows nothing while the round is voting', () => {
+    expect(declaredReadiness(room('voting'), claude('ready'))).toBe('');
+    expect(readinessLabel(room('voting'), claude('ready'), words)).toBe('');
+  });
+
+  it('shows nothing for a seat that declared nothing, or a value outside the two', () => {
+    expect(readinessLabel(room('revealed'), alice, words)).toBe('');
+    expect(readinessLabel(room('revealed'), claude('probably'), words)).toBe('');
+    expect(readinessLabel(room('revealed'), claude('<b>ready</b>'), words)).toBe('');
+  });
+
+  it('waits for its words', () => {
+    expect(readinessLabel(room('revealed'), claude('ready'), null)).toBe('');
   });
 });

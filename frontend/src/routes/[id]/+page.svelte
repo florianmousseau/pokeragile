@@ -17,7 +17,7 @@
   import { moyenneAffichee } from '#lib/moyenne.ts';
   import { cadran, peutMener, secondesRestantes } from '#lib/minuteur.ts';
   import { agreement, extreme } from '#lib/consensus.ts';
-  import { absentVoters, shownVote } from '#lib/revealed.ts';
+  import { absentVoters, readinessLabel, shownVote } from '#lib/revealed.ts';
   import { lazily } from '#lib/lazy.svelte.ts';
   import { resultMarkdown, withCredit } from '#lib/export.ts';
   import { credit } from '#lib/credit.svelte.ts';
@@ -174,7 +174,7 @@
   const ShowCard = lazily(() => !!room.myVote, () => import('#lib/ShowCard.svelte'));
   // Their words come with them, in the one language the room speaks.
   $effect(() => {
-    if (optionsOpen || stories.length > 0) words.wantExtras();
+    if (optionsOpen || stories.length > 0 || participants.some((p) => p.readiness)) words.wantExtras();
   });
 
   const homeHref = $derived(
@@ -446,6 +446,7 @@
               </thead>
               <tbody>
                 {#each participants as player, i (player.id)}
+                  {@const declared = readinessLabel(room.roomState, player, X?.readiness)}
                   <tr class:alt={i % 2 === 1} class:voted={player.vote !== ''} class:is-me={player.id === room.myId}>
                     <td class="voted-icon" aria-hidden="true">{#if player.vote !== ''}✓{/if}</td>
                     <td class="player-name-cell">
@@ -453,6 +454,7 @@
                       {#if player.id === room.myId}<span class="me-tag">{T.participants.me}</span>{/if}
                       {#if player.id === room.roomState.host}<span class="me-tag">({T.host.badge})</span>{/if}
                       {#if player.ai}<span class="me-tag">({T.host.ai})</span>{/if}
+                      {#if declared}<span class="me-tag" data-testid="readiness">({declared})</span>{/if}
                       {#if player.vote !== ''}<span class="sr-only">{T.participants.votedSr}</span>{/if}
                       {#if room.roomState.state === 'revealed' && player.reason}<p class="reason">{player.reason}</p>{/if}
                     </td>
@@ -554,8 +556,9 @@
       {/if}
 
       {#if stories.length > 0 && StoriesPanel.current && X}
-      <StoriesPanel.current {stories} references={room.roomState?.references} current={currentIndex} {T} {X} {canRun}
+      <StoriesPanel.current {stories} references={room.roomState?.references} current={currentIndex} {T} {X} {canRun} {isHost}
         onMeasure={(p) => room.send('measure', p)}
+        onAssign={(p) => room.send('assign', p)}
         onAdd={(text) => room.addStories(text)}
         onClear={() => room.clearStories()}
         onSelect={(i) => room.selectStory(i)} />

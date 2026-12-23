@@ -123,7 +123,7 @@
       consentimiento previo.
     </p>
     <p>
-      El navegador también guarda, en su almacenamiento local, el nombre escrito para unirse a una sala y la última apariencia de equipo (nombre, color, sitio). Estos datos no salen de su dispositivo; borrar los datos del sitio los elimina. También guarda, por dirección de sala, las historias que el equipo estimó, con su estimación, su medida y, cuando una historia viene de un ticket, la clave y el enlace de ese ticket, y las devuelve a la sala cuando esa dirección se abre de nuevo; vaciar la lista de historias las elimina.
+      El navegador también guarda, en su almacenamiento local, el nombre escrito para unirse a una sala y la última apariencia de equipo (nombre, color, sitio). Estos datos no salen de su dispositivo; borrar los datos del sitio los elimina. También guarda, por dirección de sala, las historias que el equipo estimó, con su estimación, su medida, quién indicó el equipo que la toma (un agente o una persona) y, cuando una historia viene de un ticket, la clave y el enlace de ese ticket, y las devuelve a la sala cuando esa dirección se abre de nuevo; vaciar la lista de historias las elimina.
     </p>
     <p>
       Cloudflare puede depositar cookies técnicas de seguridad (<code>__cf_bm</code>) estrictamente
