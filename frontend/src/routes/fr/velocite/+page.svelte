@@ -123,6 +123,7 @@
 
     <p class="related">
       À lire aussi&nbsp;:
+      <a href="/fr/scrum">Scrum expliqué</a>,
       <a href="/fr/planning-poker">le guide du poker planning</a>,
       <a href="/fr/story-points">les story points</a>,
       <a href="/fr/points-de-complexite">les points de complexité</a>,
