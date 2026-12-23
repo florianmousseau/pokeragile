@@ -1,6 +1,6 @@
 <svelte:head>
   <title>Kanban vs Scrum&nbsp;: différences, tableau comparatif et comment choisir | PokerAgile</title>
-  <meta name="description" content="Kanban vs Scrum&nbsp;: sprints et rôles d'un côté, travail en cours limité et 4 mesures de flux de l'autre. Tableau comparatif, exemple chiffré et choix." />
+  <meta name="description" content="Kanban vs Scrum&nbsp;: sprints et rôles d'un côté, travail en cours contrôlé et 4 mesures de flux de l'autre. Tableau comparatif, exemple chiffré et choix." />
   <link rel="canonical" href="https://pokeragile.com/fr/kanban-vs-scrum" />
   <link rel="alternate" hreflang="fr" href="https://pokeragile.com/fr/kanban-vs-scrum" />
   {@html `<script type="application/ld+json">${JSON.stringify({
@@ -26,7 +26,7 @@
       {
         '@type': 'Question',
         name: 'Un tableau à colonnes suffit-il pour faire du Kanban ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Non. Le Kanban Guide demande aussi de contrôler le travail en cours, de suivre les quatre mesures de flux et d\'afficher une SLE. Sans limite, le tableau reste une liste de tâches rangées en colonnes.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Non. Le Kanban Guide demande aussi de contrôler le travail en cours, de suivre les quatre mesures de flux et d\'afficher une SLE. Sans ce contrôle, le tableau reste une liste de tâches rangées en colonnes.' },
       },
     ],
   })}<\/script>`}
@@ -39,13 +39,13 @@
     <h1>Kanban vs Scrum&nbsp;: différences, tableau comparatif et comment choisir</h1>
 
     <p class="lead">
-      Scrum organise le travail en sprints, des cycles d'un mois au plus, avec trois responsabilités et cinq événements. Kanban fonctionne sans sprint ni rôle, en limitant le travail en cours et en mesurant le temps que chaque demande met à traverser le tableau.
+      Scrum organise le travail en sprints, des cycles d'un mois au plus, avec trois responsabilités et cinq événements. Kanban fonctionne sans sprint ni rôle, en contrôlant le travail en cours et en mesurant le temps que chaque demande met à traverser le tableau.
     </p>
 
     <h2>Kanban optimise un flux, selon le Kanban Guide de mai 2025</h2>
-    <p>Le <a href="https://kanbanguides.org/english/" rel="noopener noreferrer">Kanban Guide</a>, mis à jour en mai 2025, est le texte de référence de Kanban. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> tient cette place pour <a href="/fr/scrum">Scrum</a>.</p>
+    <p>Le <a href="https://kanbanguides.org/english/" rel="noopener noreferrer">Kanban Guide</a>, mis à jour en mai 2025, se veut la référence commune de Kanban. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> tient cette place pour <a href="/fr/scrum">Scrum</a>.</p>
     <p>Le Kanban Guide définit Kanban comme une stratégie pour optimiser le flux de valeur à travers un processus. Il lui donne trois pratiques, qui sont définir et visualiser le flux de travail, gérer activement les éléments qui s'y trouvent, puis améliorer ce flux.</p>
-    <p>L'équipe écrit d'abord sa définition du flux de travail (Definition of Workflow). Elle y fixe ses éléments de travail, les points de départ et de fin, les états traversés et les règles de passage. Le tableau Kanban, avec ses colonnes, affiche cette définition.</p>
+    <p>L'équipe écrit d'abord sa définition du flux de travail (Definition of Workflow). Elle y fixe ses éléments de travail, les points de départ et de fin, les états traversés et les règles de passage. Elle y ajoute le contrôle du travail en cours et le délai attendu, expliqués plus bas. Le tableau Kanban, avec ses colonnes, affiche cette définition.</p>
     <p>Le Kanban Guide ne nomme aucun rôle, ne prévoit aucun sprint et n'impose aucune réunion.</p>
 
     <h2>Kanban contrôle le travail en cours et annonce un délai, la SLE</h2>
@@ -67,7 +67,8 @@
     </div>
     <p>Le Guide Scrum n'impose aucun indicateur. La <a href="/fr/velocite">vélocité</a>, le nombre de points qu'une équipe termine par sprint, vient de l'usage.</p>
 
-    <h2>Tableau comparatif&nbsp;: Scrum fixe un rythme, Kanban fixe une limite</h2>
+    <h2>Tableau comparatif&nbsp;: Scrum fixe un rythme, Kanban contrôle le travail en cours</h2>
+    <p>En Scrum, le Product Owner ordonne le travail, le Scrum Master veille à l'application de Scrum et les Developers réalisent le produit. L'Objectif de Sprint est le but unique du sprint.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th></th><th>Scrum</th><th>Kanban</th></tr></thead>
@@ -76,7 +77,7 @@
         <tr><td>Nature</td><td>Un cadre de travail</td><td>Une stratégie pour optimiser un flux</td></tr>
         <tr><td>Rythme</td><td>Des sprints de durée fixe, un mois au plus</td><td>Un flux continu, sans sprint</td></tr>
         <tr><td>Responsabilités</td><td>Product Owner, Scrum Master, Developers</td><td>Aucun rôle nommé</td></tr>
-        <tr><td>Réunions</td><td>Cinq événements</td><td>Aucune imposée</td></tr>
+        <tr><td>Réunions</td><td>Quatre réunions dans chaque sprint&nbsp;: Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective</td><td>Aucune imposée</td></tr>
         <tr><td>Quantité de travail</td><td>Ce que les Developers choisissent au début du sprint</td><td>Un contrôle explicite du travail en cours</td></tr>
         <tr><td>Mesures</td><td>Aucune imposée</td><td>Quatre obligatoires</td></tr>
         <tr><td>Ce que l'équipe annonce</td><td>L'Objectif de Sprint, engagement des Developers</td><td>La SLE, une durée et une probabilité</td></tr>
@@ -90,9 +91,9 @@
     <p>En Scrum, l'équipe travaille en sprints de 2 semaines. Au <a href="/fr/sprint-planning">Sprint Planning</a>, la réunion qui ouvre le sprint, elle retient 24 points de demandes, sa vélocité moyenne. Au jour 4, un bug bloque le paiement par carte, et sa correction vaut 5 points.</p>
     <p>Les développeurs renégocient le contenu du sprint avec Claire, comme le Guide Scrum le prévoit. Ils prennent le bug et rendent l'export des commandes, qui vaut 5 points aussi. Le sprint reste à 24 - 5 + 5 = 24 points, et son objectif tient.</p>
     <p>En Kanban, la même équipe range ses demandes en quatre colonnes&nbsp;: À faire, En cours, Relecture, Terminé. Elle limite En cours à 4 éléments et Relecture à 2.</p>
-    <p>Sur les 4 dernières semaines, elle a terminé 16 éléments. Son débit est de 16 / 4 = 4 éléments par semaine. 14 de ces 16 éléments ont mis 6 jours ouvrés ou moins, soit 14 / 16 = 87,5&nbsp;%. L'équipe affiche donc une SLE de 6 jours ou moins pour 85&nbsp;% des éléments.</p>
-    <p>Le mardi du bug, Claire le place en haut de la colonne À faire. En cours compte 4 éléments et Relecture 2, les deux colonnes sont pleines. Bob vient de finir son code. Il relit un des deux éléments en attente au lieu d'en commencer un nouveau.</p>
-    <p>L'élément relu passe dans Terminé, celui de Bob entre en Relecture, et En cours descend à 3. David prend alors le bug. L'équipe n'a rien renégocié, et le bug a attendu une place.</p>
+    <p>Sur les 4 dernières semaines, elle a terminé 16 éléments. Son débit est de 16 / 4 = 4 éléments par semaine. 14 de ces 16 éléments ont mis 6 jours ouvrés ou moins, soit 14 / 16 = 87,5&nbsp;%. L'équipe affiche donc une SLE de 6 jours ouvrés ou moins pour 85&nbsp;% des éléments.</p>
+    <p>Le jour du bug, Claire le place en haut de la colonne À faire. En cours compte 4 éléments et Relecture 2, les deux colonnes sont pleines. Bob vient de finir son code. Il relit un des deux éléments en attente au lieu d'en commencer un nouveau.</p>
+    <p>L'élément relu passe dans Terminé, celui de Bob entre en Relecture, et En cours descend à 3. Bob prend alors le bug. L'équipe n'a rien renégocié, et le bug a attendu une place.</p>
 
     <h2>Scrum convient à un produit en construction, Kanban à des demandes imprévisibles</h2>
     <p>Aucun des deux guides ne compare les deux approches. Les repères qui suivent viennent de l'usage.</p>
@@ -100,8 +101,8 @@
     <p>Kanban convient quand les demandes arrivent sans prévenir, comme au support ou en maintenance. Il convient aussi quand la priorité change en cours de semaine. Il s'ajoute à l'organisation en place, sans créer de responsabilité nouvelle.</p>
     <p>Dans l'exemple, la boutique garde Scrum pour son équipe de développement. Elle passerait en Kanban si les bugs urgents occupaient plus de place que les demandes prévues.</p>
 
-    <h2>Les deux guides prévoient le mélange, que l'usage appelle Scrumban</h2>
-    <p>Le Kanban Guide écrit que Kanban peut et devrait compléter d'autres approches. Le Guide Scrum, dans sa traduction française, décrit Scrum comme «&nbsp;un conteneur pour d'autres techniques, méthodologies et pratiques&nbsp;».</p>
+    <h2>Les deux guides permettent le mélange</h2>
+    <p>Le Kanban Guide écrit que Kanban peut et devrait compléter d'autres approches. Le Guide Scrum, dans sa traduction française, décrit Scrum comme «&nbsp;un conteneur pour d'autres techniques, méthodologies et pratiques&nbsp;». L'usage appelle Scrumban ce mélange de Scrum et de Kanban.</p>
     <p>L'équipe de Claire peut donc garder ses sprints et ses cinq événements, limiter En cours à 4 et suivre son temps de cycle. Elle reste en Scrum. Si elle supprime les sprints ou une responsabilité, le Guide Scrum prévient que le résultat ne sera plus du Scrum.</p>
     <p>Le mélange touche aussi l'estimation. Une équipe Scrum estime souvent ses demandes en <a href="/fr/story-points">story points</a>, une unité de taille, lors d'un <a href="/fr/planning-poker">poker planning</a>, où chacun vote en secret avec une carte. Ces deux pratiques viennent de l'usage. Le Kanban Guide ne demande aucune estimation, et son débit compte des éléments.</p>
     <p>Aucun des deux guides n'emploie le mot «&nbsp;agile&nbsp;». L'usage range pourtant Scrum et Kanban parmi les approches de la <a href="/fr/methode-agile">méthode agile</a>.</p>
@@ -110,7 +111,7 @@
     <h3>D'où vient Kanban&nbsp;?</h3>
     <p>Le Kanban Guide le fait remonter au système de production de Toyota et aux travaux de Taiichi Ohno et de W. Edwards Deming. Les pratiques actuelles, pour le travail intellectuel, sont surtout nées dans une équipe de la société Corbis en 2006.</p>
     <h3>Un tableau à colonnes suffit-il pour faire du Kanban&nbsp;?</h3>
-    <p>Non. Le Kanban Guide demande aussi de contrôler le travail en cours, de suivre les quatre mesures de flux et d'afficher une SLE. Sans limite, le tableau reste une liste de tâches rangées en colonnes.</p>
+    <p>Non. Le Kanban Guide demande aussi de contrôler le travail en cours, de suivre les quatre mesures de flux et d'afficher une SLE. Sans ce contrôle, le tableau reste une liste de tâches rangées en colonnes.</p>
 
     <div class="cta">
       <a href="/fr" class="btn">Créer une salle</a>

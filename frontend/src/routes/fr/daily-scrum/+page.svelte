@@ -39,17 +39,17 @@
     <h1>Daily scrum&nbsp;: durée, participants et déroulé de la réunion quotidienne</h1>
 
     <p class="lead">
-      Le daily scrum est la réunion de 15 minutes que les développeurs d'une équipe <a href="/fr/scrum">Scrum</a> tiennent chaque jour ouvré du sprint. Ils y mesurent leur progression vers l'objectif de sprint et arrêtent le plan de la journée.
+      Le daily scrum est la réunion de 15 minutes que les développeurs tiennent chaque jour ouvré dans <a href="/fr/scrum">Scrum</a>, un cadre de travail en équipe par cycles courts que définit le Guide Scrum. Ils y mesurent leur progression vers l'objectif de sprint et arrêtent le plan de la journée.
     </p>
 
     <h2>Le daily scrum vérifie la progression vers l'objectif de sprint</h2>
-    <p>Un sprint est une période de travail de durée fixe, d'un mois au plus. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> y place une réunion quotidienne, le Daily Scrum. Sa traduction française officielle en donne le but&nbsp;: «&nbsp;inspecter la progression vers l'Objectif de Sprint et d'adapter le Sprint Backlog si nécessaire, en ajustant les futurs travaux planifiés&nbsp;».</p>
+    <p>Un sprint est une période de travail de durée fixe, d'un mois au plus. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> y place une réunion quotidienne, le Daily Scrum. Selon sa traduction française officielle, son but est «&nbsp;d'inspecter la progression vers l'Objectif de Sprint et d'adapter le Sprint Backlog si nécessaire, en ajustant les futurs travaux planifiés&nbsp;».</p>
     <p>Le Sprint Backlog est le plan des développeurs pour le sprint. Il réunit l'objectif, les éléments choisis et les tâches prévues pour les livrer.</p>
     <p>Selon le Guide, le daily scrum améliore la communication, fait apparaître les obstacles et accélère les décisions. Les développeurs gardent le droit d'ajuster leur plan à tout autre moment de la journée.</p>
 
     <h2>Le daily scrum dure 15 minutes, quelle que soit la longueur du sprint</h2>
     <p>Le Guide fixe 15 minutes, sans exception. Les autres réunions du sprint ont une durée maximale, donnée pour un sprint d'un mois, et sont en général plus courtes dans un sprint plus court. Celle-ci garde ses 15 minutes dans un sprint d'une semaine comme dans un sprint d'un mois.</p>
-    <p>Un sujet qui demande plus de temps sort de la réunion. Les personnes concernées se retrouvent juste après. Le Guide le prévoit, puisque les développeurs se réunissent souvent dans la journée pour des discussions plus détaillées.</p>
+    <p>Un sujet qui demande plus de temps sort de la réunion. Les personnes concernées se retrouvent juste après. Cet usage reste compatible avec le Guide, qui note que les développeurs se réunissent souvent dans la journée pour des discussions plus détaillées.</p>
 
     <h2>Le daily scrum appartient aux développeurs</h2>
     <p>Le Guide Scrum réserve le daily scrum aux développeurs de l'équipe. Il appelle ainsi toutes les personnes qui fabriquent le produit, quel que soit leur métier&nbsp;: programmation, test, design.</p>
@@ -67,7 +67,7 @@
 
     <h2>Exemple&nbsp;: le daily du jour 6 tient en 12 minutes</h2>
     <p>Exemple&nbsp;: l'équipe d'une boutique de vélos en ligne travaille en sprints de 2 semaines, soit 10 jours ouvrés. Alice, Bob, Chloé et David développent, Claire est Product Owner et Hugo est Scrum Master. Leur <a href="/fr/velocite">vélocité</a>, le nombre de points terminés par sprint, tourne autour de 24.</p>
-    <p>Bob est en congé du jour 3 au jour 6. Au <a href="/fr/sprint-planning">sprint planning</a>, l'équipe a donc retenu 21 points en 3 stories, découpées en 15 tâches. Son objectif de sprint&nbsp;: «&nbsp;Un client paie sa commande par carte et la retrouve dans son historique&nbsp;». Voici le tableau au matin du jour 6, en nombre de tâches.</p>
+    <p>Bob est en congé du jour 3 au jour 6. Au <a href="/fr/sprint-planning">sprint planning</a>, l'équipe a donc retenu 3 stories, des besoins d'utilisateur à livrer, estimées à 21 points. Le point est une mesure relative de l'effort. Elle a découpé ces stories en 15 tâches. Son objectif de sprint&nbsp;: «&nbsp;Un client paie sa commande par carte et la retrouve dans son historique&nbsp;». Voici le tableau au matin du jour 6, en nombre de tâches.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Story</th><th>Points</th><th>À faire</th><th>En cours</th><th>Terminé</th></tr></thead>
@@ -80,7 +80,7 @@
     </table>
     </div>
     <p>Minutes 0 à 2, la colonne «&nbsp;Terminé&nbsp;». La moitié du sprint est passée et 9 tâches sur 15 sont finies, soit 60&nbsp;%. Une seule story est terminée, celle de l'historique. L'équipe compte donc 3 points sur 21, soit 14&nbsp;%, car une story en cours ne rapporte aucun point.</p>
-    <p>Minutes 2 à 7, la colonne «&nbsp;En cours&nbsp;». Alice finit dans la journée l'écran de confirmation du paiement. David est bloqué depuis la veille&nbsp;: le compte de test du prestataire refuse les remboursements. Hugo prend l'obstacle et appelle le support du prestataire dans la matinée. David passe en attendant à la dernière tâche à faire du paiement, l'e-mail de reçu.</p>
+    <p>Minutes 2 à 7, la colonne «&nbsp;En cours&nbsp;». Alice finit dans la journée l'écran de confirmation du paiement. La veille au soir, David a découvert que le compte de test du prestataire refuse les remboursements, et il a prévenu Hugo aussitôt. Hugo prend l'obstacle et appelle le support du prestataire dans la matinée. David passe en attendant à la dernière tâche à faire du paiement, l'e-mail de reçu.</p>
     <p>Minutes 7 à 11, l'imprévu. Claire a signalé la veille au soir un bug en production&nbsp;: une commande de deux vélos paie deux fois les frais de port. Chloé estime la correction à une demi-journée. L'équipe relit son objectif et constate que l'export CSV n'y contribue pas. Chloé met l'export en pause et corrige le bug avant le soir.</p>
     <p>Minutes 11 à 12, le plan de la journée est dit à voix haute. Il reste à l'équipe 19 jours de présence&nbsp;: 3 personnes au jour 6, puis 4 personnes pendant 4 jours. Bob reprendra l'export à son retour, au jour 7.</p>
     <p>Après le daily, Chloé prévient Claire que l'export pourrait sortir du sprint. Le Guide autorise cette renégociation du périmètre avec le Product Owner, tant qu'elle ne met pas l'objectif de sprint en danger.</p>
@@ -97,7 +97,7 @@
     <h2>Daily scrum, stand-up et daily meeting désignent presque la même réunion</h2>
     <div class="table-wrap">
     <table>
-      <thead><tr><th>Nom</th><th>Origine</th><th>Ce qu'il désigne</th></tr></thead>
+      <thead><tr><th>Nom</th><th>Où le nom s'emploie</th><th>Ce qu'il désigne</th></tr></thead>
       <tbody>
         <tr><td>Daily Scrum</td><td>Guide Scrum</td><td>15 minutes, entre développeurs, tournées vers l'objectif de sprint</td></tr>
         <tr><td>Stand-up meeting (réunion debout)</td><td>Extreme Programming, une autre <a href="/fr/methode-agile">méthode agile</a></td><td>Un point quotidien tenu debout pour rester court</td></tr>
@@ -107,7 +107,6 @@
     </table>
     </div>
     <p>Le Guide Scrum ne demande pas de rester debout. La traduction française officielle du Guide garde le nom anglais «&nbsp;Daily Scrum&nbsp;».</p>
-    <p>Un daily meeting peut donc exister sans sprint ni objectif de sprint. Il porte le nom de daily scrum quand il sert le but fixé par le Guide.</p>
 
     <h2>Questions fréquentes</h2>
     <h3>À quelle heure faire le daily scrum&nbsp;?</h3>

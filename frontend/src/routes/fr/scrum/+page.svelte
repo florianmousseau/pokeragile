@@ -26,7 +26,7 @@
       {
         '@type': 'Question',
         name: 'Qui a inventé Scrum ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Ken Schwaber et Jeff Sutherland. Selon le Guide Scrum, ils l\'ont présenté ensemble pour la première fois à la conférence OOPSLA en 1995, puis ils ont écrit la première version du Guide en 2010.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Ken Schwaber et Jeff Sutherland. Selon le Guide Scrum, ils l\'ont présenté ensemble pour la première fois à OOPSLA, une conférence américaine sur la programmation, en 1995, puis ils ont écrit la première version du Guide en 2010.' },
       },
       {
         '@type': 'Question',
@@ -50,12 +50,12 @@
     <h2>Le Guide Scrum définit Scrum comme un cadre de travail léger</h2>
     <p>Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> est le texte de référence, gratuit. Sa traduction française officielle le définit ainsi. «&nbsp;Scrum est un cadre de travail léger qui aide les personnes, les équipes et les organisations à générer de la valeur grâce à des solutions adaptatives pour des problèmes complexes.&nbsp;»</p>
     <p>Le Guide parle de cadre de travail (framework en anglais) et le dit volontairement incomplet. Il fixe quelques règles et laisse chaque équipe choisir ses techniques. L'expression «&nbsp;méthode Scrum&nbsp;» vient de l'usage.</p>
-    <p>Scrum repose sur l'empirisme, c'est-à-dire que l'équipe décide d'après ce qu'elle observe. Elle rend son travail visible, l'examine souvent et corrige dès qu'elle voit un écart. Le Guide nomme ces trois piliers transparence, inspection et adaptation.</p>
+    <p>Scrum repose sur l'empirisme et la pensée Lean. L'équipe décide d'après ce qu'elle observe, et la pensée Lean réduit le gaspillage. Elle rend son travail visible, l'examine souvent et corrige dès qu'elle voit un écart. Le Guide nomme ces trois piliers transparence, inspection et adaptation.</p>
 
     <h2>La Scrum Team réunit trois responsabilités, sans hiérarchie</h2>
     <p>Selon le Guide, la Scrum Team (l'équipe Scrum) se compose d'un Scrum Master, d'un Product Owner et de Developers. Elle compte habituellement dix personnes au plus. Elle n'a ni sous-équipe ni hiérarchie, et décide elle-même qui fait quoi.</p>
     <ul>
-      <li>Le <a href="/fr/product-owner">Product Owner</a> («&nbsp;propriétaire du produit&nbsp;») est redevable de la valeur du produit. Il ordonne le Product Backlog, la liste de ce qui reste à faire.</li>
+      <li>Le <a href="/fr/product-owner">Product Owner</a> («&nbsp;propriétaire du produit&nbsp;») est redevable de la valeur du produit. Il ordonne le Product Backlog (backlog veut dire travail en attente), la liste de ce qui reste à faire.</li>
       <li>Le <a href="/fr/scrum-master">Scrum Master</a> est redevable de la mise en place de Scrum et de l'efficacité de l'équipe. Le Guide le décrit comme un leader au service de l'équipe.</li>
       <li>Les Developers (développeurs) fabriquent le produit. Le Guide emploie ce mot pour tous les métiers, chercheurs compris.</li>
     </ul>
@@ -80,7 +80,7 @@
     <p>L'usage applique une proportion. Pour 2 semaines, cela donne au plus 4 heures de Sprint Planning, 2 heures de Sprint Review et 1 h 30 de <a href="/fr/retrospective">rétrospective</a>. Beaucoup d'équipes appellent ces réunions des «&nbsp;cérémonies&nbsp;», un mot absent du Guide.</p>
 
     <h2>Trois artefacts, chacun lié à un engagement</h2>
-    <p>Un artefact est un objet de travail que toute l'équipe peut consulter. Le Guide en définit trois et attache à chacun un engagement, qui sert de repère pour mesurer l'avancée.</p>
+    <p>Un artefact représente un travail ou une valeur. Il rend l'information visible de l'équipe comme des parties prenantes. Le Guide en définit trois et attache à chacun un engagement, qui sert de repère pour mesurer l'avancée.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Artefact</th><th>Contenu</th><th>Engagement</th></tr></thead>
@@ -94,7 +94,7 @@
     <p>L'équipe précise et découpe en continu les éléments du Product Backlog. Le Guide nomme cette activité l'<a href="/fr/backlog-refinement">affinement du Product Backlog</a>.</p>
 
     <h2>Un sprint de 10 jours dans la boutique de vélos, jour par jour</h2>
-    <p>Exemple&nbsp;: l'équipe de Claire travaille en sprints de 2 semaines, soit 10 jours ouvrés. Elle estime ses demandes en points et en termine environ 24 par sprint.</p>
+    <p>Exemple&nbsp;: l'équipe de Claire travaille en sprints de 2 semaines, soit 10 jours ouvrés. Elle estime ses demandes en points, une unité relative de taille. Une demande de 8 points exige nettement plus d'effort qu'une demande de 3. L'équipe termine environ 24 points par sprint.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Jour</th><th>Ce qui se passe</th><th>Points terminés</th></tr></thead>
@@ -112,19 +112,19 @@
     <p>L'équipe compte donc 3 + 8 + 8 = 19 points sur les 24 prévus. L'objectif du sprint est atteint, puisqu'un client peut réserver son vélo et le retirer. Claire replace l'e-mail en haut du Product Backlog. En rétrospective, l'équipe décide d'écrire les tests en même temps que le code.</p>
 
     <h2>Les story points et le poker planning viennent de l'usage</h2>
-    <p>Le Guide Scrum demande aux Developers de donner une taille aux éléments du Product Backlog, sans dire comment. Il ne cite ni les <a href="/fr/story-points">story points</a> (les points de l'exemple), ni la <a href="/fr/user-story">user story</a>, ni la Definition of Ready.</p>
-    <p>Il ne cite pas non plus la <a href="/fr/velocite">vélocité</a>, le nombre de points terminés par sprint, qui vaut 19 dans l'exemple. Ces outils viennent des équipes.</p>
+    <p>Le Guide Scrum demande aux Developers de donner une taille aux éléments du Product Backlog, sans dire comment. Il ne cite ni les <a href="/fr/story-points">story points</a> (les points de l'exemple), ni la <a href="/fr/user-story">user story</a>, une demande écrite du point de vue de l'utilisateur. Il ne cite pas davantage la Definition of Ready, la liste des conditions qu'une demande remplit avant d'entrer dans un sprint.</p>
+    <p>Il ne cite pas non plus la <a href="/fr/velocite">vélocité</a>, le nombre de points terminés par sprint. Dans l'exemple, elle est d'environ 24 d'habitude, et de 19 pour ce sprint. Ces outils viennent des équipes.</p>
     <p>Au jour 6, l'équipe de Claire estime avec le <a href="/fr/planning-poker">poker planning</a>, une technique courante. Chacun choisit une carte en secret, puis tout le monde retourne sa carte en même temps.</p>
 
     <h2>Scrum appliqué à moitié ne s'appelle plus Scrum</h2>
     <p>La note de fin du Guide est nette. Une équipe peut n'appliquer que certaines parties de Scrum, mais le résultat ne sera pas du Scrum. Le Guide ajoute que Scrum sert de conteneur à d'autres techniques.</p>
-    <p>Scrum est la plus connue des approches que l'on range sous le nom de <a href="/fr/methode-agile">méthode agile</a>. Kanban en est une autre, sans sprint. Le comparatif <a href="/fr/kanban-vs-scrum">Kanban vs Scrum</a> détaille leurs différences.</p>
+    <p>Scrum est l'une des plus connues des approches que l'on range sous le nom de <a href="/fr/methode-agile">méthode agile</a>. Kanban y est souvent rangé aussi, et son guide n'impose pas de sprint. Le comparatif <a href="/fr/kanban-vs-scrum">Kanban vs Scrum</a> détaille leurs différences.</p>
 
     <h2>Questions fréquentes</h2>
     <h3>Que veut dire le mot Scrum&nbsp;?</h3>
     <p>Scrum désigne la mêlée au rugby, en anglais. Le mot ne forme aucun sigle et s'écrit donc avec une seule majuscule.</p>
     <h3>Qui a inventé Scrum&nbsp;?</h3>
-    <p>Ken Schwaber et Jeff Sutherland. Selon le Guide Scrum, ils l'ont présenté ensemble pour la première fois à la conférence OOPSLA en 1995, puis ils ont écrit la première version du Guide en 2010.</p>
+    <p>Ken Schwaber et Jeff Sutherland. Selon le Guide Scrum, ils l'ont présenté ensemble pour la première fois à OOPSLA, une conférence américaine sur la programmation, en 1995, puis ils ont écrit la première version du Guide en 2010.</p>
     <h3>Scrum sert-il seulement en informatique&nbsp;?</h3>
     <p>Non. Le Guide Scrum 2020 constate que des équipes l'emploient dans de nombreux domaines au-delà du logiciel, où Scrum est né. Il appelle Developers tous ceux qui font le travail, quel que soit leur métier.</p>
 

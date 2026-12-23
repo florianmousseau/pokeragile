@@ -39,7 +39,7 @@
     <h1>Backlog refinement&nbsp;: définition, déroulé d'une séance et durée</h1>
 
     <p class="lead">
-      Le backlog refinement, ou affinement du Product Backlog, consiste à découper et à préciser les prochains éléments de la liste de travail d'un produit. Le Guide Scrum 2020 en fait une activité continue de l'équipe Scrum, sans réunion ni durée imposées.
+      Le backlog refinement, ou affinement du Product Backlog, consiste à découper et à préciser les prochains éléments de la liste de travail d'un produit. Le Guide Scrum 2020 en fait une activité continue de l'équipe Scrum, sans réunion ni durée imposées. Scrum est un cadre de travail en équipe par cycles courts, les sprints, et le Guide Scrum est son texte de référence. L'équipe Scrum réunit un Product Owner, qui porte la valeur du produit, un <a href="/fr/scrum-master">Scrum Master</a>, qui veille à la bonne application de Scrum, et des développeurs.
     </p>
 
     <h2>Affinement, affinage et grooming désignent la même activité</h2>
@@ -48,9 +48,9 @@
     <p>Les équipes françaises disent aussi «&nbsp;affinage&nbsp;», ou gardent «&nbsp;refinement&nbsp;». Le mot «&nbsp;grooming&nbsp;» (toilettage) circule encore dans l'usage, et le Guide 2020 ne l'emploie pas. Cette page garde «&nbsp;affinement&nbsp;».</p>
 
     <h2>Le Guide Scrum en fait une activité continue, hors de ses cinq événements</h2>
-    <p><a href="/fr/scrum">Scrum</a> compte cinq événements&nbsp;: le Sprint, période de travail d'un mois au plus, et les quatre réunions qu'il contient. Ce sont le Sprint Planning, le <a href="/fr/daily-scrum">Daily Scrum</a>, la Sprint Review et la Sprint Retrospective. L'affinement n'en fait pas partie.</p>
+    <p><a href="/fr/scrum">Scrum</a> compte cinq événements&nbsp;: le Sprint, période de travail d'un mois au plus, et les quatre réunions qu'il contient. Le Sprint Planning ouvre le sprint, et l'équipe y choisit le travail à faire. Le <a href="/fr/daily-scrum">Daily Scrum</a> est le point quotidien de 15 minutes des développeurs. La Sprint Review présente le résultat du sprint, puis la Sprint Retrospective cherche comment mieux travailler. L'affinement n'en fait pas partie.</p>
     <p>Le Guide le décrit comme «&nbsp;une activité continue visant à ajouter des détails, tels qu'une description, un ordre et une taille&nbsp;». Une ligne de sa liste sur le déroulement du sprint dit&nbsp;: «&nbsp;Le Product Backlog est affiné si nécessaire&nbsp;».</p>
-    <p>Les rôles tiennent en deux phrases du Guide. Les développeurs qui feront le travail sont responsables de sa taille. Le <a href="/fr/product-owner">Product Owner</a>, responsable de la valeur du produit, les aide à comprendre les éléments et à trouver des compromis.</p>
+    <p>Les rôles tiennent en deux phrases du Guide. Les développeurs qui feront le travail sont responsables de sa taille. Le <a href="/fr/product-owner">Product Owner</a> peut les aider à comprendre les éléments et à trouver des compromis.</p>
     <p>La séance d'affinement inscrite à l'agenda vient donc de l'usage. Beaucoup d'équipes en tiennent une par semaine ou par sprint, et complètent par des échanges courts au fil des jours.</p>
 
     <h2>Un élément est prêt quand l'équipe peut le finir en un sprint</h2>
@@ -67,18 +67,18 @@
         <tr><td>0 h 00 à 0 h 05</td><td>Claire présente les trois éléments et leur ordre</td><td>Programme connu</td></tr>
         <tr><td>0 h 05 à 0 h 20</td><td>«&nbsp;Suivre ma livraison&nbsp;», questions et deux tours de vote</td><td>13 points, à découper</td></tr>
         <tr><td>0 h 20 à 0 h 40</td><td>Découpage en trois stories, un vote pour chacune</td><td>3, 5 et 5 points</td></tr>
-        <tr><td>0 h 40 à 0 h 50</td><td>«&nbsp;Appliquer un code promo&nbsp;», critères d'acceptation et vote</td><td>5 points</td></tr>
+        <tr><td>0 h 40 à 0 h 50</td><td>«&nbsp;Appliquer un code promo&nbsp;», critères d'acceptation (les conditions à vérifier pour valider la story) et vote</td><td>5 points</td></tr>
         <tr><td>0 h 50 à 0 h 57</td><td>«&nbsp;Filtrer les vélos par taille de cadre&nbsp;», vote</td><td>3 points</td></tr>
-        <tr><td>0 h 57 à 1 h 00</td><td>Relevé des questions restées ouvertes</td><td>2 questions, que Claire posera au transporteur</td></tr>
+        <tr><td>0 h 57 à 1 h 00</td><td>Relevé des questions restées ouvertes</td><td>2 questions, que Claire posera aux transporteurs</td></tr>
       </tbody>
     </table>
     </div>
-    <p>La séance a estimé 13 + 5 + 3, soit 21 points. Avec la story de 8 points déjà prête, le backlog compte 29 points prêts pour une vélocité de 24. Le prochain sprint planning a de quoi choisir.</p>
+    <p>La séance a estimé 13 + 5 + 3, soit 21 points. Avec la story de 8 points déjà prête, le backlog compte 29 points prêts pour une vélocité de 24. Les 2 questions ouvertes portent sur des détails et n'empêchent pas l'équipe de finir ces stories en un sprint.</p>
 
     <h2>Une story de 13 points devient trois stories de 3, 5 et 5 points</h2>
     <p>La story dit&nbsp;: «&nbsp;En tant que client, je veux suivre ma livraison pour savoir quand mon vélo arrive.&nbsp;» Au premier tour, Alice vote 8, Bob et Chloé 13, David 21. Les deux votes extrêmes s'expliquent.</p>
     <p>Alice imaginait un simple lien vers le site du transporteur. David compte deux transporteurs, chacun avec sa propre interface technique. Claire confirme les deux transporteurs. Au second tour, les quatre cartes affichent 13.</p>
-    <p>13 points représentent 54&nbsp;% de la vélocité de 24. L'équipe suit une règle tirée de l'usage et découpe toute story au-dessus de 8 points. Elle sépare donc la story en trois besoins que Claire peut livrer l'un sans l'autre.</p>
+    <p>13 points représentent 54&nbsp;% de la vélocité de 24. L'équipe suit une règle tirée de l'usage et découpe toute story au-dessus de 8 points. Elle sépare donc la story en trois besoins que l'équipe peut livrer l'un sans l'autre.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Story issue du découpage</th><th>Alice</th><th>Bob</th><th>Chloé</th><th>David</th><th>Points retenus</th></tr></thead>
@@ -89,12 +89,12 @@
       </tbody>
     </table>
     </div>
-    <p>Sur la deuxième story, David vote 8. Bob lui rappelle que l'historique des commandes sort du sprint en cours, et David se range à 5. Le total reste 3 + 5 + 5 = 13 points.</p>
+    <p>Sur la deuxième story, David vote 8. Bob lui rappelle que l'équipe termine la page d'historique des commandes dans le sprint en cours. Il restera seulement à y ajouter les étapes, et David se range à 5. Le total reste 3 + 5 + 5 = 13 points.</p>
     <p>Le découpage change surtout l'ordre. Claire place la story de 3 points en haut du backlog et descend celle de l'e-mail sous le code promo. Le client verra son numéro de suivi dès le prochain sprint, pour 3 points au lieu de 13.</p>
 
     <h2>Le Guide 2020 ne fixe aucune durée, l'édition 2017 parlait de 10&nbsp;%</h2>
     <p>Le Guide Scrum 2020 ne donne ni durée ni fréquence pour l'affinement. L'édition 2017 indiquait qu'il ne prend en général pas plus de 10&nbsp;% de la capacité de l'équipe de développement. Cette phrase a disparu en 2020.</p>
-    <p>Pour l'équipe de l'exemple, 4 développeurs x 10 jours x 7 heures donnent 280 heures par sprint. Le repère de 2017 autoriserait 28 heures, soit 7 heures par personne. La séance d'une heure coûte 4 heures aux développeurs, environ 1,4&nbsp;% de leur capacité. Les échanges courts et la préparation de Claire s'y ajoutent.</p>
+    <p>En comptant 7 heures de travail par jour, les 4 développeurs de l'exemple x 10 jours donnent 280 heures par sprint. Le repère de 2017 autoriserait 28 heures d'affinement par sprint, à répartir entre eux. La séance d'une heure coûte 4 heures aux développeurs, environ 1,4&nbsp;% de leur capacité. Les échanges courts et la préparation de Claire s'y ajoutent.</p>
 
     <h2>L'affinement prépare les éléments, le sprint planning les choisit</h2>
     <div class="table-wrap">

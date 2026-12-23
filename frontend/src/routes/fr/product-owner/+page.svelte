@@ -25,13 +25,8 @@
       },
       {
         '@type': 'Question',
-        name: 'Le Product Owner participe-t-il au daily scrum ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le daily scrum est une réunion quotidienne de 15 minutes destinée aux développeurs. Selon le Guide Scrum, le Product Owner y participe s\'il travaille lui-même sur des éléments du sprint, et il y vient alors comme développeur.' },
-      },
-      {
-        '@type': 'Question',
         name: 'Qui peut annuler un sprint ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le Product Owner, et lui seul. Le Guide Scrum prévoit ce cas quand l\'objectif du sprint devient obsolète, par exemple si la boutique renonce au paiement en trois fois au milieu du sprint.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le Product Owner, et lui seul. Le Guide Scrum prévoit ce cas quand l\'objectif du sprint devient obsolète, par exemple si l\'objectif était de lancer le paiement en trois fois et que la boutique y renonce.' },
       },
     ],
   })}<\/script>`}
@@ -48,7 +43,7 @@
     </p>
 
     <h2>Le Product Owner est redevable de la valeur du produit</h2>
-    <p><a href="/fr/scrum">Scrum</a> est un cadre de travail où une petite équipe livre un produit par périodes courtes, les sprints. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> y définit trois responsabilités («&nbsp;accountabilities&nbsp;» en anglais)&nbsp;: les développeurs, le Product Owner et le <a href="/fr/scrum-master">Scrum Master</a>. L'usage parle encore de «&nbsp;rôles&nbsp;», un mot que l'édition 2020 n'emploie plus.</p>
+    <p><a href="/fr/scrum">Scrum</a> est un cadre de travail où une petite équipe livre un produit par périodes courtes, les sprints. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> y définit trois responsabilités («&nbsp;accountabilities&nbsp;» en anglais)&nbsp;: les développeurs, le Product Owner et le <a href="/fr/scrum-master">Scrum Master</a>, qui aide l'équipe à appliquer Scrum. L'usage parle encore de «&nbsp;rôles&nbsp;», un mot que l'édition 2020 n'emploie plus.</p>
     <p>Selon le Guide, le Product Owner est «&nbsp;redevable de maximiser la valeur du produit résultant du travail de la Scrum Team&nbsp;», l'équipe Scrum. Il répond aussi de la gestion du Product Backlog, que le Guide détaille en quatre points.</p>
     <ul>
       <li>Formuler et communiquer l'Objectif de Produit, la cible à long terme de l'équipe.</li>
@@ -63,12 +58,12 @@
     <p>Claire confie à Chloé la rédaction des éléments qui concernent les retours de colis, un sujet que Chloé connaît mieux qu'elle. Ces éléments prennent souvent la forme d'une <a href="/fr/user-story">user story</a>, une phrase qui décrit un besoin du point de vue de l'utilisateur. Le Guide ne cite pas ce format, qui vient de l'usage. Claire relit chaque story et choisit sa place dans le backlog. Si une story se révèle inutile, Claire en répond devant la direction.</p>
 
     <h2>Le Product Owner est une seule personne</h2>
-    <p>Le Guide l'écrit en une phrase&nbsp;: «&nbsp;Le Product Owner est une personne et non un comité.&nbsp;» Il représente les besoins de nombreuses parties prenantes, les personnes que le produit concerne hors de l'équipe. Celui qui veut modifier le Product Backlog doit convaincre le Product Owner.</p>
+    <p>Le Guide l'écrit en une phrase&nbsp;: «&nbsp;Le Product Owner est une personne et non un comité.&nbsp;» Il peut représenter les besoins de nombreuses parties prenantes, les personnes que le produit concerne hors de l'équipe. Celui qui veut modifier le Product Backlog doit convaincre le Product Owner.</p>
     <p>Dans la boutique, le responsable du service client demande un suivi de livraison et la directrice commerciale un paiement en trois fois. Aucun des deux n'écrit dans le backlog. Chacun plaide sa demande auprès de Claire, qui tranche. Le Guide ajoute une condition à la réussite du Product Owner&nbsp;: toute l'organisation respecte ses décisions.</p>
 
     <h2>Son backlog ordonné&nbsp;: 6 stories, 42 points, 24 par sprint</h2>
     <p>Le Guide demande d'ordonner le backlog et ne donne aucune méthode. Il ne parle pas non plus de <a href="/fr/story-points">story points</a>, l'unité d'usage qui mesure la taille d'une story, ni de <a href="/fr/velocite">vélocité</a>, le nombre de points terminés par sprint. L'équipe de Claire termine en moyenne 24 points par sprint.</p>
-    <p>Claire note la valeur de chaque story de 1 à 10, d'après les demandes des clients et les ventes attendues. Les développeurs donnent les points, car le Guide confie la taille à ceux qui feront le travail. Claire divise ensuite la valeur par les points et classe les stories du plus grand résultat au plus petit.</p>
+    <p>Claire a choisi une méthode simple, parmi d'autres. Elle note la valeur de chaque story de 1 à 10, d'après les demandes des clients et les ventes attendues. Les développeurs donnent les points, car le Guide confie la taille à ceux qui feront le travail. Elle divise ensuite la valeur par les points et classe les stories du plus grand résultat au plus petit.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Ordre</th><th>Story</th><th>Valeur</th><th>Points</th><th>Valeur par point</th><th>Cumul des points</th></tr></thead>
@@ -85,24 +80,24 @@
     <p>Les quatre premières stories totalisent 24 points, la vélocité de l'équipe. Elles forment la proposition de Claire pour le prochain sprint. Les deux suivantes pèsent 18 points et attendent le sprint d'après. Ce calcul éclaire Claire, qui garde la décision. Si le transporteur change de système le mois prochain, elle remonte le suivi de livraison en tête sans refaire la division.</p>
 
     <h2>Un sprint de Claire, du jour 1 au jour 10</h2>
-    <p>Le Guide place le Product Owner dans trois des quatre événements que contient un sprint&nbsp;: la planification, la revue et la rétrospective. Entre ces rendez-vous, l'emploi du temps de Claire relève de l'usage.</p>
+    <p>Le Guide place le Product Owner dans trois des quatre événements que contient un sprint&nbsp;: la planification, la revue et la rétrospective. Le quatrième, le <a href="/fr/daily-scrum">daily scrum</a>, est une réunion quotidienne de 15 minutes destinée aux développeurs. Le Product Owner y vient seulement s'il développe aussi. Entre ces rendez-vous, l'emploi du temps de Claire relève de l'usage.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Jour</th><th>Ce que fait Claire</th><th>Origine</th></tr></thead>
       <tbody>
-        <tr><td>Jour 1</td><td>Au <a href="/fr/sprint-planning">sprint planning</a>, la réunion de planification, elle propose les quatre stories et dit ce qu'elles apportent au produit</td><td>Guide Scrum</td></tr>
+        <tr><td>Jour 1</td><td>Au <a href="/fr/sprint-planning">sprint planning</a>, la réunion de planification, elle explique comment augmenter la valeur du produit. Toute l'équipe écrit ensuite l'objectif du sprint, son but unique, ici «&nbsp;Un client paie en trois fois et suit sa livraison&nbsp;». Les développeurs sélectionnent alors les stories</td><td>Guide Scrum</td></tr>
         <tr><td>Jours 2 à 4</td><td>Elle répond aux questions des développeurs dans l'heure et rencontre le service client</td><td>Usage</td></tr>
-        <tr><td>Jour 5</td><td>Elle présente les stories suivantes pendant une heure d'<a href="/fr/backlog-refinement">affinement du backlog</a></td><td>Guide Scrum pour l'activité, usage pour l'horaire</td></tr>
+        <tr><td>Jour 5</td><td>Elle présente les stories suivantes pendant une heure d'<a href="/fr/backlog-refinement">affinement du backlog</a>, l'activité qui précise et découpe les éléments à venir</td><td>Guide Scrum pour l'activité, usage pour l'horaire</td></tr>
         <tr><td>Jours 6 à 9</td><td>Elle vérifie les stories terminées et rédige celles du sprint d'après</td><td>Usage</td></tr>
         <tr><td>Jour 10</td><td>En revue de sprint, elle discute de la suite avec les parties prenantes, puis elle participe à la <a href="/fr/retrospective">rétrospective</a></td><td>Guide Scrum</td></tr>
       </tbody>
     </table>
     </div>
-    <p>Au jour 1, les développeurs peuvent prendre moins que les 24 points proposés. Le Guide leur laisse le choix des éléments du sprint, en discussion avec le Product Owner.</p>
+    <p>Arriver au jour 1 avec quatre stories est un usage. Les développeurs peuvent prendre moins que les 24 points proposés, car le Guide leur laisse le choix des éléments du sprint, en discussion avec le Product Owner.</p>
 
-    <h2>Au poker planning, le Product Owner explique et ne vote pas</h2>
-    <p>Le <a href="/fr/planning-poker">poker planning</a> est une technique d'usage, absente du Guide. Chaque développeur choisit en secret une carte qui porte un nombre de points, puis tous retournent leur carte ensemble. Le Product Owner présente la story et répond aux questions. Il ne vote pas, puisque le Guide confie la taille aux développeurs. Le Guide lui reconnaît une influence&nbsp;: il les aide à comprendre le besoin et à choisir des compromis.</p>
-    <p>Au jour 5, l'équipe estime «&nbsp;Comparer deux vélos&nbsp;» dans une salle PokerAgile. Alice vote 5, Bob et Chloé 8, David 13. David imaginait une comparaison de tout le catalogue. Claire précise le besoin&nbsp;: deux vélos seulement, sur six caractéristiques. Au second tour, les quatre cartes affichent 8.</p>
+    <h2>Au poker planning, l'usage veut que le Product Owner explique sans voter</h2>
+    <p>Le <a href="/fr/planning-poker">poker planning</a> est une technique d'usage, absente du Guide. Chaque développeur choisit en secret une carte qui porte un nombre de points, puis tous retournent leur carte ensemble. Le Product Owner présente la story et répond aux questions. L'usage veut qu'il ne vote pas, sauf s'il développe lui-même. Cet usage s'accorde avec le Guide, qui confie la taille aux développeurs. Le Guide reconnaît au Product Owner une influence&nbsp;: il les aide à comprendre le besoin et à choisir des compromis.</p>
+    <p>Les 8 points de «&nbsp;Comparer deux vélos&nbsp;» datent de l'affinement du sprint précédent. L'équipe avait voté dans une salle PokerAgile, une salle de vote en ligne. Alice avait choisi 5, Bob et Chloé 8, David 13. David imaginait une comparaison de tout le catalogue. Claire avait précisé le besoin&nbsp;: deux vélos seulement, sur six caractéristiques. Au second tour, les quatre cartes affichaient 8.</p>
 
     <h2>Product owner et product manager&nbsp;: une frontière fixée par l'usage</h2>
     <p>Le Guide Scrum ne mentionne pas le product manager (chef de produit). La distinction vient des entreprises et change de l'une à l'autre. Voici un partage courant.</p>
@@ -121,10 +116,8 @@
     <h2>Questions fréquentes</h2>
     <h3>Le Product Owner est-il le chef de l'équipe&nbsp;?</h3>
     <p>Non. Le Guide Scrum écrit que l'équipe Scrum ne contient aucune hiérarchie. Le Product Owner décide de l'ordre du travail, et les développeurs décident seuls de la façon de le réaliser.</p>
-    <h3>Le Product Owner participe-t-il au daily scrum&nbsp;?</h3>
-    <p>Le daily scrum est une réunion quotidienne de 15 minutes destinée aux développeurs. Selon le Guide Scrum, le Product Owner y participe s'il travaille lui-même sur des éléments du sprint, et il y vient alors comme développeur.</p>
     <h3>Qui peut annuler un sprint&nbsp;?</h3>
-    <p>Le Product Owner, et lui seul. Le Guide Scrum prévoit ce cas quand l'objectif du sprint devient obsolète, par exemple si la boutique renonce au paiement en trois fois au milieu du sprint.</p>
+    <p>Le Product Owner, et lui seul. Le Guide Scrum prévoit ce cas quand l'objectif du sprint devient obsolète, par exemple si l'objectif était de lancer le paiement en trois fois et que la boutique y renonce.</p>
 
     <div class="cta">
       <a href="/fr" class="btn">Créer une salle</a>

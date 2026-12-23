@@ -21,12 +21,12 @@
       {
         '@type': 'Question',
         name: 'Faut-il une certification pour devenir Scrum Master ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le Guide Scrum n\'exige aucune certification et n\'en cite aucune. Les deux plus connues sont PSM (Professional Scrum Master), délivrée par Scrum.org, et CSM (Certified ScrumMaster), délivrée par Scrum Alliance. Chacune passe par un examen sur Scrum.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le Guide Scrum n\'exige aucune certification et n\'en cite aucune. Deux certifications connues sont PSM (Professional Scrum Master), délivrée par Scrum.org, et CSM (Certified ScrumMaster), délivrée par Scrum Alliance. Chacune passe par un examen sur Scrum.' },
       },
       {
         '@type': 'Question',
         name: 'Une équipe peut-elle faire du Scrum sans Scrum Master ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Pas selon le Guide Scrum. Sa définition de Scrum commence par le besoin d\'un Scrum Master. Sa note de fin ajoute qu\'une équipe peut appliquer une partie de Scrum, mais que le résultat ne s\'appelle plus Scrum.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Pas selon le Guide Scrum. Sa définition de Scrum dit que Scrum a besoin d\'un Scrum Master. Sa note de fin ajoute qu\'une équipe peut appliquer une partie de Scrum, mais que le résultat ne s\'appelle plus Scrum.' },
       },
     ],
   })}<\/script>`}
@@ -44,15 +44,15 @@
 
     <h2>Le Scrum Master est redevable d'établir Scrum et de l'efficacité de l'équipe</h2>
     <p><a href="/fr/scrum">Scrum</a> est un cadre de travail où une petite équipe livre un produit par périodes courtes, les sprints. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> y définit trois responsabilités («&nbsp;accountabilities&nbsp;» en anglais, «&nbsp;rôles&nbsp;» dans l'usage)&nbsp;: les développeurs, le <a href="/fr/product-owner">Product Owner</a>, qui ordonne le travail, et le Scrum Master.</p>
-    <p>Le Guide rend le Scrum Master redevable de deux choses. La première est d'établir Scrum tel que le Guide le définit. La seconde est l'efficacité de l'équipe Scrum, qu'il aide à améliorer ses pratiques. Le texte le décrit comme un leader au service de l'équipe et de l'organisation, puis range ses services en trois groupes.</p>
+    <p>Le Guide rend le Scrum Master redevable de deux choses. La première est d'établir Scrum tel que le Guide le définit. La seconde est l'efficacité de l'équipe Scrum, qu'il aide à améliorer ses pratiques. Le texte le décrit comme un leader au service de l'équipe et de l'organisation, puis range ses services en trois groupes. Il en cite quatre par groupe, sans présenter ces listes comme complètes.</p>
     <p>Exemple, suivi dans tout l'article. Hugo est Scrum Master d'une boutique de vélos en ligne. Claire est Product Owner. Alice, Bob, Chloé et David développent le site, par sprints de 2 semaines, soit 10 jours ouvrés.</p>
 
     <h2>Quatre services rendus à l'équipe Scrum</h2>
     <ul>
       <li>Accompagner les membres de l'équipe vers l'autogestion et la pluridisciplinarité. L'équipe décide seule qui fait quoi et réunit toutes les compétences utiles.</li>
-      <li>Aider l'équipe à se concentrer sur des incréments de grande valeur, les morceaux de produit utilisables. Chacun respecte la <a href="/fr/definition-of-done">Definition of Done</a>, la liste de critères d'un travail terminé.</li>
+      <li>Aider l'équipe à se concentrer sur des incréments de grande valeur, les morceaux de produit utilisables. Chaque incrément respecte la <a href="/fr/definition-of-done">Definition of Done</a>, la liste de critères d'un travail terminé.</li>
       <li>Faire lever les obstacles qui freinent l'équipe.</li>
-      <li>S'assurer que chaque événement Scrum a lieu et tient dans sa durée maximale (timebox).</li>
+      <li>S'assurer que chaque événement Scrum a lieu, qu'il est positif et productif, et qu'il tient dans sa durée maximale (timebox).</li>
     </ul>
     <p>Pour les obstacles, le Guide anglais écrit «&nbsp;causing the removal&nbsp;». Le Scrum Master obtient que l'obstacle disparaisse, par son action ou par celle d'un autre.</p>
 
@@ -63,7 +63,7 @@
       <li>L'aider à planifier le produit de façon empirique, à partir de ce que l'équipe observe.</li>
       <li>Rendre plus simple la collaboration avec les parties prenantes, les personnes que le produit concerne hors de l'équipe.</li>
     </ul>
-    <p>Hugo propose à Claire une heure d'<a href="/fr/backlog-refinement">affinement du backlog</a> au jour 5 de chaque sprint. Il lui montre aussi comment découper une <a href="/fr/user-story">user story</a>, un besoin décrit du point de vue de l'utilisateur, quand elle est trop grosse. Ces deux pratiques viennent de l'usage. Le Guide ne cite ni la user story ni cet horaire.</p>
+    <p>Hugo propose à Claire une heure d'<a href="/fr/backlog-refinement">affinement du backlog</a> au jour 5 de chaque sprint. Il lui montre aussi comment découper une <a href="/fr/user-story">user story</a>, un besoin décrit du point de vue de l'utilisateur, quand elle est trop grosse. Le Guide prévoit l'affinement, qui découpe et précise les éléments du backlog. L'heure fixe au jour 5 et la user story viennent de l'usage.</p>
 
     <h2>Quatre services rendus à l'organisation</h2>
     <ul>
@@ -101,7 +101,7 @@
         <tr><td>Jour 3</td><td>Après le <a href="/fr/daily-scrum">daily scrum</a>, la réunion quotidienne de 15 minutes des développeurs, Bob lui signale un blocage. Hugo appelle le service achats le matin même</td></tr>
         <tr><td>Jour 4</td><td>Il obtient l'accord des achats et relance le prestataire de paiement</td></tr>
         <tr><td>Jour 5</td><td>Bob reçoit ses accès le matin. Hugo veille à la durée de l'heure d'affinement</td></tr>
-        <tr><td>Jour 10</td><td>Il anime la <a href="/fr/retrospective">rétrospective</a>, où l'équipe décide de demander ses accès un sprint à l'avance</td></tr>
+        <tr><td>Jour 10</td><td>Il anime la <a href="/fr/retrospective">rétrospective</a>, la réunion de fin de sprint où l'équipe cherche quoi améliorer. L'équipe y décide de demander ses accès un sprint à l'avance</td></tr>
       </tbody>
     </table>
     </div>
@@ -109,7 +109,7 @@
     <p>Hugo obtient les accès pour le matin du jour 5. Bob a perdu 2 jours au lieu de 5, et il les a passés à aider Chloé. Il travaille les jours 5, 6, 7 et 8, puis termine la story au soir du jour 8. Le sprint finit à 24 points.</p>
 
     <h2>Au poker planning, Hugo anime et ne vote pas</h2>
-    <p>Le <a href="/fr/planning-poker">poker planning</a> est une technique d'estimation venue de l'usage. Chaque développeur choisit en secret une carte de points, puis tous retournent leur carte ensemble. Le Guide confie la taille des éléments aux développeurs qui feront le travail, et Hugo ne vote pas. Pendant l'affinement du jour 5, il ouvre une salle sur PokerAgile, donne la parole aux deux votes les plus éloignés et surveille l'heure.</p>
+    <p>Le <a href="/fr/planning-poker">poker planning</a> est une technique d'estimation venue de l'usage. Chaque développeur choisit en secret une carte de points, puis tous retournent leur carte ensemble. Le Guide confie la taille des éléments aux développeurs qui feront le travail, et Hugo ne vote pas. Pendant l'affinement du jour 5, il ouvre une salle sur PokerAgile, l'outil de vote en ligne de ce site. Il donne la parole aux deux votes les plus éloignés et surveille l'heure.</p>
 
     <h2>Cumuler Scrum Master et développeur&nbsp;: le Guide l'envisage</h2>
     <p>Le Guide compose l'équipe Scrum d'un Scrum Master, d'un Product Owner et de développeurs. Il envisage qu'un Scrum Master travaille aussi sur les éléments du sprint&nbsp;: il participe alors au daily scrum comme développeur. Le Guide ne dit rien du cumul avec la responsabilité de Product Owner, ni du nombre d'équipes qu'un Scrum Master peut servir.</p>
@@ -117,9 +117,9 @@
 
     <h2>Questions fréquentes</h2>
     <h3>Faut-il une certification pour devenir Scrum Master&nbsp;?</h3>
-    <p>Le Guide Scrum n'exige aucune certification et n'en cite aucune. Les deux plus connues sont PSM (Professional Scrum Master), délivrée par Scrum.org, et CSM (Certified ScrumMaster), délivrée par Scrum Alliance. Chacune passe par un examen sur Scrum.</p>
+    <p>Le Guide Scrum n'exige aucune certification et n'en cite aucune. Deux certifications connues sont PSM (Professional Scrum Master), délivrée par Scrum.org, et CSM (Certified ScrumMaster), délivrée par Scrum Alliance. Chacune passe par un examen sur Scrum.</p>
     <h3>Une équipe peut-elle faire du Scrum sans Scrum Master&nbsp;?</h3>
-    <p>Pas selon le Guide Scrum. Sa définition de Scrum commence par le besoin d'un Scrum Master. Sa note de fin ajoute qu'une équipe peut appliquer une partie de Scrum, mais que le résultat ne s'appelle plus Scrum.</p>
+    <p>Pas selon le Guide Scrum. Sa définition de Scrum dit que Scrum a besoin d'un Scrum Master. Sa note de fin ajoute qu'une équipe peut appliquer une partie de Scrum, mais que le résultat ne s'appelle plus Scrum.</p>
 
     <div class="cta">
       <a href="/fr" class="btn">Créer une salle</a>

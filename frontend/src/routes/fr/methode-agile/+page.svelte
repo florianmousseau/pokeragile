@@ -55,7 +55,7 @@
       </tbody>
     </table>
     </div>
-    <p>La colonne de droite garde sa place. Le Manifeste le dit en toutes lettres&nbsp;: «&nbsp;Nous reconnaissons la valeur des seconds éléments, mais privilégions les premiers.&nbsp;» Une équipe agile écrit donc de la documentation et suit un plan. Elle les fait passer après le logiciel qui fonctionne.</p>
+    <p>La colonne de droite garde sa place. Le Manifeste le dit en toutes lettres&nbsp;: «&nbsp;Nous reconnaissons la valeur des seconds éléments, mais privilégions les premiers.&nbsp;» Une équipe agile écrit donc toujours de la documentation et suit un plan. Quand elle doit choisir, le logiciel qui fonctionne passe avant la documentation, et l'adaptation au changement avant le plan.</p>
     <p>L'agilité désigne cette façon de travailler. «&nbsp;Méthode agile&nbsp;» est le mot d'usage pour toute approche qui s'en réclame.</p>
 
     <h2>Les 12 principes du Manifeste, en une ligne chacun</h2>
@@ -71,12 +71,12 @@
       <li>Tenir un rythme que l'équipe peut garder indéfiniment.</li>
       <li>Soigner en continu la technique et la conception.</li>
       <li>Rester simple, c'est-à-dire réduire le travail inutile.</li>
-      <li>Laisser l'équipe s'organiser elle-même.</li>
+      <li>Laisser l'équipe s'organiser elle-même, car les meilleures conceptions en sortent.</li>
       <li>Réfléchir à intervalles réguliers aux moyens de devenir plus efficace, puis changer en conséquence.</li>
     </ol>
 
     <h2>Sur le même projet, le cycle en V livre en semaine 12 et l'agile dès la semaine 2</h2>
-    <p>Le cycle en V déroule une seule fois les spécifications, le développement, les tests puis la livraison. Son nom vient du schéma en forme de V qui le représente. La méthode agile refait ces étapes à chaque cycle court, sur une petite part du produit.</p>
+    <p>Le cycle en V déroule une seule fois les spécifications, le développement, les tests puis la livraison. Son schéma dessine un V, car l'équipe descend du besoin au code, puis remonte en testant chaque étape de conception. La méthode agile refait ces étapes à chaque cycle court, sur une petite part du produit.</p>
     <p>Exemple&nbsp;: une boutique de vélos en ligne refait son parcours de commande. Claire, la <a href="/fr/product-owner">Product Owner</a> (responsable du produit), a listé le travail. Alice, Bob, Chloé et David l'estiment à 144 points, leur unité de taille. L'équipe termine environ 24 points par sprint, son cycle de 2 semaines. Il lui faut donc 144 / 24 = 6 sprints, soit 12 semaines.</p>
     <div class="table-wrap">
     <table>
@@ -92,16 +92,17 @@
     </table>
     </div>
     <p>Dans cet exemple, les deux équipes finissent le même jour. L'écart se voit à la semaine 6. En agile, des clients commandent déjà avec le nouveau parcours, et Claire constate qu'ils abandonnent à l'étape de la livraison.</p>
-    <p>Elle ajoute alors le retrait en magasin, estimé à 13 points, et retire la liste de souhaits, qui en valait 13 aussi. Le total reste à 144 points et la date tient. En cycle en V, personne n'a encore rien vu à la semaine 6, et l'équipe découvre l'abandon après la semaine 12.</p>
+    <p>Elle ajoute alors le retrait en magasin, estimé à 13 points, et retire la liste de souhaits, qui en valait 13 aussi. Le total reste à 144 points et la date tient. En cycle en V, aucun client n'a encore utilisé le nouveau parcours à la semaine 6, et l'équipe découvre l'abandon après la semaine 12.</p>
 
-    <h2>Scrum, Kanban et XP appliquent ces principes chacun à leur façon</h2>
-    <p><a href="/fr/scrum">Scrum</a> organise le travail en sprints d'un mois au plus, avec trois responsabilités, cinq événements et trois artefacts. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> le présente comme un cadre de travail et n'emploie jamais le mot «&nbsp;agile&nbsp;».</p>
-    <p>Kanban n'a pas de sprint. L'équipe affiche son travail sur un tableau, limite le nombre de tâches en cours et mesure le temps que chacune met à sortir. Le comparatif <a href="/fr/kanban-vs-scrum">Kanban vs Scrum</a> détaille leurs différences.</p>
+    <h2>Scrum, Kanban et XP sont trois approches proches de ces principes</h2>
+    <p><a href="/fr/scrum">Scrum</a> organise le travail en sprints d'un mois au plus. Il définit trois responsabilités (Product Owner, Scrum Master, développeurs) et cinq événements, soit le sprint et quatre réunions (planification, point quotidien, revue, rétrospective). Il ajoute trois artefacts, des objets de travail visibles de tous (Product Backlog, Sprint Backlog, Increment).</p>
+    <p>Scrum existait avant le Manifeste, puisque ses auteurs disent l'avoir développé au début des années 1990. Le <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer">Guide Scrum 2020</a> le présente comme un cadre de travail et n'emploie jamais le mot «&nbsp;agile&nbsp;».</p>
+    <p>Kanban n'a pas de sprint. L'équipe affiche son travail sur un tableau, limite le nombre de tâches en cours et mesure le temps que chacune met à sortir. Son guide de référence ne cite pas le Manifeste. Le comparatif <a href="/fr/kanban-vs-scrum">Kanban vs Scrum</a> détaille leurs différences.</p>
     <p>XP (Extreme Programming) porte sur la technique. Les développeurs y programment à deux et écrivent les tests avant le code. Kent Beck, son auteur, a signé le Manifeste, comme Ken Schwaber et Jeff Sutherland, les deux auteurs du Guide Scrum.</p>
 
     <h2>Le Manifeste ne parle ni de sprint, ni de story points, ni de poker planning</h2>
-    <p>Le Manifeste et ses principes ne décrivent aucune réunion et aucun outil. La <a href="/fr/user-story">user story</a> (une demande écrite du point de vue de l'utilisateur) et les <a href="/fr/story-points">story points</a> viennent des équipes. Ces points mesurent la taille d'une demande, comme les 144 points de l'exemple.</p>
-    <p>Le <a href="/fr/planning-poker">poker planning</a> vient lui aussi de l'usage. Chacun y vote en secret avec une carte, puis l'équipe retourne toutes les cartes en même temps. C'est une des techniques d'<a href="/fr/estimation-agile">estimation agile</a>.</p>
+    <p>Le Manifeste et ses principes ne décrivent aucune réunion et aucun outil. La <a href="/fr/user-story">user story</a> (une demande écrite du point de vue de l'utilisateur) vient d'XP, où Kent Beck a introduit le terme. Les <a href="/fr/story-points">story points</a> viennent des équipes. Ces points mesurent la taille d'une demande, comme les 144 points de l'exemple.</p>
+    <p>Le <a href="/fr/planning-poker">poker planning</a> a un auteur, James Grenning, l'un des 17 signataires, qui l'a décrit en 2002. Chacun y vote en secret avec une carte, puis l'équipe retourne toutes les cartes en même temps. C'est une des techniques d'<a href="/fr/estimation-agile">estimation agile</a>.</p>
 
     <h2>L'agilité sert quand le besoin est incertain, et sert peu quand tout est connu d'avance</h2>
     <p>Les repères qui suivent viennent de l'usage. Le Manifeste ne dit pas quand s'en passer.</p>
