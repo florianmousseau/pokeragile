@@ -37,8 +37,9 @@ function attributs(balise: string): Record<string, string> {
   return res;
 }
 
+// Tags are read up to 2000 characters, so reading a page costs its length.
 function metas(html: string): Record<string, string>[] {
-  return [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => attributs(m[0]));
+  return [...html.matchAll(/<meta\b[^>]{0,2000}>/gi)].map((m) => attributs(m[0]));
 }
 
 function meta(liste: Record<string, string>[], cle: string): string | null {
@@ -87,7 +88,7 @@ function etiquette(hote: string): string {
 // A tagline often fills og:site_name or the title ("Banque pour les
 // particuliers"); the candidate that matches the domain is the company.
 function nomDuSite(liste: Record<string, string>[], html: string, hote: string): string {
-  const titre = /<title[^>]*>([^<]*)<\/title>/i.exec(html)?.[1] ?? '';
+  const titre = /<title[^>]{0,2000}>([^<]*)<\/title>/i.exec(html)?.[1] ?? '';
   const candidats = [meta(liste, 'og:site_name'), meta(liste, 'application-name'), ...titre.split(/\s[|\-–—:]\s/)]
     .filter((c): c is string => !!c && !!c.trim())
     .map((c) => decoder(c).replace(/[\u200b-\u200f\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim())
@@ -105,7 +106,7 @@ function nomDuSite(liste: Record<string, string>[], html: string, hote: string):
 }
 
 function liens(html: string): Record<string, string>[] {
-  return [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => attributs(m[0]));
+  return [...html.matchAll(/<link\b[^>]{0,2000}>/gi)].map((m) => attributs(m[0]));
 }
 
 const taille = (a: Record<string, string>) => Math.max(0, ...(a.sizes ?? '').split(/\s+/).map((t) => Number.parseInt(t, 10) || 0));

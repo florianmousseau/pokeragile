@@ -179,3 +179,15 @@ func TestHead_IsAskedOnceEveryTenMinutes(t *testing.T) {
 		t.Fatalf("expected two reads of main, got %d", calls)
 	}
 }
+
+func TestReport_ACallerWhoHangsUpLeavesNoFailureBehind(t *testing.T) {
+	c := checker("70044cc", Head{}, nil)
+	c.Walk = func(ctx context.Context) error { return ctx.Err() }
+	c.Head = func(ctx context.Context) (Head, error) { return Head{SHA: "70044cc", Date: t0}, ctx.Err() }
+	gone, cancel := context.WithCancel(context.Background())
+	cancel()
+	c.Report(gone)
+	if r := c.Report(context.Background()); r.Alerte != OK {
+		t.Fatalf("expected green for the next caller, got %+v", r)
+	}
+}
