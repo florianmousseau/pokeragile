@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.95] - 2026-12-23
+
+- fix: tighten room, connection and request limits (#575)
+
 ## [0.0.94] - 2026-12-23
 
 - fix(compare): write full sentences and say the extension was tried in Chrome only (#572)
