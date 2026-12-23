@@ -119,8 +119,11 @@ type Snapshot struct {
 	// table from who has not voted yet: they anchor a vote.
 	HideSimilar bool `json:"hideSimilar,omitempty"`
 	// Cleared says the list was emptied in this room: a browser drops the
-	// stories it kept and that the room no longer holds.
-	Cleared bool `json:"cleared,omitempty"`
+	// stories it kept and that the room no longer holds. ClearedAt is the
+	// latest emptying the room knows of, in Unix milliseconds, this life or a
+	// former one a browser remembered: a story that joined before it is gone.
+	Cleared   bool  `json:"cleared,omitempty"`
+	ClearedAt int64 `json:"clearedAt,omitempty"`
 }
 
 // TimerDurations are the only countdowns a room accepts, in seconds.
@@ -148,7 +151,10 @@ type Room struct {
 	currentStory  int
 	// cleared is set once someone emptied the list: a history replayed after
 	// that would bring back what the team chose to drop.
-	cleared    bool
+	cleared bool
+	// clearedAt is the latest emptying known, in Unix milliseconds: see Forget.
+	clearedAt  int64
+	createdAt  time.Time
 	autoReveal bool
 	// hideSimilar keeps the delivered stories that look like the one on the
 	// table from who has not voted yet.
@@ -197,6 +203,7 @@ func New(id string, cards []string) *Room {
 		round:        1,
 		activity:     []ActivityEntry{},
 		lastActivity: time.Now(),
+		createdAt:    time.Now(),
 		grace:        DepartureGrace,
 		currentStory: -1,
 		connections:  make(map[string]int),
@@ -275,6 +282,7 @@ func (r *Room) buildSnapshot(masked bool) Snapshot {
 		References:  references(r.stories, r.cards),
 		HideSimilar: r.hideSimilar,
 		Cleared:     r.cleared,
+		ClearedAt:   r.clearedAt,
 	}
 }
 

@@ -149,3 +149,68 @@ describe('syncHistory', () => {
     expect(() => syncHistory(storage, 'team42', stateWith([]), null)).not.toThrow();
   });
 });
+
+describe('two tickets of the same title', () => {
+  const pay1 = { key: 'PAY-1', title: 'Refund', estimate: '3' };
+  const pay2 = { key: 'PAY-2', title: 'Refund', estimate: '' };
+
+  it('stay two stories, and one left unestimated does not take the other away', () => {
+    expect(mergeHistory([], [pay1, pay2])).toEqual([pay1]);
+    expect(mergeHistory([pay1, { ...pay2, estimate: '8' }], [pay1, pay2])).toEqual([pay1]);
+    expect(mergeHistory([], [pay1, { ...pay2, estimate: '8' }])).toHaveLength(2);
+  });
+
+  it('come back both after the server forgot the room', () => {
+    const storage = memoryStorage();
+    syncHistory(storage, 'team42', stateWith([pay1, { ...pay2, estimate: '8' }]), null);
+    const { sent, send } = recorder();
+    syncHistory(storage, 'team42', stateWith([]), send);
+    expect(sent[0].payload.split('\n').map((line) => JSON.parse(line).key)).toEqual(['PAY-1', 'PAY-2']);
+  });
+
+  it('a story typed twice with no ticket keeps its estimate', () => {
+    expect(mergeHistory([], [login, { title: 'Login', estimate: '' }])).toEqual([login]);
+  });
+});
+
+describe('a list emptied while a browser was away', () => {
+  const old = { title: 'Old sprint', estimate: '3', at: 1_000 };
+  const fresh = { title: 'New sprint', estimate: '5', at: 3_000 };
+
+  it('does not come back from the browser that missed the emptying', () => {
+    const storage = memoryStorage();
+    syncHistory(storage, 'team42', stateWith([old]), null);
+    // The server restarted and learned the emptying from another browser.
+    const { sent, send } = recorder();
+    syncHistory(storage, 'team42', stateWith([fresh], { clearedAt: 2_000 }), send);
+    expect(sent).toEqual([]);
+    expect(loadHistory(storage, 'team42')).toEqual([fresh]);
+  });
+
+  it('is told to a room that forgot it, before any replay', () => {
+    const storage = memoryStorage();
+    syncHistory(storage, 'team42', stateWith([fresh], { cleared: true, clearedAt: 2_000 }), null);
+    const { sent, send } = recorder();
+    syncHistory(storage, 'team42', stateWith([]), send);
+    expect(sent.map((m) => m.type)).toEqual(['forget', 'restore']);
+    expect(sent[0].payload).toBe('2000');
+    expect(JSON.parse(sent[1].payload)).toEqual(fresh);
+  });
+
+  it('is told even when this browser kept no story', () => {
+    const storage = memoryStorage();
+    syncHistory(storage, 'team42', stateWith([], { cleared: true, clearedAt: 2_000 }), null);
+    expect(loadHistory(storage, 'team42')).toEqual([]);
+    const { sent, send } = recorder();
+    syncHistory(storage, 'team42', stateWith([]), send);
+    expect(sent).toEqual([{ type: 'forget', payload: '2000' }]);
+  });
+
+  it('is not told again to a room that knows it', () => {
+    const storage = memoryStorage();
+    syncHistory(storage, 'team42', stateWith([], { clearedAt: 2_000 }), null);
+    const { sent, send } = recorder();
+    syncHistory(storage, 'team42', stateWith([], { clearedAt: 2_000 }), send);
+    expect(sent).toEqual([]);
+  });
+});

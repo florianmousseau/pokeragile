@@ -56,3 +56,18 @@ func TestRestore_ReplaysTheLinesABrowserKept(t *testing.T) {
 		t.Fatalf("unexpected story: %+v", stories[1])
 	}
 }
+
+func TestForget_TakesTheMomentABrowserRemembered(t *testing.T) {
+	rm := room.New("team42", nil)
+	t.Cleanup(rm.Stop)
+	rm.Join("p1", "Alice", false)
+	commands["restore"](rm, "p1", `{"title":"Old sprint","estimate":"3","at":1000}`, room.AnyRound)
+	commands["forget"](rm, "p1", "not a moment", room.AnyRound)
+	if got := len(rm.Snapshot().Stories); got != 1 {
+		t.Fatalf("a malformed moment emptied the list: %d stories", got)
+	}
+	commands["forget"](rm, "p1", "2000", room.AnyRound)
+	if snap := rm.Snapshot(); len(snap.Stories) != 0 || snap.ClearedAt != 2000 {
+		t.Fatalf("the old story stayed: %+v", snap)
+	}
+}

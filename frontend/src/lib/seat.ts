@@ -22,6 +22,8 @@ const CREDIT_KEY = 'cleanpoker:credit';
 
 /** Where a browser keeps the estimates and measures of a room address. */
 export const historyKey = (roomId: string) => `cleanpoker:history:${roomId}`;
+/** When this browser last saw the room's list emptied, in Unix milliseconds. */
+export const clearedKey = (roomId: string) => `cleanpoker:cleared:${roomId}`;
 
 function isSeat(value: unknown): value is Seat {
   if (typeof value !== 'object' || value === null) return false;

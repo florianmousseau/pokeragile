@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"slices"
 	"strings"
+	"time"
 	"unicode"
 	"unicode/utf8"
 )
@@ -13,7 +14,9 @@ import (
 // Actual is what it cost once delivered, and LooksLike the card its measure
 // is closest to among the other measured stories of the room. Key and URL
 // name the ticket it came from in the team's tracker, when it came from one:
-// the room only carries them, it never calls that address.
+// the room only carries them, it never calls that address. At is when the
+// story joined the list, in Unix milliseconds: a story kept from before the
+// list was emptied is not brought back.
 type Story struct {
 	Key       string  `json:"key,omitempty"`
 	URL       string  `json:"url,omitempty"`
@@ -21,6 +24,7 @@ type Story struct {
 	Estimate  string  `json:"estimate"`
 	Actual    *Actual `json:"actual,omitempty"`
 	LooksLike string  `json:"looksLike,omitempty"`
+	At        int64   `json:"at,omitempty"`
 }
 
 // Bounds on the list a room holds in memory.
@@ -132,7 +136,7 @@ func (r *Room) appendStory(ticket Story, out *StoriesAdded) {
 	case len(r.stories) >= MaxStories:
 		out.Full++
 	default:
-		r.stories = append(r.stories, Story{Key: key, URL: ticketURL(ticket.URL), Title: title})
+		r.stories = append(r.stories, Story{Key: key, URL: ticketURL(ticket.URL), Title: title, At: time.Now().UnixMilli()})
 		out.Added++
 		if title != trimmed {
 			out.Cut++
@@ -180,6 +184,7 @@ func (r *Room) ClearStories(initiatorID string) {
 		r.stories = nil
 		r.currentStory = -1
 		r.cleared = true
+		r.clearedAt = time.Now().UnixMilli()
 		r.logActivity(r.nameOf(initiatorID), "stories_cleared")
 	})
 }
