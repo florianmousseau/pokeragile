@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.96] - 2026-12-23
+
+- fix(room): keep a crowd connected and tell a page the room is full (#580)
+
 ## [0.0.95] - 2026-12-23
 
 - fix: tighten room, connection and request limits (#575)
