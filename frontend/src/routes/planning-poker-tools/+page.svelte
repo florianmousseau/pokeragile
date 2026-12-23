@@ -131,7 +131,8 @@
       </table>
     </div>
     <p class="source">
-      Chrome, Edge and Firefox, 100 tickets at most, no tracker token. It is in no store:
+      It installs in Chrome, Edge or Firefox, and was tried in Chrome only. It reads 100 tickets at
+      most and asks for no tracker token. It is in no store:
       <a href="https://github.com/florianmousseau/pokeragile/tree/main/extension" rel="noopener noreferrer">download and manual installation</a>.
     </p>
 
