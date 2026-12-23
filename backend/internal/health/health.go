@@ -92,6 +92,9 @@ type Checker struct {
 
 // Report runs what is due and judges everything.
 func (c *Checker) Report(ctx context.Context) Report {
+	// What is read here is kept for the next callers: one that hangs up must
+	// not leave them its cancellation as a failure.
+	ctx = context.WithoutCancel(ctx)
 	now := c.Now()
 	walk := c.walkConstat(ctx, now)
 	deploy, deployed := c.deployConstat(ctx, now)

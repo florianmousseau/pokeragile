@@ -112,7 +112,8 @@ in a browser.
 - **`/[id]` catches every unknown root URL** (rooms live there) and stays
   `noindex`.
 - **Rooms live in memory only**: erased 24 h after last activity and on each
-  deploy. No server-side persistence. A team's estimated stories are kept in each
+  deploy, or sooner on a full server: a room everyone left over an hour ago gives
+  its place to a new one. No server-side persistence. A team's estimated stories are kept in each
   participant's `localStorage` (`src/lib/history.ts`) and replayed by the `restore`
   command (`backend/internal/room/history.go`); the server decides what it accepts.
   `history.ts` is never imported statically. The legal notices describe this

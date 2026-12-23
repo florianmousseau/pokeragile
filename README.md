@@ -22,7 +22,7 @@ Observers follow a room without voting. Anyone in the room can switch a particip
 
 A voting timer of 30 s, 1, 2 or 5 minutes shows the same countdown to everyone. The story list takes stories pasted one per line. The team estimates them in turn, keeps the chosen card for each and exports the list as CSV or a Markdown table. A story can carry the key and the link of the ticket it comes from: a room address followed by `#import=` and the base64url of a JSON list of `{"key", "url", "title"}` adds those tickets on arrival, the fragment never reaches a server, and the exports give the key and the link back. An AI assistant can also join a room over MCP and vote like anyone, marked as an AI (see below).
 
-A dropped connection retries with exponential backoff, and a reload within 30 seconds takes the same seat back, vote included. Rooms live in the server's memory, with no database, and are deleted after 24 hours without activity.
+A dropped connection retries with exponential backoff, and a reload within 30 seconds takes the same seat back, vote included. Rooms live in the server's memory, with no database, and are deleted after 24 hours without activity. When the server is full, a room everyone left over an hour ago makes way for a new one.
 
 The pages use semantic HTML, work fully from the keyboard, and announce votes and results through live regions. They respect `prefers-reduced-motion`. The site targets WCAG 2.1 AA, and its [accessibility statement](https://pokeragile.com/accessibilite) rates it "partially conformant".
 

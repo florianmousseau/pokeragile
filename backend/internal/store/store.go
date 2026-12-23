@@ -19,7 +19,11 @@ const MaxRooms = 2000
 // never meant to be used.
 const UnjoinedTTL = 10 * time.Minute
 
-// ErrFull is returned when the server already holds MaxRooms rooms.
+// VacantBeforeEviction is how long a room must have been left before a full
+// server closes it to open another one.
+const VacantBeforeEviction = time.Hour
+
+// ErrFull is returned when the server holds MaxRooms rooms still in use.
 var ErrFull = errors.New("too many rooms")
 
 // Usage is the aggregate picture of how the service is used. It answers one
@@ -40,6 +44,7 @@ type Store struct {
 	mu                 sync.RWMutex
 	rooms              map[string]*room.Room
 	limit              int
+	evictAfter         time.Duration
 	since              time.Time
 	roomsCreated       int64
 	participantsJoined int64
@@ -53,9 +58,10 @@ func New() *Store {
 // NewWithLimit is New with another ceiling on the number of rooms.
 func NewWithLimit(limit int) *Store {
 	return &Store{
-		rooms: make(map[string]*room.Room),
-		limit: limit,
-		since: time.Now().UTC(),
+		rooms:      make(map[string]*room.Room),
+		limit:      limit,
+		evictAfter: VacantBeforeEviction,
+		since:      time.Now().UTC(),
 	}
 }
 
@@ -78,7 +84,7 @@ func (s *Store) CreateUncounted(cards []string) (string, error) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if len(s.rooms) >= s.limit {
+	if !s.makeRoom() {
 		return "", ErrFull
 	}
 	// Eight hex characters are 32 bits: a draw that lands on a live room
@@ -135,7 +141,34 @@ func (s *Store) CanHold(id string) bool {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	_, ok := s.rooms[id]
-	return ok || len(s.rooms) < s.limit
+	return ok || len(s.rooms) < s.limit || s.longestVacant() != ""
+}
+
+// makeRoom reports whether one more room fits, closing the one left for the
+// longest when the server is full. Callers hold s.mu.
+func (s *Store) makeRoom() bool {
+	if len(s.rooms) < s.limit {
+		return true
+	}
+	id := s.longestVacant()
+	if id == "" {
+		return false
+	}
+	s.rooms[id].Stop()
+	delete(s.rooms, id)
+	return true
+}
+
+// longestVacant names the room left for the longest, past the eviction delay,
+// or nothing. Callers hold s.mu.
+func (s *Store) longestVacant() string {
+	oldest, longest := "", s.evictAfter
+	for id, r := range s.rooms {
+		if idle, vacant := r.Vacant(); vacant && idle > longest {
+			oldest, longest = id, idle
+		}
+	}
+	return oldest
 }
 
 // GetOrCreate returns the room id, opening it if needed, and counts that
@@ -166,7 +199,7 @@ func (s *Store) getOrCreate(id string, cards []string, counted bool) (*room.Room
 	if r, ok := s.rooms[id]; ok {
 		return r, nil
 	}
-	if len(s.rooms) >= s.limit {
+	if !s.makeRoom() {
 		return nil, ErrFull
 	}
 	r := room.New(id, cards)

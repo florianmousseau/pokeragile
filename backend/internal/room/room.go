@@ -7,6 +7,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/florianmousseau/pokeragile/internal/pace"
 )
 
 type State string
@@ -33,6 +35,10 @@ const DepartureGrace = 30 * time.Second
 // seat rides in each broadcast state, and an assistant's seat has no
 // connection to lose, so it stays until the room itself expires.
 const MaxSeats = 50
+
+// MaxSeatConnections bounds the live sockets of one seat: a few tabs, and the
+// dead links of a phone that the server has not timed out yet.
+const MaxSeatConnections = 20
 
 type Player struct {
 	ID       string `json:"id"`
@@ -163,6 +169,9 @@ type Room struct {
 	// starts its grace once the last one is gone.
 	connections map[string]int
 	departures  map[string]*departure
+	// calls paces what assistants do through single requests, which no
+	// connection paces.
+	calls *pace.Cadence
 
 	// broadcast carries every outgoing message, private ones included: one
 	// channel keeps them in the order the room produced them.
@@ -204,6 +213,7 @@ func New(id string, cards []string) *Room {
 		currentStory: -1,
 		connections:  make(map[string]int),
 		departures:   make(map[string]*departure),
+		calls:        pace.New(time.Now()),
 		broadcast:    make(chan directMessage, 32),
 		subscribe:    make(chan subscription, 8),
 		unsubscribe:  make(chan string, 8),
@@ -229,6 +239,28 @@ func (r *Room) Expire(ttl, unjoinedTTL time.Duration) bool {
 		r.shut()
 	}
 	return true
+}
+
+// Vacant reports how long the room has been idle, and whether no person is
+// connected to it. An assistant's seat has no connection to lose, so it does
+// not hold the room.
+func (r *Room) Vacant() (time.Duration, bool) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	for id := range r.connections {
+		if p, ok := r.players[id]; ok && !p.AI {
+			return 0, false
+		}
+	}
+	return time.Since(r.lastActivity), true
+}
+
+// AllowCall spends one of the calls assistants may make on this room, and
+// reports false once they come too fast.
+func (r *Room) AllowCall() bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.calls.Allow(time.Now())
 }
 
 func (r *Room) Snapshot() Snapshot {
@@ -361,10 +393,17 @@ func (r *Room) JoinWithToken(playerID, token, name string, observer bool) {
 	r.JoinSeat(Player{ID: playerID, Name: name, Observer: observer}, token)
 }
 
-// JoinSeat seats p on its first connection; see JoinWithToken for token.
-func (r *Room) JoinSeat(p Player, token string) {
+// JoinSeat seats p on its first connection; see JoinWithToken for token. It
+// reports false when the room is full or closed: several arrivals may pass
+// Admits at once, only this one counts.
+func (r *Room) JoinSeat(p Player, token string) bool {
 	playerID, name, observer := p.ID, p.Name, p.Observer
+	seated := false
 	r.mutate(func() {
+		if len(r.players) >= MaxSeats {
+			return
+		}
+		seated = true
 		r.nextSeq++
 		r.players[playerID] = &Player{ID: playerID, Name: name, Observer: observer, AI: p.AI, token: token, seq: r.nextSeq}
 		r.everJoined = true
@@ -378,22 +417,20 @@ func (r *Room) JoinSeat(p Player, token string) {
 			r.logActivity(name, "joined")
 		}
 	})
+	return seated
 }
 
-// Admits reports whether this token takes a seat back, or a new seat fits
-// under MaxSeats.
+// Admits reports whether this token takes a seat back, within
+// MaxSeatConnections, or a new seat fits under MaxSeats.
 func (r *Room) Admits(token string) bool {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if len(r.players) < MaxSeats {
-		return true
-	}
 	for _, p := range r.players {
 		if token != "" && subtle.ConstantTimeCompare([]byte(p.token), []byte(token)) == 1 {
-			return true
+			return r.connections[p.ID] < MaxSeatConnections
 		}
 	}
-	return false
+	return len(r.players) < MaxSeats
 }
 
 // Rejoin hands a returning client the seat its token opens, with the vote it

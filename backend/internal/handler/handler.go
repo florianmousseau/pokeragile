@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/netip"
 	"os"
 	"strconv"
 	"strings"
@@ -14,6 +15,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/florianmousseau/pokeragile/internal/health"
+	"github.com/florianmousseau/pokeragile/internal/pace"
 	"github.com/florianmousseau/pokeragile/internal/room"
 	"github.com/florianmousseau/pokeragile/internal/store"
 	"github.com/google/uuid"
@@ -29,6 +31,7 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 	}
 	mux := http.NewServeMux()
 	admit := newAdmission(time.Now)
+	live := newSockets()
 
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
@@ -101,6 +104,10 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 
 	mux.HandleFunc("GET /rooms/{id}/ws", func(w http.ResponseWriter, r *http.Request) {
 		roomID := r.PathValue("id")
+		if utf8.RuneCountInString(roomID) > maxRoomIDLength {
+			http.Error(w, "room address too long", http.StatusBadRequest)
+			return
+		}
 		playerName := strings.TrimSpace(r.URL.Query().Get("name"))
 		observer := r.URL.Query().Get("observer") == "true"
 		ai := r.URL.Query().Get("ai") == "true"
@@ -124,13 +131,19 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 			http.Error(w, "origin not allowed", http.StatusForbidden)
 			return
 		}
+		source := sourceOf(r)
+		if !live.enter(source) {
+			http.Error(w, "too many connections from this address", http.StatusTooManyRequests)
+			return
+		}
+		defer live.leave(source)
 		if !s.CanHold(roomID) {
 			http.Error(w, "too many rooms", http.StatusServiceUnavailable)
 			return
 		}
 		// A room opened by its address is a creation like POST /rooms and
 		// passes the same admission; joining a room that exists does not.
-		if _, open := s.Get(roomID); !open && !isProbe(r) && !admit.allow(sourceOf(r)) {
+		if _, open := s.Get(roomID); !open && !isProbe(r) && !admit.allow(source) {
 			w.Header().Set("Retry-After", "600")
 			http.Error(w, "too many rooms from this address", http.StatusTooManyRequests)
 			return
@@ -219,6 +232,8 @@ const (
 	maxFrameBytes = 4 << 10
 	maxCards      = 64
 	maxCardLength = 16
+	// maxRoomIDLength is what the QR code and the assistants accept too.
+	maxRoomIDLength = 64
 )
 
 // deckFits also refuses what the home page form drops: a blank label is the
@@ -238,8 +253,12 @@ func deckFits(cards []string) bool {
 	return true
 }
 
+// isProbe recognizes the server's own walk: it calls from this machine and
+// never through the tunnel.
 func isProbe(r *http.Request) bool {
-	return r.Header.Get(health.ProbeHeader) == "1"
+	addr, err := netip.ParseAddrPort(r.RemoteAddr)
+	return err == nil && addr.Addr().Unmap().IsLoopback() &&
+		r.Header.Get(tunnelHeader) == "" && r.Header.Get(health.ProbeHeader) == "1"
 }
 
 // writeJSON answers with a JSON body. An empty 200 reads as no answer at all
@@ -306,7 +325,9 @@ func handleWS(conn *websocket.Conn, rm *room.Room, count counters, a arrival) {
 		// state that shows it in the room can read /stats and find itself
 		// counted. A seat taken back is not a new arrival.
 		count.join()
-		rm.JoinSeat(room.Player{ID: seat.ID, Name: a.name, Observer: a.observer, AI: a.ai}, token)
+		if !rm.JoinSeat(room.Player{ID: seat.ID, Name: a.name, Observer: a.observer, AI: a.ai}, token) {
+			return
+		}
 	}
 
 	go func() {
@@ -321,7 +342,7 @@ func handleWS(conn *websocket.Conn, rm *room.Room, count counters, a arrival) {
 		_ = conn.Close() // closing is the whole point; a second close changes nothing
 	}()
 
-	pace := newCadence(time.Now())
+	cadence := pace.New(time.Now())
 	for {
 		// A client that went silent (a network cut no TCP close announced)
 		// is dropped, and its seat starts its grace like any departure.
@@ -337,7 +358,7 @@ func handleWS(conn *websocket.Conn, rm *room.Room, count counters, a arrival) {
 		}
 		// Faster than any person: the socket closes, and an honest page that
 		// somehow got here reconnects to the same seat.
-		if !pace.allow(time.Now()) {
+		if !cadence.Allow(time.Now()) {
 			log.Printf("warn: command rate exceeded, closing connection")
 			return
 		}
@@ -349,7 +370,7 @@ func handleWS(conn *websocket.Conn, rm *room.Room, count counters, a arrival) {
 		}
 		run, ok := commands[action.Type]
 		if !ok {
-			log.Printf("unknown action: %s", action.Type)
+			log.Printf("unknown action: %.40q", action.Type)
 			continue
 		}
 		run(rm, seat.ID, action.Payload, action.Round)

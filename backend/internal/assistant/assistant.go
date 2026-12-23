@@ -15,6 +15,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/florianmousseau/pokeragile/internal/room"
 	"github.com/florianmousseau/pokeragile/internal/store"
@@ -40,6 +41,13 @@ const maxTitlesPerCall = 2 * room.MaxStories
 // with room for the spaces the join collapses. The room cuts the rest anyway.
 const maxTitleInput = 4 * room.MaxStoryLength
 
+// maxRequestBody bounds one request, held whole in memory while it is read: a
+// full list of titles fits several times.
+const maxRequestBody = 256 << 10
+
+// bodyTimeout bounds how long a request takes to arrive.
+var bodyTimeout = 10 * time.Second
+
 // headOf is the first n runes of s, read no further than they reach.
 func headOf(s string, n int) string {
 	count := 0
@@ -59,6 +67,7 @@ var (
 	errSeat     = errors.New("no seat matches this token in this room: join it first")
 	errName     = errors.New("name must be 1 to 30 characters")
 	errRoomFull = errors.New("the room holds its maximum of seats")
+	errTooFast  = errors.New("too many calls on this room: wait a few seconds")
 	errTooMany  = errors.New("too many stories in one call: a room holds 100 at most")
 	errGone     = errors.New("no open room at this address: check it, or ask a person to open it in a browser first")
 )
@@ -201,6 +210,9 @@ func (s service) seat(raw, token string) (*room.Room, string, error) {
 	if !ok {
 		return nil, "", errSeat
 	}
+	if !rm.AllowCall() {
+		return nil, "", errTooFast
+	}
 	return rm, id, nil
 }
 
@@ -216,9 +228,14 @@ func (s service) join(_ context.Context, _ *mcp.CallToolRequest, in joinIn) (*mc
 	if !rm.Admits("") {
 		return nil, joinOut{}, errRoomFull
 	}
+	if !rm.AllowCall() {
+		return nil, joinOut{}, errTooFast
+	}
 	token := uuid.New().String()
+	if !rm.JoinSeat(room.Player{ID: uuid.New().String(), Name: name, AI: true}, token) {
+		return nil, joinOut{}, errRoomFull
+	}
 	s.rooms.RecordJoin()
-	rm.JoinSeat(room.Player{ID: uuid.New().String(), Name: name, AI: true}, token)
 	return nil, joinOut{Seat: token, State: rm.Snapshot()}, nil
 }
 
@@ -424,12 +441,18 @@ func NewServer(rooms Rooms, version string) *mcp.Server {
 // carries the identity, so no session is kept between calls.
 func Handler(rooms Rooms, version string) http.Handler {
 	srv := NewServer(rooms, version)
-	return mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server { return srv }, &mcp.StreamableHTTPOptions{
+	calls := mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server { return srv }, &mcp.StreamableHTTPOptions{
 		Stateless:    true,
 		JSONResponse: true,
 		// The server listens on loopback behind the tunnel, with the public
 		// host in Host: the rebinding guard meant for local servers would
 		// refuse every request. It holds no private data to protect.
 		DisableLocalhostProtection: true,
+		MaxRequestBodyBytes:        maxRequestBody,
+	})
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// A connection that cannot take a deadline keeps the size cap alone.
+		_ = http.NewResponseController(w).SetReadDeadline(time.Now().Add(bodyTimeout))
+		calls.ServeHTTP(w, r)
 	})
 }
