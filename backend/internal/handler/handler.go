@@ -149,7 +149,11 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 			return
 		}
 		if rm, open := s.Get(roomID); open && !rm.Admits(token) {
-			http.Error(w, "room full", http.StatusServiceUnavailable)
+			if origin == "" {
+				http.Error(w, "room full", http.StatusServiceUnavailable)
+				return
+			}
+			websocket.Server{Handshake: originAlreadyChecked, Handler: tellFull}.ServeHTTP(w, r)
 			return
 		}
 		recordJoin := s.RecordJoin
@@ -174,6 +178,13 @@ func New(s *store.Store, allowedOrigins []string, probe func(ctx context.Context
 	})
 
 	return cors(allowed, mux)
+}
+
+// tellFull says to a page why it gets no seat, then lets the socket close: a
+// browser never shows a page the status of a refused handshake, so the 51st
+// person read "Reconnecting..." with no reason and no end.
+func tellFull(conn *websocket.Conn) {
+	_ = sendBounded(conn, room.Message{Type: "full"}) // a page already gone needs no reason
 }
 
 // linkDeck reads the deck a room address carries (?cards=1,2,3,5), used only
@@ -326,6 +337,9 @@ func handleWS(conn *websocket.Conn, rm *room.Room, count counters, a arrival) {
 		// counted. A seat taken back is not a new arrival.
 		count.join()
 		if !rm.JoinSeat(room.Player{ID: seat.ID, Name: a.name, Observer: a.observer, AI: a.ai}, token) {
+			if !rm.Admits("") {
+				tellFull(conn)
+			}
 			return
 		}
 	}
