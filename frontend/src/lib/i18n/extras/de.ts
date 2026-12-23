@@ -87,8 +87,8 @@ export const DE: Extras = {
   assign: {
     col: 'Geht an',
     label: (t: string) => `Wer übernimmt „${t}“`,
-    agent: 'Agent',
-    person: 'Person',
+    agent: 'KI-Agent',
+    person: 'Mensch',
   },
   readiness: {
     ready: 'kann sie übernehmen',

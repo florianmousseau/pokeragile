@@ -87,8 +87,8 @@ export const PT: Extras = {
   assign: {
     col: 'Para',
     label: (t: string) => `Quem assume «${t}»`,
-    agent: 'Agente',
-    person: 'Pessoa',
+    agent: 'Agente de IA',
+    person: 'Humano',
   },
   readiness: {
     ready: 'pode assumi-la',

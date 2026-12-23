@@ -78,20 +78,20 @@ describe('the stories panel', () => {
   it('gives the host two named buttons per kept story, and none on a story without estimate', () => {
     const html = panel([kept, draft, toAgent], true);
     expect(choices(html)).toEqual(['Who takes “CSV export”', 'Who takes “Login”']);
-    expect(cells(html)).toEqual(['AgentPerson', '-', 'AgentPerson']);
+    expect(cells(html)).toEqual(['AI agentHuman', '-', 'AI agentHuman']);
     expect(html).toContain('>Goes to</th>');
   });
 
   it('says which one is marked to a screen reader, not by colour alone', () => {
     const pressed = panel([toAgent], true).split('<button').slice(1)
       .filter((button) => button.includes('aria-pressed="true"')).map((button) => button.slice(button.indexOf('>') + 1, button.indexOf('</button>')));
-    expect(pressed).toEqual(['Agent']);
+    expect(pressed).toEqual(['AI agent']);
   });
 
   it('shows a guest the assignee in words, with no control', () => {
     const html = panel([kept, toAgent], false);
     expect(choices(html)).toEqual([]);
-    expect(cells(html)).toEqual(['-', 'Agent']);
+    expect(cells(html)).toEqual(['-', 'AI agent']);
   });
 
   it('shows a guest nothing new while no story is assigned', () => {
