@@ -13,14 +13,18 @@ import (
 // Actual is what it cost once delivered, and LooksLike the card its measure
 // is closest to among the other measured stories of the room. Key and URL
 // name the ticket it came from in the team's tracker, when it came from one:
-// the room only carries them, it never calls that address.
+// the room only carries them, it never calls that address. Assignee is who
+// the host said takes it, an agent or a person, and Declared what the
+// assistants at the table said of it at its last reveal.
 type Story struct {
-	Key       string  `json:"key,omitempty"`
-	URL       string  `json:"url,omitempty"`
-	Title     string  `json:"title"`
-	Estimate  string  `json:"estimate"`
-	Actual    *Actual `json:"actual,omitempty"`
-	LooksLike string  `json:"looksLike,omitempty"`
+	Key       string     `json:"key,omitempty"`
+	URL       string     `json:"url,omitempty"`
+	Title     string     `json:"title"`
+	Estimate  string     `json:"estimate"`
+	Actual    *Actual    `json:"actual,omitempty"`
+	LooksLike string     `json:"looksLike,omitempty"`
+	Assignee  string     `json:"assignee,omitempty"`
+	Declared  []Declared `json:"declared,omitempty"`
 }
 
 // Bounds on the list a room holds in memory.
@@ -211,6 +215,10 @@ func (r *Room) Estimate(initiatorID, card string, round int) {
 			return
 		}
 		r.stories[r.currentStory].Estimate = card
+		if card == "" {
+			// Only a kept story is assigned.
+			r.stories[r.currentStory].Assignee = ""
+		}
 		r.logActivity(r.nameOf(initiatorID), "estimated", r.stories[r.currentStory].Title)
 	})
 }

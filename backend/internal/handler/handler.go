@@ -381,6 +381,7 @@ var commands = map[string]command{
 		}
 	},
 	"measure": measure,
+	"assign":  assign,
 	"restore": restore,
 	"selectStory": func(rm *room.Room, id, p string, round int) {
 		if index, err := strconv.Atoi(p); err == nil {
@@ -405,6 +406,17 @@ func measure(rm *room.Room, id, p string, _ int) {
 		n[i] = v
 	}
 	_ = rm.ReportActual(id, n[0], room.Actual{Files: n[1], Added: n[2], Removed: n[3], Tests: n[4], Minutes: n[5]})
+}
+
+// assign reads "index,assignee", the assignee being "agent", "person" or
+// nothing, and marks the kept story. The room refuses anyone but the host.
+func assign(rm *room.Room, id, p string, _ int) {
+	position, assignee, found := strings.Cut(p, ",")
+	index, err := strconv.Atoi(position)
+	if !found || err != nil {
+		return
+	}
+	_ = rm.Assign(id, index, assignee)
 }
 
 // importStories reads one ticket per line, each a JSON object with a title

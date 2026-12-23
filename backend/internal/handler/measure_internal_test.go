@@ -56,3 +56,27 @@ func TestRestore_ReplaysTheLinesABrowserKept(t *testing.T) {
 		t.Fatalf("unexpected story: %+v", stories[1])
 	}
 }
+
+func TestAssign_TheHostMarksTheKeptStory(t *testing.T) {
+	rm := estimatedRoom(t)
+	commands["assign"](rm, "p1", "0,agent", room.AnyRound)
+	if got := rm.Snapshot().Stories[0].Assignee; got != room.AssigneeAgent {
+		t.Fatalf("got %q, want an agent", got)
+	}
+	commands["assign"](rm, "p1", "0,", room.AnyRound)
+	if got := rm.Snapshot().Stories[0].Assignee; got != "" {
+		t.Fatalf("the mark was not removed: %q", got)
+	}
+}
+
+func TestAssign_DropsAGuestAndAMalformedPayload(t *testing.T) {
+	rm := estimatedRoom(t)
+	rm.Join("p2", "Bob", false)
+	commands["assign"](rm, "p2", "0,agent", room.AnyRound)
+	for _, payload := range []string{"", "0", "agent", "zero,agent", "0,robot", "1,agent", "0,agent,person"} {
+		commands["assign"](rm, "p1", payload, room.AnyRound)
+	}
+	if got := rm.Snapshot().Stories[0].Assignee; got != "" {
+		t.Fatalf("the story was assigned to %q", got)
+	}
+}

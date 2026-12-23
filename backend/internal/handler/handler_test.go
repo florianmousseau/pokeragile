@@ -14,10 +14,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/florianmousseau/pokeragile/internal/assistant"
 	"github.com/florianmousseau/pokeragile/internal/handler"
 	"github.com/florianmousseau/pokeragile/internal/health"
 	"github.com/florianmousseau/pokeragile/internal/room"
 	"github.com/florianmousseau/pokeragile/internal/store"
+	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"golang.org/x/net/websocket"
 )
 
@@ -949,5 +951,108 @@ func TestWebSocket_OpeningRoomsByAddressIsAdmittedPerSource(t *testing.T) {
 	}
 	if dialFails(t, srv, first, "Bea") {
 		t.Fatal("joining a room that is open was refused after the burst")
+	}
+}
+
+// --- Who takes a story ---
+
+// assistantOn connects an MCP client to the rooms the server holds.
+func assistantOn(t *testing.T, s *store.Store) *mcp.ClientSession {
+	t.Helper()
+	ct, st := mcp.NewInMemoryTransports()
+	ctx := context.Background()
+	if _, err := assistant.NewServer(s, "test").Connect(ctx, st, nil); err != nil {
+		t.Fatalf("server connect: %v", err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "test"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatalf("client connect: %v", err)
+	}
+	t.Cleanup(func() { _ = cs.Close() })
+	return cs
+}
+
+// tool calls one MCP tool and decodes what it returned into out.
+func tool(t *testing.T, cs *mcp.ClientSession, name string, args map[string]any, out any) {
+	t.Helper()
+	res, err := cs.CallTool(context.Background(), &mcp.CallToolParams{Name: name, Arguments: args})
+	if err != nil || res.IsError {
+		t.Fatalf("%s: %v %+v", name, err, res)
+	}
+	raw, _ := json.Marshal(res.StructuredContent)
+	if err := json.Unmarshal(raw, out); err != nil {
+		t.Fatalf("%s: decode: %v", name, err)
+	}
+}
+
+// stateWhere reads the connection until a state satisfies ok.
+func stateWhere(t *testing.T, conn *websocket.Conn, ok func(room.Snapshot) bool) room.Snapshot {
+	t.Helper()
+	_ = conn.SetReadDeadline(time.Now().Add(5 * time.Second))
+	for {
+		msg := recv(t, conn)
+		if msg.Type != "state" {
+			continue
+		}
+		if snap := decodeSnap(t, msg); ok(snap) {
+			return snap
+		}
+	}
+}
+
+func TestAssign_AnAssistantDeclaresTheHostDecidesAndGetEstimatesSaysIt(t *testing.T) {
+	srv, s := newTestServerWithStore(t)
+	roomID := createRoom(t, srv)
+	host := wsConnect(t, srv, roomID, "Alice")
+	send(t, host, "addStories", "CSV export")
+	stateWhere(t, host, func(snap room.Snapshot) bool { return len(snap.Stories) == 1 })
+
+	cs := assistantOn(t, s)
+	var joined struct {
+		Seat string `json:"seat"`
+	}
+	tool(t, cs, "join_room", map[string]any{"room": roomID, "name": "Claude"}, &joined)
+	var voted struct{}
+	tool(t, cs, "vote", map[string]any{"room": roomID, "seat": joined.Seat, "card": "5",
+		"reason": "One export, no new screen.", "readiness": "ready"}, &voted)
+	hidden := stateWhere(t, host, func(snap room.Snapshot) bool { return len(snap.Players) == 2 && snap.Players[1].Vote != "" })
+	if got := hidden.Players[1].Readiness; got != "" {
+		t.Fatalf("the room shows %q before the reveal", got)
+	}
+
+	send(t, host, "show", "")
+	revealed := stateWhere(t, host, func(snap room.Snapshot) bool { return snap.State == room.StateRevealed })
+	if got := revealed.Players[1].Readiness; got != room.ReadinessReady {
+		t.Fatalf("the room shows %q at the reveal, want ready", got)
+	}
+	send(t, host, "estimate", "5")
+	kept := stateWhere(t, host, func(snap room.Snapshot) bool { return snap.Stories[0].Estimate == "5" })
+	if got := kept.Stories[0].Assignee; got != "" {
+		t.Fatalf("kept, the story already goes to %q", got)
+	}
+
+	guest := wsConnect(t, srv, roomID, "Bob")
+	send(t, guest, "assign", "0,person")
+	send(t, host, "assign", "0,agent")
+	stateWhere(t, host, func(snap room.Snapshot) bool { return snap.Stories[0].Assignee != "" })
+
+	var out struct {
+		Stories []struct {
+			Title    string          `json:"title"`
+			Estimate string          `json:"estimate"`
+			Assignee string          `json:"assignee"`
+			Declared []room.Declared `json:"declared"`
+		} `json:"stories"`
+	}
+	tool(t, cs, "get_estimates", map[string]any{"room": roomID}, &out)
+	if len(out.Stories) != 1 {
+		t.Fatalf("got %+v", out.Stories)
+	}
+	story := out.Stories[0]
+	if story.Estimate != "5" || story.Assignee != room.AssigneeAgent {
+		t.Fatalf("got %+v, want the estimate 5 assigned to an agent", story)
+	}
+	if len(story.Declared) != 1 || story.Declared[0] != (room.Declared{Name: "Claude", Readiness: room.ReadinessReady}) {
+		t.Fatalf("got %+v, want what Claude declared", story.Declared)
 	}
 }

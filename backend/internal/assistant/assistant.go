@@ -1,8 +1,9 @@
 // Package assistant serves the rooms to AI assistants over the Model Context
 // Protocol: an assistant joins a room as a marked participant, reads it, and
 // votes like anyone. It may add stories where a participant may, reads the
-// estimates the team kept, and reports what a delivered story cost. It never
-// reveals, starts a round, keeps an estimate or removes anybody.
+// estimates the team kept, and reports what a delivered story cost. It may
+// declare with its vote whether it could take the story. It never reveals,
+// starts a round, keeps an estimate, says who takes a story or removes anybody.
 package assistant
 
 import (
@@ -104,11 +105,12 @@ type roomIn struct {
 }
 
 type voteIn struct {
-	Room   string `json:"room" jsonschema:"the room address or id"`
-	Seat   string `json:"seat" jsonschema:"the token join_room returned"`
-	Card   string `json:"card" jsonschema:"one card of the room deck, or empty to withdraw the vote"`
-	Reason string `json:"reason,omitempty" jsonschema:"why this card, in one or two sentences; shown to the team at the reveal"`
-	Round  int    `json:"round,omitempty" jsonschema:"the round get_room or join_room returned; the vote is refused once the team has moved to another round"`
+	Room      string `json:"room" jsonschema:"the room address or id"`
+	Seat      string `json:"seat" jsonschema:"the token join_room returned"`
+	Card      string `json:"card" jsonschema:"one card of the room deck, or empty to withdraw the vote"`
+	Reason    string `json:"reason,omitempty" jsonschema:"why this card, in one or two sentences; shown to the team at the reveal"`
+	Readiness string `json:"readiness,omitempty" jsonschema:"whether you could take this story yourself: ready, or missing when you lack something, named in reason; shown to the team at the reveal; leave out to declare nothing"`
+	Round     int    `json:"round,omitempty" jsonschema:"the round get_room or join_room returned; the vote is refused once the team has moved to another round"`
 }
 
 type seatIn struct {
@@ -147,13 +149,15 @@ type addOut struct {
 }
 
 type estimate struct {
-	Key       string       `json:"key,omitempty" jsonschema:"the key of the ticket in the team's tracker, when the story came from one"`
-	URL       string       `json:"url,omitempty" jsonschema:"the link to that ticket"`
-	Title     string       `json:"title"`
-	Estimate  string       `json:"estimate" jsonschema:"the card the team kept, empty when none yet"`
-	OnTable   bool         `json:"onTable" jsonschema:"true for the story being estimated now"`
-	Actual    *room.Actual `json:"actual,omitempty" jsonschema:"what the story cost once delivered, when someone reported it"`
-	LooksLike string       `json:"looksLike,omitempty" jsonschema:"the card this measure is closest to among the other measured stories, empty while there are too few"`
+	Key       string          `json:"key,omitempty" jsonschema:"the key of the ticket in the team's tracker, when the story came from one"`
+	URL       string          `json:"url,omitempty" jsonschema:"the link to that ticket"`
+	Title     string          `json:"title"`
+	Estimate  string          `json:"estimate" jsonschema:"the card the team kept, empty when none yet"`
+	OnTable   bool            `json:"onTable" jsonschema:"true for the story being estimated now"`
+	Actual    *room.Actual    `json:"actual,omitempty" jsonschema:"what the story cost once delivered, when someone reported it"`
+	LooksLike string          `json:"looksLike,omitempty" jsonschema:"the card this measure is closest to among the other measured stories, empty while there are too few"`
+	Assignee  string          `json:"assignee,omitempty" jsonschema:"who the team said takes the story: agent or person; absent while the host has not said"`
+	Declared  []room.Declared `json:"declared,omitempty" jsonschema:"what each assistant at the table declared at the last reveal of the story: ready or missing"`
 }
 
 type reportIn struct {
@@ -270,7 +274,7 @@ func (s service) estimates(_ context.Context, _ *mcp.CallToolRequest, in roomIn)
 	snap := rm.Snapshot()
 	out := estimatesOut{Stories: make([]estimate, len(snap.Stories))}
 	for i, st := range snap.Stories {
-		out.Stories[i] = estimate{Key: st.Key, URL: st.URL, Title: st.Title, Estimate: st.Estimate, OnTable: i == snap.Current, Actual: st.Actual, LooksLike: st.LooksLike}
+		out.Stories[i] = estimate{Key: st.Key, URL: st.URL, Title: st.Title, Estimate: st.Estimate, OnTable: i == snap.Current, Actual: st.Actual, LooksLike: st.LooksLike, Assignee: st.Assignee, Declared: st.Declared}
 	}
 	out.Markdown = markdown(out.Stories)
 	return nil, out, nil
@@ -280,18 +284,47 @@ func (s service) estimates(_ context.Context, _ *mcp.CallToolRequest, in roomIn)
 // escape cannot be undone, then what would end the cell or open a link.
 var cell = strings.NewReplacer(`\`, `\\`, "|", `\|`, "[", `\[`, "]", `\]`, "<", "&lt;", "\n", " ", "\r", " ")
 
-func markdown(stories []estimate) string {
-	var b strings.Builder
-	if !slices.ContainsFunc(stories, func(st estimate) bool { return st.Key != "" }) {
-		b.WriteString("| # | Story | Estimate |\n| --- | --- | --- |\n")
-		for i, st := range stories {
-			fmt.Fprintf(&b, "| %d | %s | %s |\n", i+1, cell.Replace(st.Title), cell.Replace(st.Estimate))
-		}
-		return b.String()
+// column is one column of the Markdown table: its heading and the cell of a story.
+type column struct {
+	head string
+	cell func(estimate) string
+}
+
+// columns are the ones this list fills: the key and the assignee only show
+// once a story carries one.
+func columns(stories []estimate) []column {
+	has := func(field func(estimate) string) bool {
+		return slices.ContainsFunc(stories, func(st estimate) bool { return field(st) != "" })
 	}
-	b.WriteString("| # | Key | Story | Estimate |\n| --- | --- | --- | --- |\n")
+	key := func(st estimate) string { return st.Key }
+	assignee := func(st estimate) string { return st.Assignee }
+	var out []column
+	if has(key) {
+		out = append(out, column{"Key", key})
+	}
+	out = append(out,
+		column{"Story", func(st estimate) string { return st.Title }},
+		column{"Estimate", func(st estimate) string { return st.Estimate }})
+	if has(assignee) {
+		out = append(out, column{"Assignee", assignee})
+	}
+	return out
+}
+
+func markdown(stories []estimate) string {
+	cols := columns(stories)
+	var b strings.Builder
+	b.WriteString("| # |")
+	for _, c := range cols {
+		fmt.Fprintf(&b, " %s |", c.head)
+	}
+	b.WriteString("\n|" + strings.Repeat(" --- |", len(cols)+1) + "\n")
 	for i, st := range stories {
-		fmt.Fprintf(&b, "| %d | %s | %s | %s |\n", i+1, cell.Replace(st.Key), cell.Replace(st.Title), cell.Replace(st.Estimate))
+		fmt.Fprintf(&b, "| %d |", i+1)
+		for _, c := range cols {
+			fmt.Fprintf(&b, " %s |", cell.Replace(c.cell(st)))
+		}
+		b.WriteString("\n")
 	}
 	return b.String()
 }
@@ -305,7 +338,7 @@ func (s service) vote(_ context.Context, _ *mcp.CallToolRequest, in voteIn) (*mc
 	// error: it used to read a success and tell its user it had voted.
 	// A round read before the team moved on refuses the card instead of landing on another story;
 	// absent, it is room.AnyRound, which keeps the assistants written before it working.
-	if err := rm.CastVoteWithReason(id, in.Card, in.Reason, in.Round); err != nil {
+	if err := rm.CastBallot(id, room.Ballot{Card: in.Card, Reason: in.Reason, Readiness: in.Readiness, Round: in.Round}); err != nil {
 		return nil, stateOut{}, err
 	}
 	return nil, stateOf(rm), nil
@@ -354,6 +387,15 @@ returns the kept estimates, for you to write back to the tracker yourself:
 write back only a story whose estimate is not empty, and none whose title
 two stories share. PokerAgile connects to no tracker.
 
+The team also decides who takes each story, an agent or a person. With your
+vote you may declare "readiness": "ready" when you could take the story as it
+is written, "missing" when you lack something, which your reason names. Those
+are the only two values. It is a declaration, shown at the reveal beside your
+card: the host alone marks a kept story, and "assignee" in get_estimates says
+"agent" or "person" once the host has, with what each assistant declared
+("declared"). When the session is over, the stories that come to an agent are
+the ones whose assignee is "agent", never the ones you declared ready for.
+
 Once you have delivered a story the team estimated here, report what it cost
 with report_actual: files touched, lines added and removed, tests added, and
 the working time when you know it. Numbers only, never code, a file name or a
@@ -371,8 +413,8 @@ func NewServer(rooms Rooms, version string) *mcp.Server {
 	mcp.AddTool(srv, &mcp.Tool{Name: "join_room", Description: "Join a planning poker room as a participant marked as an AI. Returns the seat token and the room state."}, s.join)
 	mcp.AddTool(srv, &mcp.Tool{Name: "get_room", Description: "Read a room: the deck (cards), the round, the title of the story on the table (story), the delivered stories that look like it (similar), the story list, who voted, and the results once a person has revealed the votes.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}}, s.get)
 	mcp.AddTool(srv, &mcp.Tool{Name: "add_stories", Description: "Append story titles to the room's list, for instance the sprint's stories read from your user's tracker. Returns how many were added, how many were refused and why, and the room state; refused when the host locked the room."}, s.add)
-	mcp.AddTool(srv, &mcp.Tool{Name: "get_estimates", Description: "Read the story list with the estimate the team kept for each, as data and as a Markdown table. Call it before you vote, to place the story among the estimates already kept, and when the session is over, to write the estimates back to the tracker.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}}, s.estimates)
-	mcp.AddTool(srv, &mcp.Tool{Name: "vote", Description: "Vote one card of the room deck with a short reason, both hidden from the team until the reveal. An empty card withdraws the vote."}, s.vote)
+	mcp.AddTool(srv, &mcp.Tool{Name: "get_estimates", Description: "Read the story list with the estimate the team kept for each, as data and as a Markdown table. Call it before you vote, to place the story among the estimates already kept, and when the session is over, to write the estimates back to the tracker and to read who the team said takes each story (assignee: agent or person) and what each assistant declared (declared).", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}}, s.estimates)
+	mcp.AddTool(srv, &mcp.Tool{Name: "vote", Description: "Vote one card of the room deck with a short reason, and optionally declare readiness: ready when you could take the story yourself, missing when you lack something the reason names. All hidden from the team until the reveal. An empty card withdraws the vote."}, s.vote)
 	mcp.AddTool(srv, &mcp.Tool{Name: "report_actual", Description: "Report what a story the team estimated cost once delivered: files touched, lines added and removed, tests added, working time. Numbers only. Returns the list with each measure and the card it looks like; refused for a story with no kept estimate, and when the host locked the room."}, s.report)
 	mcp.AddTool(srv, &mcp.Tool{Name: "leave_room", Description: "Leave the room and give up the seat."}, s.leave)
 	return srv
