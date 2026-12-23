@@ -37,6 +37,7 @@ export const DE: Extras = {
     story_selected: (t: string) => `wechselt zu „${t}“.`,
     estimated: (t: string) => `hat die Schätzung von „${t}“ übernommen.`,
     measured: (t: string) => `hat „${t}“ gemessen.`,
+    assigned: (t: string) => `hat festgelegt, wer „${t}“ übernimmt.`,
     locked: 'hat den Raum gesperrt.',
     unlocked: 'hat den Raum geöffnet.',
     timer_started: 'hat den Timer gestartet.',
@@ -82,5 +83,15 @@ export const DE: Extras = {
   },
   results: {
     creditOption: 'PokerAgile-Zeile an kopierte Ergebnisse anhängen',
+  },
+  assign: {
+    col: 'Geht an',
+    label: (t: string) => `Wer übernimmt „${t}“`,
+    agent: 'KI-Agent',
+    person: 'Mensch',
+  },
+  readiness: {
+    ready: 'kann sie übernehmen',
+    missing: 'ihm fehlt etwas',
   },
 };

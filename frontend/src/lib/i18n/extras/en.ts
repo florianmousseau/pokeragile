@@ -37,6 +37,7 @@ export const EN: Extras = {
     story_selected: (t: string) => `moved to “${t}”.`,
     estimated: (t: string) => `kept the estimate of “${t}”.`,
     measured: (t: string) => `measured “${t}”.`,
+    assigned: (t: string) => `said who takes “${t}”.`,
     locked: 'locked the room.',
     unlocked: 'unlocked the room.',
     timer_started: 'started the timer.',
@@ -82,5 +83,15 @@ export const EN: Extras = {
   },
   results: {
     creditOption: 'Add the PokerAgile line to copied results',
+  },
+  assign: {
+    col: 'Goes to',
+    label: (t: string) => `Who takes “${t}”`,
+    agent: 'AI agent',
+    person: 'Human',
+  },
+  readiness: {
+    ready: 'can take it',
+    missing: 'is missing something',
   },
 };

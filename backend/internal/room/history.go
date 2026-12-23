@@ -8,7 +8,8 @@ import (
 // Restore replays the estimated stories a browser kept from an earlier life of
 // this room address: the room itself lives in memory and forgets them. A story
 // already in the list is left as it is, one whose card is not in the deck is
-// dropped, and a measure that is not valid is dropped alone. Nothing is
+// dropped, and a measure or an assignee that is not valid is dropped alone.
+// What the assistants declared is not replayed. Nothing is
 // replayed once the list was cleared here. It returns how many stories joined.
 func (r *Room) Restore(initiatorID string, kept []Story) int {
 	restored := 0
@@ -47,6 +48,9 @@ func (r *Room) restoreStory(story Story) bool {
 	if story.Actual != nil && story.Actual.valid() {
 		actual := *story.Actual
 		out.Actual = &actual
+	}
+	if slices.Contains(assignees, story.Assignee) {
+		out.Assignee = story.Assignee
 	}
 	r.stories = append(r.stories, out)
 	return true

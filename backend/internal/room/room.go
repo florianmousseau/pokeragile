@@ -45,6 +45,9 @@ type Player struct {
 	// Reason is the short explanation an assistant gives with its vote,
 	// hidden with the vote until the reveal.
 	Reason string `json:"reason,omitempty"`
+	// Readiness is what an assistant declares with its vote, one of the two
+	// fixed values, hidden with the vote until the reveal.
+	Readiness string `json:"readiness,omitempty"`
 	// token is what a returning client presents to take this seat back. It
 	// is unexported so no snapshot ever carries it to the other players.
 	token string
@@ -244,6 +247,7 @@ func (r *Room) buildSnapshot(masked bool) Snapshot {
 		}
 		if masked && r.state == StateVoting {
 			cp.Reason = ""
+			cp.Readiness = ""
 		}
 		players = append(players, &cp)
 	}
@@ -571,6 +575,20 @@ var (
 // CastVoteWithReason is CastVote with a short explanation, shown to the room
 // with the vote at the reveal. It returns why the vote was refused, if it was.
 func (r *Room) CastVoteWithReason(playerID, vote, reason string, round int) error {
+	return r.CastBallot(playerID, Ballot{Card: vote, Reason: reason, Round: round})
+}
+
+// Ballot is a vote with what an assistant says along with it.
+type Ballot struct {
+	Card      string
+	Reason    string
+	Readiness string
+	Round     int
+}
+
+// CastBallot is CastVoteWithReason with a declared readiness, shown with the
+// vote at the reveal. A readiness outside the two fixed values refuses the vote.
+func (r *Room) CastBallot(playerID string, b Ballot) error {
 	err := errRoomIsClosed
 	r.mutate(func() {
 		p, ok := r.players[playerID]
@@ -583,10 +601,10 @@ func (r *Room) CastVoteWithReason(playerID, vote, reason string, round int) erro
 			// can never reach the voter ahead of this answer.
 			r.publishTo(playerID, Message{Type: "vote", Payload: p.Vote})
 		}()
-		if err = r.refusal(p, vote, round); err != nil {
+		if err = r.refusal(p, b); err != nil {
 			return
 		}
-		r.record(p, vote, reason)
+		r.record(p, b)
 		if r.autoReveal && r.everyoneVoted() {
 			r.reveal("PokerAgile")
 		}
@@ -594,34 +612,38 @@ func (r *Room) CastVoteWithReason(playerID, vote, reason string, round int) erro
 	return err
 }
 
-// refusal says why p may not cast vote now, or nil: it takes a round still
+// refusal says why p may not cast b now, or nil: it takes a round still
 // voting, the round the voter saw, a participant, and a card of this room's
 // deck or nothing, since any other string from a scripted client would land
 // in everyone's results. Callers hold r.mu.
-func (r *Room) refusal(p *Player, vote string, round int) error {
+func (r *Room) refusal(p *Player, b Ballot) error {
 	switch {
 	case r.state != StateVoting:
 		return ErrRevealed
 	case p.Observer:
 		return ErrObserver
-	case !r.current(round):
+	case !r.current(b.Round):
 		return ErrOtherRound
-	case vote != "" && !slices.Contains(r.cards, vote):
+	case b.Card != "" && !slices.Contains(r.cards, b.Card):
 		return ErrNotInDeck
+	case b.Readiness != "" && !slices.Contains(readinesses, b.Readiness):
+		return ErrReadiness
 	}
 	return nil
 }
 
-// record sets the vote and its reason, an empty vote clearing both. Callers
-// hold r.mu.
-func (r *Room) record(p *Player, vote, reason string) {
-	p.Vote = vote
+// record sets the vote with its reason and its readiness, an empty vote
+// clearing all three. Callers hold r.mu.
+func (r *Room) record(p *Player, b Ballot) {
+	p.Vote = b.Card
 	p.Reason = ""
-	if vote == "" {
+	p.Readiness = ""
+	if b.Card == "" {
 		r.logActivity(p.Name, "unvoted")
 		return
 	}
-	p.Reason = cut(strings.TrimSpace(reason), MaxReasonLength)
+	p.Reason = cut(strings.TrimSpace(b.Reason), MaxReasonLength)
+	p.Readiness = b.Readiness
 	r.logActivity(p.Name, "voted")
 }
 
@@ -658,6 +680,11 @@ func (r *Room) reveal(by string) {
 		res.Votes = append(res.Votes, RevealedVote{ID: p.ID, Name: p.Name, Vote: p.Vote})
 	}
 	r.results = &res
+	if r.currentStory >= 0 {
+		// Frozen on the story: the next round clears the seats, and the
+		// assistant reads its stories once the session is over.
+		r.stories[r.currentStory].Declared = declarations(cast)
+	}
 	r.logActivity(by, "revealed")
 }
 
@@ -704,6 +731,7 @@ func (r *Room) newRound() {
 	for _, p := range r.players {
 		p.Vote = ""
 		p.Reason = ""
+		p.Readiness = ""
 	}
 	r.timerEnd = time.Time{}
 	r.state = StateVoting

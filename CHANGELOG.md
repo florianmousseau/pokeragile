@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.92] - 2026-12-23
+
+- fix(room): name the two assignees AI agent and Human in the five languages (#566)
+- feat(room): mark who takes a kept story and let assistants declare readiness (#565)
+- content(scrum): seven French articles on Scrum, agile and Kanban (#564)
+- fix(compare): name the one third-party domain on the French comparison page (#563)
+- content(compare): set Scrum Poker Online beside PokerAgile, line by line, from its own pricing page (#562)
+
 ## [0.0.91] - 2026-12-22
 
 - feat(extension): read a Linear cycle or backlog and write the estimates back (#559)

@@ -50,7 +50,8 @@
       Une régie publicitaire, un outil d'analyse ou une police distante voient chaque visite, et
       pour un employeur européen, chacun est un transfert à documenter.
       <strong>À vérifier</strong>&nbsp;: outils de développement du navigateur, onglet Réseau, rechargez.
-      Chaque domaine qui n'est pas celui du site est un tiers. Faites-le ici et vous n'en trouverez aucun.
+      Chaque domaine qui n'est pas celui du site est un tiers. Faites-le ici et le seul est
+      challenges.cloudflare.com, la vérification Cloudflare Turnstile, chargée après un geste.
     </p>
 
     <h2>4. L'accessibilité réelle, pas la mention</h2>
@@ -123,6 +124,32 @@
       outil intégré au gestionnaire de tickets fait le travail et PokerAgile non. Si la réunion a
       seulement besoin que les votes restent cachés jusqu'au dévoilement, l'intégration coûte plus
       cher qu'elle ne rapporte.
+    </p>
+
+    <h2>Scrum Poker Online, ligne par ligne</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fonction</th><th>Scrum Poker Online</th><th>PokerAgile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Salle sans compte</td><td>Oui</td><td>Oui</td></tr>
+          <tr><td>Vos propres cartes</td><td>Avec un compte gratuit</td><td>Oui, sans compte</td></tr>
+          <tr><td>Minuteur de vote</td><td>Premium, 40&nbsp;USD par an</td><td>Oui</td></tr>
+          <tr><td>Moyenne et médiane</td><td>Premium</td><td>Oui</td></tr>
+          <tr><td>Salle sans publicité</td><td>Premium du propriétaire de la salle</td><td>Oui</td></tr>
+          <tr><td>La même salle à chaque réunion</td><td>Premium</td><td>Oui, par son lien enregistré</td></tr>
+          <tr><td>Estimations exportées en CSV</td><td>Non</td><td>Oui</td></tr>
+          <tr><td>Langues</td><td>6, dont l'italien</td><td>5, sans l'italien</td></tr>
+          <tr><td>Intégration Jira native</td><td>Non</td><td>Non</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">
+      Lu le 22 décembre 2026 sur les pages
+      <a href="https://www.scrumpoker-online.org/en/pricing/" rel="noopener noreferrer nofollow">prix</a>
+      et <a href="https://www.scrumpoker-online.org/en/features/" rel="noopener noreferrer nofollow">fonctions</a>
+      de Scrum Poker Online.
     </p>
 
     <h2>Les outils que l'on nous cite le plus souvent</h2>
@@ -215,6 +242,8 @@
     border-radius: 4px;
     background: var(--color-surface);
   }
+
+  .source { font-size: 0.875rem; color: var(--color-text-muted); }
 
   .cta {
     margin-top: 2.5rem;

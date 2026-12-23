@@ -37,6 +37,7 @@ export const PT: Extras = {
     story_selected: (t: string) => `passa para «${t}».`,
     estimated: (t: string) => `escolheu a estimativa de «${t}».`,
     measured: (t: string) => `mediu «${t}».`,
+    assigned: (t: string) => `indicou quem assume «${t}».`,
     locked: 'bloqueou a sala.',
     unlocked: 'abriu a sala.',
     timer_started: 'iniciou o temporizador.',
@@ -82,5 +83,15 @@ export const PT: Extras = {
   },
   results: {
     creditOption: 'Adicionar a linha do PokerAgile aos resultados copiados',
+  },
+  assign: {
+    col: 'Para',
+    label: (t: string) => `Quem assume «${t}»`,
+    agent: 'Agente de IA',
+    person: 'Humano',
+  },
+  readiness: {
+    ready: 'pode assumi-la',
+    missing: 'falta-lhe algo',
   },
 };

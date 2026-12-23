@@ -5,23 +5,27 @@
   import { credit } from '#lib/credit.svelte.ts';
   import { copierTexte } from '#lib/presse-papiers.ts';
   import { isGap, linesOf, measurePayload } from '#lib/mesure-story.ts';
+  import { ASSIGNEES, assigneeOf, mayAssign, showsAssignees, togglePayload } from '#lib/assignee.ts';
   import { brouillon } from '#lib/brouillon-stories.svelte.ts';
 
   /** backend room.MaxStories */
   const MAX_STORIES = 100;
 
-  let { stories, references = [], current, T, X, canRun, onAdd, onClear, onSelect, onMeasure }: {
+  let { stories, references = [], current, T, X, canRun, isHost = false, onAdd, onClear, onSelect, onMeasure, onAssign }: {
     stories: Story[];
     references?: Reference[];
     current: number;
     T: Translation;
     X: Extras;
     canRun: boolean;
+    isHost?: boolean;
     onAdd: (text: string) => boolean;
     onClear: () => void;
     onSelect: (index: number) => void;
     // The "measure" command, ready to send: built here so the room page carries none of it.
     onMeasure: (payload: string) => boolean;
+    // The "assign" command, ready to send as well.
+    onAssign: (payload: string) => unknown;
   } = $props();
 
   let copied = $state(false);
@@ -30,6 +34,7 @@
   // A measure is compared with an estimate: only kept stories can take one.
   const kept = $derived(stories.map((story, index) => ({ story, index })).filter(({ story }) => story.estimate));
   const anyMeasured = $derived(stories.some((s) => s.actual));
+  const assignees = $derived(showsAssignees(isHost, stories));
 
   // Read from the form on submit: a bound select or number field would add
   // its Svelte helpers to the runtime every visitor of a room downloads.
@@ -88,6 +93,9 @@
           <tr>
             <th scope="col">{T.stories.colStory}</th>
             <th scope="col" class="col-estimate">{T.stories.colEstimate}</th>
+            {#if assignees}
+              <th scope="col" class="col-assign">{X.assign.col}</th>
+            {/if}
             {#if anyMeasured}
               <th scope="col" class="col-measure">{X.stories.colLines}</th>
               <th scope="col" class="col-measure">{X.stories.colLooksLike}</th>
@@ -96,6 +104,7 @@
         </thead>
         <tbody>
           {#each stories as story, i (i)}
+            {@const assignee = assigneeOf(story)}
             <tr class:on-table={i === current} aria-current={i === current ? 'true' : undefined}>
               <td>
                 {#if story.key}
@@ -112,6 +121,20 @@
                 {/if}
               </td>
               <td class="col-estimate">{story.estimate || '-'}</td>
+              {#if assignees}
+                <td class="col-assign" data-testid="story-assignee">
+                  {#if mayAssign(isHost, story)}
+                    <div class="assign" role="group" aria-label={X.assign.label(story.title)}>
+                      {#each ASSIGNEES as choice (choice)}
+                        <button class="btn btn-secondary btn-sm" class:chosen={assignee === choice} aria-pressed={assignee === choice}
+                          onclick={() => onAssign(togglePayload(i, assignee, choice))}>{X.assign[choice]}</button>
+                      {/each}
+                    </div>
+                  {:else}
+                    {assignee ? X.assign[assignee] : '-'}
+                  {/if}
+                </td>
+              {/if}
               {#if anyMeasured}
                 <td class="col-measure" data-testid="story-lines">{linesOf(story) ?? '-'}</td>
                 <td class="col-measure" class:gap={isGap(story)} data-testid="story-looks-like">{story.looksLike || '-'}</td>
@@ -202,6 +225,10 @@
   }
   .add-form button { align-self: flex-start; }
   .col-measure { width: 4.5rem; font-weight: 700; }
+  .assign { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  /* The mark is a sign and a weight, not a colour alone. */
+  .chosen { font-weight: 700; }
+  .chosen::before { content: '\2713\00A0'; }
   td.gap { color: var(--color-primary); }
   .references-title { font-size: 0.85rem; margin-top: 1rem; }
   .references { list-style: none; padding: 0; margin: 0.4rem 0 0; font-size: 0.875rem; }

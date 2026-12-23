@@ -33,6 +33,19 @@ describe('mergeHistory', () => {
     ]);
   });
 
+  it('keeps who the team said takes a story, and not what an assistant declared', () => {
+    const assigned: Story = { title: 'Refund', estimate: '5', assignee: 'agent', declared: [{ name: 'Claude', readiness: 'ready' }] };
+    expect(mergeHistory([], [assigned, login])).toEqual([
+      { title: 'Refund', estimate: '5', assignee: 'agent' },
+      { title: 'Login', estimate: '5' },
+    ]);
+  });
+
+  it('forgets the assignee the host took off', () => {
+    const before = [{ title: 'Refund', estimate: '5', assignee: 'agent' }];
+    expect(mergeHistory(before, [{ title: 'Refund', estimate: '5' }])).toEqual([{ title: 'Refund', estimate: '5' }]);
+  });
+
   it('keeps the ticket a story came from', () => {
     const ticket = { key: 'PAY-12', url: 'https://acme.atlassian.net/browse/PAY-12', title: 'Refund', estimate: '5', looksLike: '3' };
     expect(mergeHistory([], [ticket])).toEqual([
@@ -78,6 +91,14 @@ describe('syncHistory', () => {
       { title: 'Login', estimate: '5' },
     ]);
     expect(loadHistory(storage, 'team42')).toHaveLength(2);
+  });
+
+  it('replays who takes a story with its estimate', () => {
+    const storage = memoryStorage();
+    syncHistory(storage, 'team42', stateWith([{ ...login, assignee: 'person' }]), null);
+    const { sent, send } = recorder();
+    syncHistory(storage, 'team42', stateWith([]), send);
+    expect(JSON.parse(sent[0].payload)).toEqual({ title: 'Login', estimate: '5', assignee: 'person' });
   });
 
   it('replays only what the room does not hold, and nothing once it holds it all', () => {

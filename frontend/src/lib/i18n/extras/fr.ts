@@ -37,6 +37,7 @@ export const FR: Extras = {
     story_selected: (t: string) => `passe à «\u00A0${t}\u00A0».`,
     estimated: (t: string) => `a retenu l'estimation de «\u00A0${t}\u00A0».`,
     measured: (t: string) => `a mesuré «\u00A0${t}\u00A0».`,
+    assigned: (t: string) => `a dit qui prend «\u00A0${t}\u00A0».`,
     locked: 'a verrouillé la salle.',
     unlocked: 'a ouvert la salle.',
     timer_started: 'a lancé le minuteur.',
@@ -82,5 +83,15 @@ export const FR: Extras = {
   },
   results: {
     creditOption: 'Ajouter la ligne PokerAgile aux résultats copiés',
+  },
+  assign: {
+    col: 'Pour',
+    label: (t: string) => `Qui prend «\u00A0${t}\u00A0»`,
+    agent: 'Agent IA',
+    person: 'Humain',
+  },
+  readiness: {
+    ready: 'peut la prendre',
+    missing: 'il lui manque quelque chose',
   },
 };
