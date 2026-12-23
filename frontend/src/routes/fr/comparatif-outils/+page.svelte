@@ -61,7 +61,7 @@
       européenne sur l'accessibilité élargit par ailleurs l'obligation à de nombreux services
       numériques privés, et le secteur public français y est soumis depuis longtemps.
       <strong>À vérifier</strong>&nbsp;: rangez la souris, faites un tour complet au clavier avec
-      <kbd>Tab</kbd> et <kbd>Entrée</kbd>. Si vous ne pouvez pas voter sans souris, la réponse est
+      la tabulation et la touche Entrée. Si vous ne pouvez pas voter sans souris, la réponse est
       donnée.
     </p>
 
@@ -98,17 +98,17 @@
         </thead>
         <tbody>
           <tr><td>Mur de paiement</td><td>Aucun. Pas de version payante, pas de quota de sessions.</td></tr>
-          <tr><td>Sessions après la réunion</td><td>En mémoire vive, jamais écrites sur disque, supprimées 24 h après la dernière activité.</td></tr>
+          <tr><td>Sessions après la réunion</td><td>Elles restent en mémoire vive, sans jamais passer par le disque, et s'effacent 24 h après la dernière activité.</td></tr>
           <tr><td>Scripts tiers</td><td>Un seul&nbsp;: Cloudflare Turnstile, après un geste. Deux cookies techniques&nbsp;: langue et thème.</td></tr>
-          <tr><td>Accessibilité</td><td>WCAG 2.1 AA, navigation clavier complète, NVDA et VoiceOver, Lighthouse accessibilité 100.</td></tr>
-          <tr><td>Poids</td><td>Moins de 50 Ko de JavaScript à la première visite, accueil ou salle, compression brotli, mesuré à chaque intégration continue.</td></tr>
+          <tr><td>Accessibilité</td><td>Tout se fait au clavier, et avec NVDA ou VoiceOver. La page respecte WCAG 2.1 AA et Lighthouse lui donne 100.</td></tr>
+          <tr><td>Poids</td><td>La première visite charge moins de 50 Ko de JavaScript compressé.</td></tr>
           <tr><td>Perte de connexion</td><td>Reconnexion automatique du WebSocket, avec temporisation exponentielle.</td></tr>
           <tr><td>Code</td><td>Public, licence MIT.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Ce que PokerAgile ne sait pas faire</h2>
+    <h2>Les limites de PokerAgile</h2>
     <p>
       La liste est courte et volontaire, mais elle est disqualifiante pour certaines équipes. Autant
       le savoir avant d'ouvrir l'outil qu'après&nbsp;:
@@ -137,8 +137,8 @@
       </table>
     </div>
     <p class="source">
-      Chrome, Edge et Firefox, 100 tickets au plus, aucun jeton de l'outil de tickets. Elle n'est
-      dans aucun magasin d'extensions&nbsp;:
+      Elle s'installe dans Chrome, Edge ou Firefox et n'a été essayée que dans Chrome. Elle lit 100
+      tickets au plus et ne demande aucun jeton. Elle n'est dans aucun magasin d'extensions&nbsp;:
       <a href="https://github.com/florianmousseau/pokeragile/tree/main/extension" rel="noopener noreferrer">téléchargement et installation à la main</a>.
     </p>
 
@@ -250,14 +250,6 @@
     background: var(--color-surface);
   }
 
-  kbd {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    padding: 0.1rem 0.35rem;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    background: var(--color-surface);
-  }
 
   .source { font-size: 0.875rem; color: var(--color-text-muted); }
 
