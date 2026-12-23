@@ -48,6 +48,27 @@ const HALF = '½';
 /** What comes before the key in the address of a ticket: Jira, then Linear. */
 const TICKET_PATHS = ['/browse/', '/issue/'];
 
+/** The address of an item of a GitHub Project, after that of the project: it names the item, never the key. */
+const GITHUB_ITEM = /^(https:\/\/github\.com\/(?:orgs|users)\/[\w-]+\/projects\/\d+)\?pane=issue&itemId=\d+$/;
+
+/** The key a GitHub draft takes in the room. */
+const DRAFT = /^draft-\d+$/;
+
+/** What the popup calls a story: its key, or the title of a draft. @param {{ key: string, title: string }} story */
+export const nameOf = ({ key, title }) => (DRAFT.test(key) && title ? title : key);
+
+/**
+ * Whether an address is the one of this ticket, in this tracker or in any.
+ * @param {string} url
+ * @param {string} key
+ * @param {string | null} origin
+ */
+function isTicket(url, key, origin) {
+  const project = GITHUB_ITEM.exec(url)?.[1];
+  if (project) return origin === null || project === origin;
+  return TICKET_PATHS.some((path) => (origin === null ? url.endsWith(path + key) : url === origin + path + key));
+}
+
 /**
  * The number a card stands for, or null when it is not one (a size, a question mark).
  * @param {string} card
@@ -76,8 +97,7 @@ export function keptEstimates(stored, origin) {
   for (const story of Array.isArray(parsed) ? parsed : []) {
     const { key, url, title, estimate } = story ?? {};
     if (typeof key !== 'string' || typeof estimate !== 'string' || !estimate) continue;
-    if (typeof url !== 'string' || !TICKET_PATHS.some((path) => url.endsWith(path + key))) continue;
-    if (origin !== null && !TICKET_PATHS.some((path) => url === origin + path + key)) continue;
+    if (typeof url !== 'string' || !isTicket(url, key, origin)) continue;
     kept.push({ key, url, title: typeof title === 'string' ? title : '', estimate, points: pointsOf(estimate) });
   }
   return kept;
@@ -98,20 +118,22 @@ export function storedWithout(stored, origin) {
     return null;
   }
   const others = (Array.isArray(parsed) ? parsed : []).filter(
-    (story) => keptEstimates(JSON.stringify([story]), null).length === 1 && !String(story.url).startsWith(`${origin}/`),
+    (story) => keptEstimates(JSON.stringify([story]), null).length === 1 && keptEstimates(JSON.stringify([story]), origin).length === 0,
   );
   return others.length > 0 ? JSON.stringify(others) : null;
 }
 
 /**
  * What the extension keeps of a room until the click on the tracker: the key,
- * link and estimate of each ticket it imported itself, nothing else. A story
+ * link and estimate of each ticket it imported itself, and the title of a
+ * GitHub draft, whose key names nothing outside the room. A story
  * another participant added, even a link to the same tracker, is left out.
  * @param {string | null} stored what the room page wrote under `historyKey`
  * @param {string[] | null} imported the keys the extension opened the room with, null for a room opened before it kept them
+ * @param {string[] | null} [urls] the addresses it opened the room with: the link of a GitHub item says where to write, and the key does not vouch for it
  * @returns {string}
  */
-export function pendingOf(stored, imported) {
+export function pendingOf(stored, imported, urls = null) {
   let parsed;
   try {
     parsed = JSON.parse(stored ?? '[]');
@@ -120,7 +142,7 @@ export function pendingOf(stored, imported) {
   }
   const kept = (Array.isArray(parsed) ? parsed : [])
     .filter((story) => keptEstimates(JSON.stringify([story]), null).length === 1)
-    .filter((story) => imported === null || imported.includes(story.key))
-    .map(({ key, url, estimate }) => ({ key, url, estimate }));
+    .filter((story) => (imported === null || imported.includes(story.key)) && (urls === null || urls.includes(story.url)))
+    .map(({ key, url, title, estimate }) => ({ key, url, estimate, ...(DRAFT.test(key) && { title }) }));
   return JSON.stringify(kept);
 }

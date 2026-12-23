@@ -1,4 +1,4 @@
-import { historyKey, keptEstimates, newRoomId, pendingOf, roomAddress, roomOf, storedWithout } from './src/room.js';
+import { historyKey, keptEstimates, nameOf, newRoomId, pendingOf, roomAddress, roomOf, storedWithout } from './src/room.js';
 import { activeTab, forget, forgetOlder, openTab, recall, remember, requestIn, storedIn } from './src/tab.js';
 import { trackerName, trackerOf } from './src/trackers.js';
 import { counted, named, wordsOf } from './src/words.js';
@@ -47,7 +47,7 @@ async function showRoom(tab, roomId) {
   const opened = await recall(`board:${roomId}`);
   // Only the tickets the extension imported may be written back; a room opened before it kept them keeps the tracker check alone.
   const board = typeof opened === 'string' ? opened : (opened?.address ?? null);
-  const pending = pendingOf(stored, Array.isArray(opened?.keys) ? opened.keys : null);
+  const pending = pendingOf(stored, Array.isArray(opened?.keys) ? opened.keys : null, Array.isArray(opened?.urls) ? opened.urls : null);
   const kept = keptEstimates(pending, null);
   if (kept.length === 0) {
     add('p', words.noKept);
@@ -57,7 +57,7 @@ async function showRoom(tab, roomId) {
   const site = trackerName(kept[0].url);
   add('p', named(counted(words.kept, kept.length), site));
   const listing = add('ul', '');
-  for (const { key, estimate } of kept) line(listing, key, estimate);
+  for (const story of kept) line(listing, nameOf(story), story.estimate);
   if (board) button(named(words.backToBoard, site), () => openTab(board));
 }
 
@@ -88,15 +88,15 @@ async function showWrite(request, { tracker, board }, pending) {
   add('p', named(words.toWrite, tracker.name));
   const listing = add('ul', '');
   const lines = new Map();
-  for (const { key, estimate, points } of kept) {
-    const item = line(listing, key, fits(points) ? estimate : `${estimate} (${points === null ? words.leftOut : words.notHeld})`, !fits(points));
+  for (const story of kept) {
+    const { key, estimate, points } = story;
+    const item = line(listing, nameOf(story), fits(points) ? estimate : `${estimate} (${points === null ? words.leftOut : words.notHeld})`, !fits(points));
     lines.set(key, item.lastChild);
   }
   const choice = `field:${board.origin}:${board.id}`;
   const { fields, identified, refused } = await tracker.pointsFields(request, board);
   if (fields.length === 0) {
-    const none = tracker.name === 'Linear' ? words.estimatesOff : words.noField;
-    add('p', refused ? words.refusedLinear : none);
+    add('p', named(words[refused ? tracker.refused : tracker.noField], tracker.name));
     return;
   }
   // A field the board does not name is written only once the user chose it.
@@ -131,7 +131,7 @@ async function showWrite(request, { tracker, board }, pending) {
     if (tracker.name === 'Linear') add('p', words.scale);
     confirm = button(counted(words.confirm, estimates.length), async () => {
       if (!field) return;
-      const written = await tracker.writePoints(request, field, estimates.map(({ key, points }) => ({ key, points })), board);
+      const written = await tracker.writePoints(request, field, estimates.map(({ key, url, points }) => ({ key, url, points })), board);
       const asked = new Map(estimates.map(({ key, points }) => [key, points]));
       for (const { key, status, points } of written) {
         const moved = points !== undefined && points !== asked.get(key);
@@ -153,14 +153,13 @@ async function showOpen(request, { tracker, board }, address) {
   const status = add('p', words.reading);
   const tickets = await tracker.readBoard(request, board);
   if (tickets === null || tickets.length === 0) {
-    const refused = tracker.name === 'Linear' ? words.refusedLinear : words.refused;
-    status.textContent = tickets === null ? refused : words.noTicket;
+    status.textContent = named(tickets === null ? words[tracker.refused] : words.noTicket, tracker.name);
     return;
   }
   status.remove();
   button(counted(words.open, tickets.length), async () => {
     const roomId = newRoomId();
-    await remember({ [`board:${roomId}`]: { address: tracker.boardAddressOf(address), keys: tickets.map(({ key }) => key), le: Date.now() } });
+    await remember({ [`board:${roomId}`]: { address: tracker.boardAddressOf(address), keys: tickets.map(({ key }) => key), urls: tickets.map(({ url }) => url), le: Date.now() } });
     await openTab(roomAddress(roomId, tickets));
     globalThis.close();
   });

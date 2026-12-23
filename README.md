@@ -48,6 +48,8 @@ Then ask the assistant to join the room the team shares and estimate the story, 
 
 An assistant that already has access to Jira, Linear or GitHub can do the whole tour. It reads the sprint's stories there, adds them to the room and votes on each. It then reads the kept estimates and writes them back. PokerAgile connects to no tracker. The assistant works with the access it already has.
 
+Without an assistant, the [browser extension](extension/README.md) opens a room with the tickets of a GitHub Project, a Jira Cloud sprint or a Linear cycle, then writes the estimates back once you confirm.
+
 ```
 Take the stories of the current sprint in Linear and add them to my room https://pokeragile.com/ab12cd34.
 Vote on each one when it is on the table, with a one or two sentence reason.

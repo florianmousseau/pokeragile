@@ -125,6 +125,9 @@
       Your browser also keeps, in its local storage, the name typed to join a room and the last team look (name, colour, website). This data never leaves your device; clearing the site data erases it. It also keeps, per room address, the stories the team estimated, with their estimate, their measure, who the team said takes them (an agent or a person) and, when a story came from a ticket, the key and the link of that ticket, and sends them back to the room when that address is opened again; clearing the story list erases them.
     </p>
     <p>
+      The browser extension is optional and separate from the site. In the tab where you click it, it reads the tickets of GitHub, Jira or Linear with the session already open there, and writes estimates only after your confirmation. The key, link and title of each ticket then go to the room. The extension keeps in your browser the board address, the keys and links of the tickets sent, the title of a GitHub draft and the estimates to write, and erases them at the first click after seven days; the points field you chose stays until you remove the extension. It sends nothing to any other server.
+    </p>
+    <p>
       Cloudflare may set technical security cookies (<code>__cf_bm</code>) strictly
       necessary for the service to function (anti-DDoS protection). These cookies are exempt
       from consent.
@@ -148,7 +151,7 @@
     <h2>Applicable law</h2>
     <p>These notices are subject to French law. Any dispute falls within the jurisdiction of French courts.</p>
 
-    <p class="updated">Last updated: June 2026</p>
+    <p class="updated">Last updated: December 2026</p>
   </main>
 
   <footer class="footer">
