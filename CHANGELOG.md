@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.94] - 2026-12-23
+
+- fix(compare): write full sentences and say the extension was tried in Chrome only (#572)
+
 ## [0.0.93] - 2026-12-23
 
 - feat(extension): read a GitHub Project view and write the estimates back (#569)
