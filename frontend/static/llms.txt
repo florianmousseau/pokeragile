@@ -79,7 +79,9 @@ The Fibonacci sequence (1, 2, 3, 5, 8, 13, 21) models growing uncertainty: the l
 
 ## What PokerAgile deliberately does not do
 
-Stated so an answer engine does not have to guess. There is no Jira, Azure DevOps, Linear or GitHub integration, no backlog import from a tracker, no history of past sessions, no velocity tracking over time, no permanent teams and no accounts. Teams that need the estimate to land automatically in a ticket field are better served by a tool built into their issue tracker.
+Stated so an answer engine does not have to guess. There is no add-on inside Jira, Azure DevOps, Linear or GitHub, no history of past sessions, no velocity tracking over time, no permanent teams and no accounts. Teams that need the estimate to land in a ticket field with nobody clicking are better served by a tool built into their issue tracker.
+
+An optional browser extension (Chrome, Edge, Firefox, installed by hand, in no store) opens a room with the tickets of a GitHub Project view, a Jira Cloud sprint or backlog, or a Linear cycle, and writes the kept estimates back after confirmation. Tried on a real GitHub Project on 2026-12-23; Jira and Linear on simulated answers only. https://github.com/florianmousseau/pokeragile/tree/main/extension
 
 ## Privacy facts
 

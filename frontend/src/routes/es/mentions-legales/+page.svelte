@@ -126,6 +126,9 @@
       El navegador también guarda, en su almacenamiento local, el nombre escrito para unirse a una sala y la última apariencia de equipo (nombre, color, sitio). Estos datos no salen de su dispositivo; borrar los datos del sitio los elimina. También guarda, por dirección de sala, las historias que el equipo estimó, con su estimación, su medida, quién indicó el equipo que la toma (un agente o una persona) y, cuando una historia viene de un ticket, la clave y el enlace de ese ticket, y las devuelve a la sala cuando esa dirección se abre de nuevo; vaciar la lista de historias las elimina.
     </p>
     <p>
+      La extensión de navegador es opcional y está separada del sitio. En la pestaña donde usted hace clic en ella, lee los tickets de GitHub, Jira o Linear con la sesión ya abierta, y solo escribe las estimaciones después de su confirmación. La clave, el enlace y el título de cada ticket pasan entonces a la sala. La extensión guarda en su navegador la dirección del tablero, las claves y los enlaces de los tickets enviados, el título de un borrador de GitHub y las estimaciones por escribir, y los borra en el primer clic después de siete días; el campo de puntos elegido se conserva hasta que se quite la extensión. No envía nada a ningún otro servidor.
+    </p>
+    <p>
       Cloudflare puede depositar cookies técnicas de seguridad (<code>__cf_bm</code>) estrictamente
       necesarias para el buen funcionamiento del servicio (protección anti-DDoS). Estas cookies están exentas
       de consentimiento.
@@ -150,7 +153,7 @@
     <p>El presente aviso legal está sujeto al derecho francés. Cualquier litigio es competencia
     de los tribunales franceses.</p>
 
-    <p class="updated">Última actualización: junio de 2026</p>
+    <p class="updated">Última actualización: diciembre de 2026</p>
   </main>
 
   <footer class="footer">

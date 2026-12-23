@@ -108,15 +108,31 @@
       before opening it than after:
     </p>
     <ul>
-      <li><strong>No integrations</strong> with Jira, Azure DevOps, Linear or GitHub: stories are presented out loud.</li>
-      <li><strong>No backlog import from a tracker</strong>: stories are pasted one per line, and their estimates leave as CSV or a Markdown table, to paste back by hand.</li>
+      <li><strong>No add-on inside Jira, Azure DevOps, Linear or GitHub</strong>: tickets come and go through a browser extension, described below. Azure DevOps has none.</li>
       <li><strong>No history</strong> of past sessions, no velocity tracking over time. That is the direct price of criterion 2.</li>
       <li><strong>No permanent teams</strong>, no accounts.</li>
     </ul>
     <p>
-      If the estimate has to land automatically in a ticket's story points field, a tool built into
-      the issue tracker does that job and PokerAgile does not. If the meeting only needs votes to
-      stay hidden until the reveal, the integration costs more than it returns.
+      If the estimate has to land in the ticket with nobody clicking, a tool built into the issue
+      tracker does that job and PokerAgile does not.
+    </p>
+
+    <h2>The browser extension, tracker by tracker</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tracker</th><th>Opens a room with</th><th>Writes, after your confirmation</th><th>Tried on</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GitHub Projects</td><td>The open issues and drafts of a view</td><td>The number field of the points</td><td>A real project, December 23, 2026</td></tr>
+          <tr><td>Jira Cloud</td><td>The active sprint or the backlog</td><td>The story points field</td><td>Simulated answers only</td></tr>
+          <tr><td>Linear</td><td>A cycle or a view of a team</td><td>The estimate</td><td>Simulated answers only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">
+      Chrome, Edge and Firefox, 100 tickets at most, no tracker token. It is in no store:
+      <a href="https://github.com/florianmousseau/pokeragile/tree/main/extension" rel="noopener noreferrer">download and manual installation</a>.
     </p>
 
     <h2>Scrum Poker Online, line by line</h2>
@@ -134,7 +150,7 @@
           <tr><td>Same room for every meeting</td><td>Premium</td><td>Yes, from its saved link</td></tr>
           <tr><td>Estimates exported as CSV</td><td>No</td><td>Yes</td></tr>
           <tr><td>Languages</td><td>6, Italian included</td><td>5, no Italian</td></tr>
-          <tr><td>Built-in Jira integration</td><td>No</td><td>No</td></tr>
+          <tr><td>Built-in Jira integration</td><td>No</td><td>No, a browser extension</td></tr>
         </tbody>
       </table>
     </div>

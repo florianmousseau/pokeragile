@@ -128,6 +128,9 @@
       Ihr Browser speichert außerdem lokal den Namen, mit dem Sie einem Raum beitreten, und das letzte Team-Design (Name, Farbe, Website). Diese Daten verlassen Ihr Gerät nicht; das Löschen der Website-Daten entfernt sie. Er speichert außerdem pro Raumadresse die Storys, die das Team geschätzt hat, mit Schätzung, Messung, der Angabe, wer sie laut Team übernimmt (ein Agent oder eine Person), und, wenn eine Story aus einem Ticket stammt, dem Schlüssel und dem Link dieses Tickets, und sendet sie an den Raum zurück, wenn diese Adresse erneut geöffnet wird; das Leeren der Story-Liste löscht sie.
     </p>
     <p>
+      Die Browser-Erweiterung ist optional und von der Website getrennt. In dem Tab, in dem Sie sie anklicken, liest sie die Tickets von GitHub, Jira oder Linear mit der dort offenen Sitzung und schreibt Schätzungen erst nach Ihrer Bestätigung. Schlüssel, Link und Titel jedes Tickets gehen dann in den Raum. Die Erweiterung speichert in Ihrem Browser die Adresse des Boards, die Schlüssel und Links der gesendeten Tickets, den Titel eines GitHub-Entwurfs und die zu schreibenden Schätzungen und löscht sie beim ersten Klick nach sieben Tagen; das gewählte Punktefeld bleibt, bis Sie die Erweiterung entfernen. An andere Server sendet sie nichts.
+    </p>
+    <p>
       Cloudflare kann technische Sicherheits-Cookies setzen (<code>__cf_bm</code>), die für das
       ordnungsgemäße Funktionieren des Dienstes unbedingt erforderlich sind (DDoS-Schutz). Diese Cookies sind
       von der Einwilligungspflicht befreit.
@@ -153,7 +156,7 @@
     <p>Diese Hinweise unterliegen französischem Recht. Alle Streitigkeiten fallen in die Zuständigkeit
     der französischen Gerichte.</p>
 
-    <p class="updated">Letzte Aktualisierung: Juni 2026</p>
+    <p class="updated">Letzte Aktualisierung: Dezember 2026</p>
   </main>
 
   <footer class="footer">

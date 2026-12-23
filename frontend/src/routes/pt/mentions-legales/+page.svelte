@@ -126,6 +126,9 @@
       O navegador também guarda, no seu armazenamento local, o nome escrito para entrar numa sala e a última aparência de equipe (nome, cor, site). Estes dados não saem do seu dispositivo; apagar os dados do site remove-os. Guarda também, por endereço de sala, as histórias que a equipe estimou, com a estimativa, a medida, quem a equipe indicou para a assumir (um agente ou uma pessoa) e, quando uma história vem de um ticket, a chave e o link desse ticket, e devolve-as à sala quando esse endereço é reaberto; esvaziar a lista de histórias remove-as.
     </p>
     <p>
+      A extensão de navegador é opcional e separada do site. No separador onde clica nela, lê os tickets do GitHub, do Jira ou do Linear com a sessão já aberta, e só escreve as estimativas depois da sua confirmação. A chave, o link e o título de cada ticket seguem então para a sala. A extensão guarda no seu navegador o endereço do quadro, as chaves e os links dos tickets enviados, o título de um rascunho do GitHub e as estimativas por escrever, e apaga-os no primeiro clique após sete dias; o campo de pontos escolhido fica até a extensão ser removida. Não envia nada a nenhum outro servidor.
+    </p>
+    <p>
       O Cloudflare pode depositar cookies técnicos de segurança (<code>__cf_bm</code>) estritamente
       necessários para o bom funcionamento do serviço (proteção anti-DDoS). Estes cookies estão isentos
       de consentimento.
@@ -150,7 +153,7 @@
     <p>O presente aviso legal está sujeito ao direito francês. Qualquer litígio é da competência
     dos tribunais franceses.</p>
 
-    <p class="updated">Última atualização: junho de 2026</p>
+    <p class="updated">Última atualização: dezembro de 2026</p>
   </main>
 
   <footer class="footer">

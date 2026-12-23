@@ -114,16 +114,32 @@
       le savoir avant d'ouvrir l'outil qu'après&nbsp;:
     </p>
     <ul>
-      <li><strong>Aucune intégration</strong> Jira, Azure DevOps, Linear ou GitHub&nbsp;: les stories se présentent à la voix.</li>
-      <li><strong>Aucun import de backlog depuis un outil de tickets</strong>&nbsp;: les stories se collent une par ligne, et leurs estimations repartent en CSV ou en tableau Markdown, à recoller à la main.</li>
+      <li><strong>Aucun module dans Jira, Azure DevOps, Linear ou GitHub</strong>&nbsp;: les tickets vont et viennent par une extension de navigateur, décrite plus bas. Azure DevOps n'en a pas.</li>
       <li><strong>Aucun historique</strong> des sessions passées, aucun suivi de vélocité dans le temps. C'est la contrepartie directe du point 2.</li>
       <li><strong>Aucune équipe permanente</strong>, aucun compte.</li>
     </ul>
     <p>
-      Si l'estimation doit atterrir automatiquement dans le champ «&nbsp;story points&nbsp;» d'un ticket, un
-      outil intégré au gestionnaire de tickets fait le travail et PokerAgile non. Si la réunion a
-      seulement besoin que les votes restent cachés jusqu'au dévoilement, l'intégration coûte plus
-      cher qu'elle ne rapporte.
+      Si l'estimation doit arriver dans le ticket sans que personne ne clique, un outil intégré au
+      gestionnaire de tickets fait le travail et PokerAgile non.
+    </p>
+
+    <h2>L'extension de navigateur, outil par outil</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Outil</th><th>Ouvre une salle avec</th><th>Écrit, après votre confirmation</th><th>Essayée sur</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GitHub Projects</td><td>Les tickets ouverts et les brouillons d'une vue</td><td>Le champ numérique des points</td><td>Un vrai projet, le 23 décembre 2026</td></tr>
+          <tr><td>Jira Cloud</td><td>Le sprint actif ou le backlog</td><td>Le champ des story points</td><td>Des réponses simulées seulement</td></tr>
+          <tr><td>Linear</td><td>Un cycle ou une vue d'équipe</td><td>L'estimation</td><td>Des réponses simulées seulement</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">
+      Chrome, Edge et Firefox, 100 tickets au plus, aucun jeton de l'outil de tickets. Elle n'est
+      dans aucun magasin d'extensions&nbsp;:
+      <a href="https://github.com/florianmousseau/pokeragile/tree/main/extension" rel="noopener noreferrer">téléchargement et installation à la main</a>.
     </p>
 
     <h2>Scrum Poker Online, ligne par ligne</h2>
@@ -141,7 +157,7 @@
           <tr><td>La même salle à chaque réunion</td><td>Premium</td><td>Oui, par son lien enregistré</td></tr>
           <tr><td>Estimations exportées en CSV</td><td>Non</td><td>Oui</td></tr>
           <tr><td>Langues</td><td>6, dont l'italien</td><td>5, sans l'italien</td></tr>
-          <tr><td>Intégration Jira native</td><td>Non</td><td>Non</td></tr>
+          <tr><td>Intégration Jira native</td><td>Non</td><td>Non, une extension de navigateur</td></tr>
         </tbody>
       </table>
     </div>
