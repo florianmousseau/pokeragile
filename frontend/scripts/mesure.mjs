@@ -369,6 +369,39 @@ for (const [ou, signal, sansIdentifiant] of SIGNAL) {
     `${ou} says no identifier is kept from one day to the next`,
   );
 }
+// Les cinq gestes suivent `EVENEMENTS` du compteur du cockpit.
+const GESTES_DE_LA_BALISE = [
+  [
+    "src/routes/mentions-legales/+page.svelte",
+    ["click", "touch", "scroll", "mouse", "keyboard"],
+  ],
+  [
+    "src/routes/fr/mentions-legales/+page.svelte",
+    ["clic", "toucher", "défilement", "souris", "clavier"],
+  ],
+  [
+    "src/routes/de/mentions-legales/+page.svelte",
+    ["Klick", "Berühren", "Scrollen", "Maus", "Tastatur"],
+  ],
+  [
+    "src/routes/es/mentions-legales/+page.svelte",
+    ["clic", "toque", "desplazamiento", "ratón", "teclado"],
+  ],
+  [
+    "src/routes/pt/mentions-legales/+page.svelte",
+    ["clique", "toque", "deslocamento", "rato", "teclado"],
+  ],
+];
+for (const [ou, gestes] of GESTES_DE_LA_BALISE) {
+  const page = flat(sansBalises(lire(ou)));
+  const dits =
+    /(?:gesture|geste|Geste|gesto) (?:on|sur|auf|en|na) [^()]{1,20}\(([^()]*)\)/.exec(
+      page,
+    )?.[1] ?? "";
+  for (const geste of gestes) {
+    require_(dits.includes(geste), `${ou} names the beacon gesture "${geste}"`);
+  }
+}
 const NIENT_LA_BALISE = [
   "no script here measures your visit",
   "no third-party script",
