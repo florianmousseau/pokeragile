@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
  */
 const KEYED_BY_POSITION = [
   { file: 'src/lib/HomepageTemplate.svelte', each: 'cards as card, i (i)' },
-  { file: 'src/routes/[id]/+page.svelte', each: 'room.roomState.cards as card, i (i)' },
+  { file: 'src/lib/Cards.svelte', each: 'cards as card, i (i)' },
   { file: 'src/lib/RoomOptions.svelte', each: '[...roomState.activity].reverse() as entry, i (i)' },
   // Two delivered stories can share a title.
   { file: 'src/lib/UnderStory.svelte', each: 'similar as story, i (i)' },

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.97] - 2026-12-30
+
+- feat(room): show the team's reference story under its card (#585)
+- content(fr): rebuild the French planning poker guide around how a session runs (#584)
+- feat(mcp): declare the site icon in the official registry entry (#583)
+
 ## [0.0.96] - 2026-12-23
 
 - fix(room): keep a crowd connected and tell a page the room is full (#580)

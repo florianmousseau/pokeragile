@@ -2,6 +2,7 @@
   import { page } from '$app/state';
   import { onMount, tick } from 'svelte';
   import { lang } from '#lib/lang.svelte.ts';
+  import Cards from '#lib/Cards.svelte';
   import Footer from '#lib/Footer.svelte';
   import { equipeDe } from '#lib/equipe.ts';
   import Logo from '#lib/Logo.svelte';
@@ -317,26 +318,7 @@
               {/if}
             </p>
           </div>
-          <ul class="cards-list" role="list" aria-label={T.cards.title} data-testid="cards-list">
-            <!-- Keyed by position, never by label: rooms created before the
-                 home page deduplicated still carry repeated cards, and a
-                 duplicate key throws each_key_duplicate, which leaves every
-                 arriving player stuck on "Connecting...". -->
-            {#each room.roomState.cards as card, i (i)}
-              <li>
-                <button
-                  class="poker-card"
-                  class:selected={room.myVote === card}
-                  onclick={() => room.castVote(card)}
-                  aria-pressed={room.myVote === card}
-                  aria-label={T.cards.voteLabel(card)}
-                  disabled={room.roomState.state === 'revealed'}
-                >
-                  {card}
-                </button>
-              </li>
-            {/each}
-          </ul>
+          <Cards cards={room.roomState.cards} references={room.roomState.references} vote={room.myVote} revealed={room.roomState.state === 'revealed'} {T} onVote={room.castVote} />
           {#if ShowCard.current}
             <ShowCard.current vote={room.myVote} {revealed} />
           {/if}
@@ -692,25 +674,6 @@
   .card-header-row { margin-bottom: 0.875rem; }
   .card-header-row h2 { font-size: 1rem; margin-bottom: 0.25rem; }
   .card-subtitle { font-size: 0.8rem; color: var(--color-text-muted); }
-  .cards-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
-  /* A card label is whatever the host typed. A fixed box let a long one spill
-     past the card and the screen edge; the card now grows to hold it and
-     breaks it at any character once it reaches the width of the row. */
-  .poker-card {
-    min-width: 3.5rem; max-width: 100%; min-height: 5rem;
-    padding: 4px 8px; overflow-wrap: anywhere; text-align: center;
-    font-size: 1.25rem; font-weight: 700; font-family: inherit;
-    background: var(--color-card-face); border: 2px solid var(--color-border);
-    color: var(--color-text);
-    border-radius: var(--radius); cursor: pointer;
-    transition: border-color 0.15s, background 0.15s, transform 0.1s;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: var(--shadow);
-  }
-  .poker-card:hover:not(:disabled) { border-color: var(--color-primary); transform: translateY(-3px); }
-  .poker-card.selected { background: var(--color-card-selected); border-color: var(--color-card-border-selected); color: var(--color-primary); transform: translateY(-5px); box-shadow: var(--shadow-md); }
-  .poker-card:disabled { opacity: 0.65; cursor: default; transform: none; }
-  .poker-card.selected:disabled { opacity: 1; }
 
   .controls-results-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
   @media (max-width: 42rem) { .controls-results-row { grid-template-columns: minmax(0, 1fr); } }

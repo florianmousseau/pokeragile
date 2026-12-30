@@ -190,3 +190,31 @@ poker online », « planning poker online free » et « scrum poker online », p
 `/scrum-poker`. Gagné si le rang moyen passe sous 20 avec au moins 10
 impressions. Sinon le pari suivant prend la place ; les pages sœurs (`/fr`,
 `/de`, `/es`, `/pt`) ne changent pas avant ce jugement.
+
+## Pari D-390 : `/fr/planning-poker` alignée sur la page 1 de « poker planning » (2026-12-23)
+
+Mesure du 2026-12-23 (DataForSEO, google.fr, bureau, 20 premiers résultats) :
+sur « poker planning », 1 900 recherches par mois, pokeragile.com n'est pas
+dans les 50 premiers. La page 1 sert 4 outils, Wikipédia et 5 guides. Les 5
+guides ont « planning poker » dans leur h1, aucun « poker planning » ; 5 sur 5
+titrent sur le déroulement, 4 sur 5 traitent le désaccord après la révélation,
+3 sur 5 nomment l'animateur, 4 sur 5 montrent des cartes. La longueur n'est pas
+en cause : notre page faisait 1 000 mots, le 6e en fait 690.
+
+Changement, sur la page française seule, en une fois : title et h1 ouvrent sur
+« planning poker » et gardent « poker planning » ; le déroulement en 5 étapes
+devient la section centrale, un h3 par étape ; un tableau dit quoi faire après
+la révélation (votes identiques, voisins, éloignés) ; un tableau dit qui
+participe et qui vote ; un jeu de cartes dessiné en SVG ; la story de référence
+avant la première story ; le bouton vers l'outil sous le chapeau et un
+sommaire ; le balisage `FAQPage` porte les trois questions affichées. Sortent :
+les affirmations sans source et « 12 à 20 stories par heure », qui contredisait
+« 2 à 5 minutes ». L'adresse ne change pas. `/planning-poker`, `/de`, `/es` et
+`/pt` ne changent pas avant le jugement.
+
+**Jugement le 2027-02-15** : Search Console, 28 jours, google.fr, requêtes qui
+contiennent « poker planning » ou « planning poker », page `/fr/planning-poker`.
+Gagné si la page y a au moins 20 impressions et un rang moyen sous 50. Sinon,
+lire d'abord son indexation et les liens du domaine avant de retoucher le
+texte : le contenu ne règle pas l'autorité. Le critère de D-390 (dans les 10
+premiers) se juge le 2027-03-31.
