@@ -93,7 +93,7 @@
       PokerAgile <strong>does not use any advertising cookie, and no tool that follows a visitor</strong>.
     </p>
     <p>
-      After a gesture on the page (click, scroll, touch), <strong>a script of this site sends a reading signal</strong>: the page address, the site you came from, the browser's time zone, the type of graphics rendering and the window format. It is used to count human visitors and to set robots aside, with a Cloudflare Turnstile check. No cookie is set for that purpose, nothing is written to your device, and no identifier follows you from one day to the next. Like every
+      After a gesture on the page (click, touch, scroll, mouse or keyboard), <strong>a script of this site sends a reading signal</strong>: the page address, the site you came from, the browser's time zone, the type of graphics rendering and the window format. It is used to count human visitors and to set robots aside, with a Cloudflare Turnstile check. No cookie is set for that purpose, nothing is written to your device, and no identifier follows you from one day to the next. Like every
       website, the host that serves these pages, Cloudflare, records the requests it answers, the
       page, the country, the browser and the IP address at the moment of the request, in order to
       deliver and protect the service, as a processor. The real-time game server, hosted at

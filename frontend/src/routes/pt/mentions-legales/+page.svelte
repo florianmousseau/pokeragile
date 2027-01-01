@@ -94,7 +94,7 @@
       O PokerAgile <strong>não utiliza cookies publicitários nem qualquer ferramenta que siga um visitante</strong>.
     </p>
     <p>
-      Após um gesto na página (clique, deslocamento, toque), <strong>um script do site envia um sinal de leitura</strong>: o endereço da página, o site de onde vem, o fuso horário do navegador, o tipo de renderização gráfica e o formato da janela. Serve para contar os visitantes humanos e afastar os robôs, com uma verificação Cloudflare Turnstile. Não é colocado qualquer cookie para esse fim, nada é escrito no seu dispositivo e nenhum identificador o segue de um dia para o outro. Como em qualquer site, o alojamento que serve estas
+      Após um gesto na página (clique, toque, deslocamento, rato ou teclado), <strong>um script do site envia um sinal de leitura</strong>: o endereço da página, o site de onde vem, o fuso horário do navegador, o tipo de renderização gráfica e o formato da janela. Serve para contar os visitantes humanos e afastar os robôs, com uma verificação Cloudflare Turnstile. Não é colocado qualquer cookie para esse fim, nada é escrito no seu dispositivo e nenhum identificador o segue de um dia para o outro. Como em qualquer site, o alojamento que serve estas
       páginas, a Cloudflare, regista os pedidos a que responde, a página, o país, o navegador e o
       endereço IP no momento do pedido, para entregar e proteger o serviço, na qualidade de subcontratante. O servidor de jogo em
       tempo real, alojado na OVHcloud, regista as suas próprias ligações da mesma forma. Nada aqui lhe pede consentimento: nada é escrito no seu dispositivo, e o que o sinal de leitura regista serve apenas para contar os visitantes e afastar os robôs.

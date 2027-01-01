@@ -93,7 +93,7 @@
       PokerAgile <strong>verwendet keine Werbe-Cookies und kein Werkzeug, das Besucher verfolgt</strong>.
     </p>
     <p>
-      Nach einer Geste auf der Seite (Klick, Scrollen, Berühren) <strong>sendet ein Skript dieser Website ein Lesesignal</strong>: die Adresse der Seite, die Website, von der Sie kommen, die Zeitzone des Browsers, die Art der Grafikdarstellung und das Fensterformat. Es dient dazu, menschliche Besucher zu zählen und Roboter auszusortieren, mit einer Prüfung durch Cloudflare Turnstile. Dafür wird kein Cookie gesetzt, nichts auf Ihrem Gerät gespeichert, und keine Kennung folgt Ihnen von einem Tag zum nächsten. Wie bei
+      Nach einer Geste auf der Seite (Klick, Berühren, Scrollen, Maus oder Tastatur) <strong>sendet ein Skript dieser Website ein Lesesignal</strong>: die Adresse der Seite, die Website, von der Sie kommen, die Zeitzone des Browsers, die Art der Grafikdarstellung und das Fensterformat. Es dient dazu, menschliche Besucher zu zählen und Roboter auszusortieren, mit einer Prüfung durch Cloudflare Turnstile. Dafür wird kein Cookie gesetzt, nichts auf Ihrem Gerät gespeichert, und keine Kennung folgt Ihnen von einem Tag zum nächsten. Wie bei
       jeder Website protokolliert der Hoster dieser Seiten, Cloudflare, die Anfragen, die er
       beantwortet, die Seite, das Land, den Browser und die IP-Adresse im Moment der Anfrage, um
       den Dienst als Auftragsverarbeiter auszuliefern und zu schützen. Der Echtzeit-Spielserver
